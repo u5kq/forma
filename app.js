@@ -128,6 +128,7 @@ const FORMA_CURRICULUM = {
 "保健体育":["体つくり運動","陸上競技","器械運動","球技","武道・ダンス","水泳","健康と生活習慣","感染症の予防","保健・医療機関の利用","環境衛生と健康","体育理論・運動やスポーツの意義"],
 "技術・家庭":["材料と加工の技術の活用","エネルギー変換の技術の活用","生物育成の技術","情報の技術・計測と制御","プログラミングによる問題解決","家族・家庭生活と自立","幼児の生活と家族","食生活の課題と献立","衣生活・住生活の課題","消費生活と環境・持続可能な暮らし"]
 }};
+window.FORMA_CURRICULUM = FORMA_CURRICULUM;
 function refreshUnitOptions(){
  const subject=document.getElementById("testSubject")?.value;
  const grade=document.getElementById("testGrade")?.value;
