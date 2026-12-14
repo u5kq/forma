@@ -249,3 +249,23 @@ document.getElementById("copyScript").addEventListener("click",async()=>{
   try{await navigator.clipboard.writeText(code);document.getElementById("copyScript").textContent="コピーしました";}
   catch(e){document.getElementById("appsScriptCode").select();document.getElementById("exportStatus").textContent="コードを選択しました。コピーしてください。";}
 });
+
+/* Accessible reveal and motion enhancement */
+(function initFormaMotion(){
+ const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if(reduced)return;
+ const cards=()=>document.querySelectorAll(".worksheet-card:not(.is-entering)").forEach((card,index)=>{
+   card.classList.add("is-entering");
+   card.style.animationDelay=Math.min(index*45,225)+"ms";
+ });
+ const observer= "IntersectionObserver" in window ? new IntersectionObserver(entries=>{
+   entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target);}});
+ },{threshold:.12,rootMargin:"0px 0px -35px 0px"}):null;
+ if(observer){
+   document.querySelectorAll(".library-section,.test-studio,.about-section,.policy-section").forEach(el=>observer.observe(el));
+ }
+ cards();
+ const gridObserver=new MutationObserver(cards);
+ const worksheetGrid=document.getElementById("worksheetGrid");
+ if(worksheetGrid)gridObserver.observe(worksheetGrid,{childList:true});
+})();
