@@ -172,3 +172,41 @@ html,body{background:var(--paper);color:var(--ink)}
  :root{--ink:#000;--blue:#000;--coral:#000;--lime:#fff}
  .art-board,.site-footer,.quick-entry{display:none!important}
 }
+
+
+/* FORMA. exam booklet editor and print layout */
+.booklet-editor{margin:22px 0 28px;padding:20px;background:#f0efe8;border:1px solid var(--ink)}
+.booklet-intro{font-size:11px;line-height:1.8;color:#666;margin:8px 0 16px}
+.booklet-fields{background:#fff;border:1px solid #dedbd2}
+.booklet-fields textarea{width:100%;padding:10px;border:1px solid #bcbab1;background:#fff;border-radius:0;font:inherit;font-size:12px;line-height:1.8;resize:vertical}
+.booklet-pages{color:#111}
+.booklet-cover,.booklet-instructions{min-height:245mm;box-sizing:border-box;padding:18mm 15mm;position:relative;background:#fff;color:#111}
+.booklet-cover{display:flex;flex-direction:column;border:1px solid #ddd}
+.booklet-brand{font-size:10px;font-weight:900;letter-spacing:.16em;border-bottom:2px solid #111;padding-bottom:10px}
+.booklet-cover-main{margin:auto 0;text-align:center}
+.booklet-cover-kicker{font-size:11px;letter-spacing:.2em;font-weight:800;color:#666}
+.booklet-cover h2{font-size:30px;line-height:1.5;letter-spacing:-.04em;margin:20px 0}
+.booklet-cover-subtitle{display:inline-block;background:#f5d928;padding:7px 20px;font-size:13px;font-weight:900}
+.booklet-cover-meta{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid #111;margin-top:30px;text-align:left}
+.booklet-cover-meta span{padding:12px;border-bottom:1px solid #ddd;font-size:11px}
+.booklet-cover-meta span:nth-child(odd){border-right:1px solid #ddd}
+.booklet-student-line{margin-top:24px;padding:16px;border:1px solid #111;font-size:12px;line-height:2.4;text-align:left}
+.booklet-cover-foot{margin-top:auto;padding-top:14px;border-top:1px solid #aaa;font-size:9px;display:flex;justify-content:space-between}
+.booklet-instructions h3{font-size:22px;margin:0 0 20px;padding-bottom:12px;border-bottom:3px solid #f5d928}
+.booklet-instructions h4{font-size:13px;margin:22px 0 8px}
+.booklet-instructions ol{padding-left:1.7em;margin:0}
+.booklet-instructions li{font-size:12px;line-height:1.9;padding:3px 0}
+.booklet-instructions p{font-size:12px;line-height:1.9;margin:7px 0}
+.booklet-instructions .booklet-notice-box{border:1px solid #111;padding:14px;margin:14px 0}
+.booklet-page-footer{margin-top:28px;padding-top:9px;border-top:1px solid #aaa;display:flex;justify-content:space-between;font-size:9px}
+.booklet-question-page{page-break-before:always;break-before:page}
+.booklet-question-page .test-paper{border:0;margin:0;max-width:none;padding:0}
+@media(max-width:680px){.booklet-editor{padding:13px}.booklet-cover,.booklet-instructions{min-height:0;padding:22px 16px}.booklet-cover h2{font-size:23px}}
+@media print{
+ #previewDialog[data-preview-mode="booklet"] .preview-content{padding:0!important}
+ #previewDialog[data-preview-mode="booklet"] .booklet-cover,
+ #previewDialog[data-preview-mode="booklet"] .booklet-instructions{min-height:260mm!important;page-break-after:always!important;break-after:page!important;border:0!important;padding:8mm 5mm!important}
+ #previewDialog[data-preview-mode="booklet"] .booklet-question-page{page-break-before:always!important;break-before:page!important}
+ #previewDialog[data-preview-mode="booklet"] .booklet-cover-foot,
+ #previewDialog[data-preview-mode="booklet"] .booklet-page-footer{display:flex!important}
+}
