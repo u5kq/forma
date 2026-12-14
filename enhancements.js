@@ -170,6 +170,8 @@
       refreshUnitOptions();
       document.getElementById("testUnit").value=data.unit||"";
       document.getElementById("testMinutes").value=Number(data.minutes)||0;
+      const booklet=data.booklet||{};
+      ["subtitle","venue","collection","rules","allowed","prohibited","extra"].forEach(key=>{const el=document.getElementById("booklet"+key.charAt(0).toUpperCase()+key.slice(1));if(el&&booklet[key]!==undefined)el.value=booklet[key];});
       testQuestions=data.questions.map((q,i)=>({...q,id:nextQuestionId++,type:q.type==="text"?"text":"choice",choices:Array.isArray(q.choices)?q.choices:[],explanation:q.explanation||"",rubric:q.rubric||"",points:Number(q.points)||0}));
       renderQuestionEditor(); scheduleAutosave();
       if(autosaveState)autosaveState.textContent="テストデータを読み込みました";
