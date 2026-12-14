@@ -8,10 +8,17 @@
   const shuffle=list=>[...list].sort(()=>Math.random()-.5);
   let session=[],index=0,wrong=[],correct=0,locked=false,sessionMode="practice";
   const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  function syncUnits(){
+    const units=FORMA_CURRICULUM[grade.value]?.[subject.value]||[];
+    const previous=unit.value;
+    unit.innerHTML=units.map(name=>'<option value="'+esc(name)+'">'+esc(name)+'</option>').join("");
+    if(units.includes(previous))unit.value=previous;
+    updateBankStatus();
+  }
   function updateBankStatus(){
     const found=bankFor();
     $("practiceBankCount").textContent=found?found.questions.length+"問":"準備中";
-    $("practiceBankDescription").textContent=grade.value+"・"+subject.value+"・"+unit.value;
+    $("practiceBankDescription").textContent=grade.value+"・"+subject.value+"・"+unit.value+(found?"":" ／ 問題データを準備中");
     $("startPractice").disabled=!found;
     $("startPractice").textContent=found?"演習を開始 ↗":"この単元は問題を準備中";
   }
@@ -93,15 +100,9 @@
     const selected=shuffle(found.questions).slice(0,Math.min(amount,found.questions.length));
     begin(selected,mode.value);
   }
-  $("practiceGrade").addEventListener("change",()=>{
-    if(grade.value!=="中学1年"){grade.value="中学1年";alert("現在、問題を50問収録しているのは中学1年・数学「正の数・負の数」です。ほかの単元は順次追加します。");}
-    updateBankStatus();
-  });
-  $("practiceSubject").addEventListener("change",()=>{
-    if(subject.value!=="数学"){subject.value="数学";alert("現在、問題を50問収録しているのは数学「正の数・負の数」です。ほかの教科も順次追加します。");}
-    updateBankStatus();
-  });
+  $("practiceGrade").addEventListener("change",syncUnits);
+  $("practiceSubject").addEventListener("change",syncUnits);
   $("practiceUnit").addEventListener("change",updateBankStatus);
   $("startPractice").addEventListener("click",start);
-  updateBankStatus();
+  syncUnits();
 })();
