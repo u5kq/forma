@@ -97,10 +97,13 @@
     const grade = gradeSelect.value;
     const selectedSubject = subjectSelect.value;
     const curriculum = window.FORMA_CURRICULUM[grade] || {};
+    let history = {};
+    try { history = JSON.parse(localStorage.getItem("forma-practice-history-v1") || "{}"); } catch {}
     const entries = subjects
       .filter(subject => selectedSubject === "all" || selectedSubject === subject)
       .flatMap(subject => (curriculum[subject] || []).map(unit => ({
-        grade, subject, unit, data: bankFor(grade, subject, unit)
+        grade, subject, unit, data: bankFor(grade, subject, unit),
+        progress: history[grade + "|" + subject + "|" + unit] || null
       })));
     const ready = entries.filter(entry => entry.data);
     availableCount.textContent = String(ready.length);
@@ -108,13 +111,14 @@
     grid.innerHTML = entries.map((entry, index) => {
       const isReady = !!entry.data;
       const count = isReady ? entry.data.questions.length : 0;
+      const progress = entry.progress;
       return `
         <article class="blueprint-card ${isReady ? "is-ready" : "is-building"}">
-          <div class="blueprint-card-top"><span>${String(index + 1).padStart(2,"0")} / ${escape(entry.subject)}</span><span class="blueprint-status">${isReady ? count + "問・演習可能" : "準備中"}</span></div>
+          <div class="blueprint-card-top"><span>${String(index + 1).padStart(2,"0")} / ${escape(entry.subject)}</span><span class="blueprint-status">${!isReady ? "準備中" : progress ? count + "問・挑戦済み" : count + "問・演習可能"}</span></div>
           <h3>${escape(entry.unit)}</h3>
-          <div class="blueprint-route"><span class="route-step ${isReady ? "is-on" : ""}">理解</span><i></i><span class="route-step ${isReady ? "is-on" : ""}">演習</span><i></i><span class="route-step">定着</span></div>
+          <div class="blueprint-route"><span class="route-step ${isReady ? "is-on" : ""}">理解</span><i></i><span class="route-step ${progress ? "is-on" : ""}">演習</span><i></i><span class="route-step ${progress ? "is-on" : ""}">振り返り</span></div>
           <div class="blueprint-card-bottom">
-            <span>${isReady ? "解答・解説あり" : "問題データを整備中"}</span>
+            <span>${!isReady ? "問題データを整備中" : progress ? "最高得点 " + progress.best + "% ・ " + progress.attempts + "回挑戦" : "解答・解説あり"}</span>
             <button type="button" data-blueprint-start="${escape(entry.unit)}" data-subject="${escape(entry.subject)}" ${isReady ? "" : "disabled"}>${isReady ? "この単元を学ぶ ↗" : "公開準備中"}</button>
           </div>
         </article>`;
@@ -122,6 +126,7 @@
     if (!entries.length) grid.innerHTML = '<p class="map-empty">この条件に該当する単元はありません。</p>';
   }
 
+  window.addEventListener("forma:progress-updated", renderMap);
   gradeSelect.addEventListener("change", renderMap);
   subjectSelect.addEventListener("change", renderMap);
   grid.addEventListener("click", event => {
