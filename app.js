@@ -143,7 +143,7 @@ refreshUnitOptions();
 // FORMA. TEST STUDIO
 const editor = document.getElementById("questionEditor");
 let testQuestions = [
-  {id:1,type:"choice",text:"次の計算をしなさい。(+5) + (−8)",choices:["−3","3","−13","13"],answer:"−3",explanation:"異符号の加法では、絶対値の差を求め、絶対値の大きい方の符号をつけます。",points:5}
+  {id:1,type:"choice",text:"次の計算をしなさい。(+5) + (−8)",choices:["−3","3","−13","13"],answer:"−3",explanation:"異符号の加法では、絶対値の差を求め、絶対値の大きい方の符号をつけます。",rubric:"計算過程が正しく示されていること。",points:5}
 ];
 let nextQuestionId = 2;
 const safe = value => String(value ?? "").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
@@ -159,6 +159,7 @@ function renderQuestionEditor(){
     ${q.type==="choice"?`<label class="question-label">選択肢（1行に1つ）<textarea data-field="choices" rows="3">${safe(q.choices.join("\n"))}</textarea></label>`: ""}
     <label class="question-label">正解・模範解答<input data-field="answer" value="${safe(q.answer)}" placeholder="正解・模範解答を入力"></label>
     <label class="question-label">解説・採点時の補足<textarea data-field="explanation" rows="3" placeholder="解き方、考え方、採点基準など（任意）">${safe(q.explanation||"")}</textarea></label>
+    <label class="question-label">採点基準・部分点<textarea data-field="rubric" rows="2" placeholder="例：式2点、計算結果2点（任意）">${safe(q.rubric||"")}</textarea></label>
   </article>`).join("");
 }
 function collectTest(){
@@ -202,7 +203,7 @@ editor.addEventListener("click",event=>{
   renderQuestionEditor();
 });
 document.getElementById("addQuestion").addEventListener("click",()=>{
-  testQuestions.push({id:nextQuestionId++,type:"choice",text:"",choices:["選択肢1","選択肢2"],answer:"",explanation:"",points:5});
+  testQuestions.push({id:nextQuestionId++,type:"choice",text:"",choices:["選択肢1","選択肢2"],answer:"",explanation:"",rubric:"",points:5});
   renderQuestionEditor();
   editor.lastElementChild?.scrollIntoView({behavior:"smooth",block:"center"});
 });
@@ -229,14 +230,8 @@ try{
   }
 }catch(e){}
 renderQuestionEditor();
-document.getElementById("previewTest").addEventListener("click",()=>{
-  const test=collectTest();
-  if(!test.questions.length){alert("問題を1問以上追加してください。");return;}
-  document.getElementById("dialogTitle").textContent=test.title;
-  const blocks=test.questions.map((q,i)=>`<div class="question-block"><p><b>${String(i+1).padStart(2,"0")}</b>${safe(q.text)} <small>（${q.points}点）</small></p>${q.type==="choice"?q.choices.map(c=>`<p class="preview-choice">□ ${safe(c)}</p>`).join(""):""}<div class="answer-line"></div></div>`).join("");
-  document.getElementById("previewContent").innerHTML=`<article class="sample-sheet"><div class="sample-meta">${safe(test.grade)} / ${safe(test.subject)} / ${safe(test.unit||"単元指定なし")} / ${safe(test.format)}　制限時間：${test.minutes||"なし"}分</div><h3>${safe(test.title)}</h3><div class="name-row">名前：________________________</div><p class="sheet-instruction">各問いに答えなさい。</p>${blocks}</article>`;
-  dialog.showModal();
-});
+// Test preview and output modes are handled by test-output.js.
+
 function buildAppsScript(test){
   const payload=JSON.stringify({title:test.title,format:test.format,subject:test.subject,grade:test.grade,unit:test.unit,minutes:test.minutes,questions:test.questions.map(q=>({type:q.type,text:q.text,choices:q.choices,answer:q.answer,points:q.points}))});
   return `function createFormaGoogleForm() {\n  const data = ${payload};\n  const form = FormApp.create(data.title);\n  form.setIsQuiz(true);\n  form.setDescription(data.grade + " / " + data.subject + (data.unit ? " / " + data.unit : "") + " / " + data.format + (data.minutes ? " / 制限時間 " + data.minutes + "分" : ""));\n  data.questions.forEach((q, index) => {\n    if (q.type === "choice") {\n      const item = form.addMultipleChoiceItem();\n      item.setTitle((index + 1) + ". " + q.text);\n      const choices = (q.choices || []).map(value => item.createChoice(value, value === q.answer));\n      item.setChoices(choices);\n      item.setPoints(Number(q.points) || 0);\n      item.setRequired(true);\n    } else {\n      const item = form.addTextItem();\n      item.setTitle((index + 1) + ". " + q.text);\n      item.setHelpText("記述式の回答は、フォーム送信後に採点者が確認してください。");\n      item.setRequired(true);\n    }\n  });\n  Logger.log("回答用URL: " + form.getPublishedUrl());\n  Logger.log("編集用URL: " + form.getEditUrl());\n}\n`;
