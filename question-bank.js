@@ -271,6 +271,7 @@
   [2,3,4,5,6,7,8,9,10,11].forEach(a=>space.push(["1辺が"+a+"cmの立方体の体積を求めなさい。",a*a*a+"cm³",[(a*a*3)+"cm³",(a*a*a+a)+"cm³",(a*a)+"cm³"],"立方体の体積は1辺×1辺×1辺。"+a+"³="+(a*a*a)+"cm³です。","基礎"]));
   [2,3,4,5,6].forEach(a=>[3,4].forEach(b=>{const h=2;const area=2*(a*b+a*h+b*h);space.push(["縦"+a+"cm、横"+b+"cm、高さ2cmの直方体の表面積を求めなさい。",area+"cm²",[(area+4)+"cm²",(area-4)+"cm²",(a*b*2)+"cm²"],"表面積は3組の向かい合う面の面積の和。2("+a+"×"+b+"+"+a+"×2+"+b+"×2)="+area+"cm²です。","標準"]);}));
   [2,3,4,5,6,7,8,9,10,12].forEach(r=>space.push(["底面の半径が"+r+"cm、高さが3cmの円柱の体積を求めなさい。（πを使う）",r*r*3+"πcm³",[(r*r*2*3)+"πcm³",(r*3)+"πcm³",(r*r*3+3)+"πcm³"],"円柱の体積は底面積×高さ。π×"+r+"²×3="+(r*r*3)+"πcm³です。","標準"]));
+  [3,4,5,6,7].forEach(a=>space.push(["1辺が"+a+"cmの立方体の表面積を求めなさい。",6*a*a+"cm²",[(4*a*a)+"cm²",(a*a)+"cm²",(6*a)+"cm²"],"立方体は同じ正方形が6面。6×"+a+"²="+(6*a*a)+"cm²です。","標準"]));
   const entries=[
     {id:"m1-math-proportion",grade:"中学1年",subject:"数学",unit:"比例と反比例",questions:make(proportion,"m1-proportion")},
     {id:"m1-math-plane",grade:"中学1年",subject:"数学",unit:"平面図形",questions:make(plane,"m1-plane","geometry")},
