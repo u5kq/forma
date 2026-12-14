@@ -134,12 +134,13 @@ function refreshUnitOptions(){
  const unit=document.getElementById("testUnit");
  if(!unit)return;
  const units=FORMA_CURRICULUM[grade]?.[subject]||[];
- unit.innerHTML='<option value="">単元を選択（任意）</option>'+units.map(x=>'<option value="'+safe(x)+'">'+safe(x)+'</option>').join("");
+ unit.innerHTML='<option value="">単元を選択（任意）</option>'+units.map(x=>'<option value="'+x+'">'+x+'</option>').join("");
 }
 document.getElementById("testSubject")?.addEventListener("change",refreshUnitOptions);
 document.getElementById("testGrade")?.addEventListener("change",refreshUnitOptions);
 refreshUnitOptions();
-\n// FORMA. TEST STUDIO
+
+// FORMA. TEST STUDIO
 const editor = document.getElementById("questionEditor");
 let testQuestions = [
   {id:1,type:"choice",text:"次の計算をしなさい。(+5) + (−8)",choices:["−3","3","−13","13"],answer:"−3",points:5}
@@ -165,6 +166,7 @@ function collectTest(){
     format:document.getElementById("testFormat").value,
     subject:document.getElementById("testSubject").value,
     grade:document.getElementById("testGrade").value,
+    unit:document.getElementById("testUnit")?.value || "",
     minutes:Math.max(0,Number(document.getElementById("testMinutes").value)||0),
     questions:testQuestions.map(q=>({...q,points:Math.max(0,Number(q.points)||0)}))
   };
@@ -212,7 +214,9 @@ try{
     document.getElementById("testTitle").value=draft.title||"";
     document.getElementById("testFormat").value=draft.format||"小テスト";
     document.getElementById("testSubject").value=draft.subject||"数学";
-    document.getElementById("testGrade").value=draft.grade||"中学1年";\n    refreshUnitOptions();\n    document.getElementById("testUnit").value=draft.unit||"";
+    document.getElementById("testGrade").value=draft.grade||"中学1年";
+    refreshUnitOptions();
+    document.getElementById("testUnit").value=draft.unit||"";
     document.getElementById("testMinutes").value=draft.minutes||0;
     if(Array.isArray(draft.questions)&&draft.questions.length){testQuestions=draft.questions;nextQuestionId=Math.max(...testQuestions.map(q=>q.id))+1;}
   }
@@ -223,7 +227,7 @@ document.getElementById("previewTest").addEventListener("click",()=>{
   if(!test.questions.length){alert("問題を1問以上追加してください。");return;}
   document.getElementById("dialogTitle").textContent=test.title;
   const blocks=test.questions.map((q,i)=>`<div class="question-block"><p><b>${String(i+1).padStart(2,"0")}</b>${safe(q.text)} <small>（${q.points}点）</small></p>${q.type==="choice"?q.choices.map(c=>`<p class="preview-choice">□ ${safe(c)}</p>`).join(""):""}<div class="answer-line"></div></div>`).join("");
-  document.getElementById("previewContent").innerHTML=`<article class="sample-sheet"><div class="sample-meta">${safe(test.grade)} / ${safe(test.subject)} / ${safe(test.format)}　制限時間：${test.minutes||"なし"}分</div><h3>${safe(test.title)}</h3><div class="name-row">名前：________________________</div><p class="sheet-instruction">各問いに答えなさい。</p>${blocks}</article>`;
+  document.getElementById("previewContent").innerHTML=`<article class="sample-sheet"><div class="sample-meta">${safe(test.grade)} / ${safe(test.subject)} / ${safe(test.unit||"単元指定なし")} / ${safe(test.format)}　制限時間：${test.minutes||"なし"}分</div><h3>${safe(test.title)}</h3><div class="name-row">名前：________________________</div><p class="sheet-instruction">各問いに答えなさい。</p>${blocks}</article>`;
   dialog.showModal();
 });
 function buildAppsScript(test){
