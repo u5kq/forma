@@ -42,6 +42,7 @@
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   }[ch]));
   let activeLibraryItem = null;
+  function libraryGeometry(q){const s=q.diagramShape||"triangle";let d="";if(s==="parallel")d='<path d="M35 55H365 M35 165H365 M95 15L305 205"/><text x="25" y="48">l</text><text x="25" y="158">m</text>';else if(s==="quadrilateral")d='<path d="M85 165L135 45L320 65L275 180Z"/><path d="M85 165L320 65" stroke-dasharray="5 4"/>';else d='<path d="M200 28L70 190H330Z"/><path d="M200 28V190" stroke-dasharray="5 4"/>';return '<figure class="library-geometry"><svg viewBox="0 0 400 220" aria-label="図形"><g fill="none" stroke="#111" stroke-width="2.5">' + d + '</g><g fill="#111" font-size="14"><text x="190" y="20">A</text><text x="48" y="205">B</text><text x="336" y="205">C</text></g></svg><figcaption>'+htmlEscape(q.diagramLabels||"図形")+(q.diagramNote?" ／ "+htmlEscape(q.diagramNote):"")+"</figcaption></figure>";}
   function renderLibraryPreview() {
     if (!activeLibraryItem?.bankQuestions) return;
     const mode = previewMode.value;
@@ -50,10 +51,11 @@
     const isSheet = mode === "answer-sheet";
     const body = questions.map((q, i) => {
       const title = `<h4>問 ${i + 1}　${htmlEscape(q.text)}</h4>`;
-      if (isStudent) return `<section class="test-paper-question">${title}
+      const diagram=q.kind==="geometry"?libraryGeometry(q):"";
+      if (isStudent) return `<section class="test-paper-question">${title}${diagram}
         ${q.choices?.length ? `<div class="test-paper-choices">${q.choices.map((choice,j)=>`<div>□ ${String.fromCharCode(65+j)}　${htmlEscape(choice)}</div>`).join("")}</div>` : ""}
         <div class="test-answer-space"></div></section>`;
-      if (isSheet) return `<section class="test-paper-question">${title}<div class="test-answer-space"></div></section>`;
+      if (isSheet) return `<section class="test-paper-question">${title}${diagram}<div class="test-answer-space"></div></section>`;
       return `<section class="test-paper-question">${title}
         <div class="test-paper-answer"><strong>正解：</strong>${htmlEscape(q.answer)}</div>
         ${mode === "explanations" ? `<div class="test-paper-explanation"><strong>解説：</strong><br>${htmlEscape(q.explanation)}</div>` : ""}
