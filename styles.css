@@ -435,3 +435,40 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,te
 .test-answer-sheet-question{padding:18px 0}
 .test-answer-sheet-choice{font-size:12px;border:1px solid #bbb;padding:12px;margin-top:8px}
 .test-answer-sheet-lines{min-height:78px;border-bottom:1px solid #aaa;margin-top:8px}
+
+/* FORMA. practice center */
+.practice-section{max-width:var(--width);margin:0 auto;padding:76px 34px 88px;border-top:1px solid var(--line)}
+.practice-dashboard{display:grid;grid-template-columns:1.45fr .75fr;gap:18px;margin-top:26px}
+.practice-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:22px;border:1px solid var(--line);background:#fff}
+.practice-controls label{display:grid;gap:7px;font-size:11px;color:#666}
+.practice-controls select{width:100%;min-height:43px;border:1px solid #ddd;background:#fff;padding:9px 10px;border-radius:3px;color:#111;font-size:12px}
+.practice-controls .primary-button{grid-column:1/-1;width:100%;cursor:pointer}
+.practice-bank-status{padding:22px;background:#f6f6f4;display:flex;flex-direction:column;justify-content:space-between;min-height:190px}
+.practice-bank-status strong{display:block;font-size:35px;letter-spacing:-.06em;margin:5px 0}
+.practice-bank-status p,.practice-bank-status small{font-size:11px;color:#777}
+.bank-meter{height:5px;background:#e1e1df;margin:20px 0 8px}
+.bank-meter span{display:block;height:100%;background:#222}
+.practice-workspace{margin-top:22px;border:1px solid var(--line);padding:24px;background:#fff}
+.practice-progress{display:flex;justify-content:space-between;gap:12px;font-size:11px;color:#777}
+.practice-progress-track{height:4px;background:#eee;margin:12px 0 25px}
+.practice-progress-track span{display:block;height:100%;background:#111;transition:width .2s}
+.practice-question-title{font-size:19px;line-height:1.7;margin:0 0 20px}
+.practice-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.practice-option{min-height:52px;text-align:left;padding:13px 15px;border:1px solid #ddd;background:#fff;color:#111;cursor:pointer;font-size:13px}
+.practice-option:hover:not(:disabled){border-color:#111;background:#fafafa}
+.practice-option:disabled{cursor:default;opacity:1}
+.practice-option.is-correct{border-color:#35734b;background:#f1f7f2}
+.practice-option.is-wrong{border-color:#b34b4b;background:#fbf2f2}
+.practice-feedback{margin-top:17px;padding:15px;background:#f6f6f4;font-size:12px;line-height:1.8}
+.practice-feedback strong{display:block;margin-bottom:5px}
+.practice-work-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.practice-work-actions button{cursor:pointer}
+.practice-result{max-width:700px;margin:auto;text-align:center;padding:18px}
+.practice-score{font-size:54px;font-weight:750;letter-spacing:-.07em;margin:8px 0}
+.practice-wrong-list{text-align:left;margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+.practice-wrong-list li{font-size:12px;line-height:1.8;margin:10px 0}
+.practice-note{margin-top:18px;padding:15px 18px;background:#fafafa;border:1px solid var(--line)}
+.practice-note strong{font-size:11px}
+.practice-note p{font-size:10px;line-height:1.8;color:#777;margin:6px 0 0}
+@media(max-width:760px){.practice-section{padding:58px 20px}.practice-dashboard{grid-template-columns:1fr}.practice-controls{padding:16px}.practice-workspace{padding:17px}.practice-options{grid-template-columns:1fr}}
+@media print{.practice-section,.practice-note{display:none!important}}
