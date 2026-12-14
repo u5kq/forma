@@ -174,6 +174,7 @@ function collectTest(){
     grade:document.getElementById("testGrade").value,
     unit:document.getElementById("testUnit")?.value || "",
     minutes:Math.max(0,Number(document.getElementById("testMinutes").value)||0),
+    booklet:{subtitle:document.getElementById("bookletSubtitle")?.value||"",venue:document.getElementById("bookletVenue")?.value||"",collection:document.getElementById("bookletCollection")?.value||"",rules:document.getElementById("bookletRules")?.value||"",allowed:document.getElementById("bookletAllowed")?.value||"",prohibited:document.getElementById("bookletProhibited")?.value||"",extra:document.getElementById("bookletExtra")?.value||""},
     questions:testQuestions.map(q=>({...q,points:Math.max(0,Number(q.points)||0)}))
   };
 }
@@ -227,6 +228,8 @@ try{
     refreshUnitOptions();
     document.getElementById("testUnit").value=draft.unit||"";
     document.getElementById("testMinutes").value=draft.minutes||0;
+    const booklet=draft.booklet||{};
+    ["subtitle","venue","collection","rules","allowed","prohibited","extra"].forEach(key=>{const el=document.getElementById("booklet"+key.charAt(0).toUpperCase()+key.slice(1));if(el&&booklet[key]!==undefined)el.value=booklet[key];});
     if(Array.isArray(draft.questions)&&draft.questions.length){testQuestions=draft.questions;nextQuestionId=Math.max(...testQuestions.map(q=>q.id))+1;}
   }
 }catch(e){}
