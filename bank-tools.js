@@ -18,7 +18,7 @@
     const shuffled=[...candidates];
     for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}
     const amount=count.value==="all"?shuffled.length:Math.min(Number(count.value)||10,shuffled.length);
-    shuffled.slice(0,amount).forEach(q=>testQuestions.push({id:nextQuestionId++,type:q.type==="text"?"text":"choice",text:q.text||"",choices:Array.isArray(q.choices)?[...q.choices]:[],answer:q.answer||"",explanation:q.explanation||"",rubric:q.rubric||"",points:Number(q.points)||0}));
+    shuffled.slice(0,amount).forEach(q=>testQuestions.push({id:nextQuestionId++,type:q.type==="text"?"text":"choice",text:q.text||"",level:q.level||"未設定",choices:Array.isArray(q.choices)?[...q.choices]:[],answer:q.answer||"",explanation:q.explanation||"",rubric:q.rubric||"",points:Number(q.points)||0}));
     renderQuestionEditor();
     try{localStorage.setItem("forma-test-draft",JSON.stringify(collectTest()));}catch(e){}
     status.textContent=group.unit+"から "+amount+"問を追加しました。追加後に問題文・正解・配点を確認してください。";
