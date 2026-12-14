@@ -133,7 +133,7 @@
   document.querySelector(".studio-main")?.addEventListener("input",scheduleAutosave);
   editorNode.addEventListener("input",scheduleAutosave);
   editorNode.addEventListener("change",scheduleAutosave);
-  ["testTitle","testFormat","testSubject","testGrade","testUnit","testMinutes"].forEach(id=>{
+  ["testTitle","testSchool","testDate","testClass","testFormat","testSubject","testGrade","testUnit","testMinutes"].forEach(id=>{
     document.getElementById(id)?.addEventListener("change",()=>{refreshUnitOptions();scheduleAutosave();});
   });
   const originalAdd=document.getElementById("addQuestion");
@@ -161,13 +161,16 @@
       const data=JSON.parse(await file.text());
       if(!data || !Array.isArray(data.questions) || data.questions.some(q=>!q || typeof q.text!=="string"))throw new Error("invalid");
       document.getElementById("testTitle").value=data.title||"読み込んだテスト";
+      document.getElementById("testSchool").value=data.school||"";
+      document.getElementById("testDate").value=data.date||"";
+      document.getElementById("testClass").value=data.className||"";
       document.getElementById("testFormat").value=data.format||"小テスト";
       document.getElementById("testSubject").value=data.subject||"数学";
       document.getElementById("testGrade").value=data.grade||"中学1年";
       refreshUnitOptions();
       document.getElementById("testUnit").value=data.unit||"";
       document.getElementById("testMinutes").value=Number(data.minutes)||0;
-      testQuestions=data.questions.map((q,i)=>({...q,id:nextQuestionId++,type:q.type==="text"?"text":"choice",choices:Array.isArray(q.choices)?q.choices:[],points:Number(q.points)||0}));
+      testQuestions=data.questions.map((q,i)=>({...q,id:nextQuestionId++,type:q.type==="text"?"text":"choice",choices:Array.isArray(q.choices)?q.choices:[],explanation:q.explanation||"",rubric:q.rubric||"",points:Number(q.points)||0}));
       renderQuestionEditor(); scheduleAutosave();
       if(autosaveState)autosaveState.textContent="テストデータを読み込みました";
     }catch{
