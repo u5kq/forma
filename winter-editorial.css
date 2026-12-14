@@ -346,3 +346,42 @@ html,body{background:var(--paper);color:var(--ink)}
 .bulk-tools-controls label{display:grid;gap:6px;font-size:.8rem;font-weight:800}
 .bulk-tools-controls input{width:100px;min-height:42px;padding:8px;border:1px solid #aaa;background:#fff}
 @media(max-width:680px){.bulk-tools-panel{padding:14px}.bulk-tools-controls{display:grid;grid-template-columns:1fr}.bulk-tools-controls button,.bulk-tools-controls label,.bulk-tools-controls input{width:100%}}
+
+/* School platform handoff panel */
+.platform-export-panel{margin-top:22px;padding:18px;background:#f7f6f1;border:1px solid #111}
+.platform-export-head h3{margin:8px 0;font-size:1.15rem}
+.platform-export-head p,.platform-export-note{font-size:.78rem;line-height:1.7;color:#666}
+.platform-export-list{display:grid;gap:8px;margin:15px 0}
+.platform-export-button{display:grid;grid-template-columns:36px 1fr 18px;gap:10px;align-items:center;width:100%;padding:11px;background:#fff;border:1px solid #bbb;color:#111;text-align:left;cursor:pointer;font:inherit}
+.platform-export-button:hover{border-color:#111;background:#fffdf0}
+.platform-export-button span:nth-child(2){display:grid;gap:3px}
+.platform-export-button b{font-size:.86rem}
+.platform-export-button small{font-size:.7rem;color:#666}
+.platform-export-button i{font-style:normal}
+.platform-icon{display:grid;place-items:center;width:32px;height:32px;background:#111;color:#f5d928;font-weight:900}
+.platform-export-secondary{display:flex;flex-wrap:wrap;gap:7px}
+.platform-export-secondary button{min-height:38px;padding:0 10px;font-size:.75rem}
+.platform-export-note{margin:12px 0 0}
+.booklet-pages{background:#fff;color:#111}
+.booklet-cover,.booklet-instructions{position:relative;box-sizing:border-box;min-height:260mm;padding:16mm 13mm;background:#fff;color:#111}
+.booklet-cover{display:flex;flex-direction:column;border:1px solid #ddd}
+.booklet-brand{font-size:9px;font-weight:900;letter-spacing:.2em;border-bottom:2px solid #111;padding-bottom:10px}
+.booklet-cover-main{margin:auto 0}
+.booklet-cover-kicker{font-size:10px;font-weight:900;letter-spacing:.22em;color:#555}
+.booklet-cover h2{font-size:27pt;line-height:1.45;margin:12mm 0 4mm;text-align:left;border-bottom:5px solid #f5d928;padding-bottom:8mm}
+.booklet-cover-subtitle{display:inline-block;padding:6px 15px;border:1px solid #111;font-weight:900;letter-spacing:.12em}
+.booklet-cover-meta{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:15mm 0 12mm;border:1px solid #111}
+.booklet-cover-meta span{padding:10px 12px;border-bottom:1px solid #ccc;font-size:10pt;line-height:1.7}
+.booklet-cover-meta b{font-size:8pt;color:#555}
+.booklet-student-line{padding:12px;border:1.5px solid #111;font-size:11pt;line-height:2.2}
+.booklet-cover-foot,.booklet-page-footer{display:flex;justify-content:space-between;border-top:1px solid #111;padding-top:8px;font-size:8pt}
+.booklet-instructions h3{font-size:22pt;margin:18mm 0 10mm;padding-bottom:6mm;border-bottom:4px solid #f5d928}
+.booklet-notice-box{padding:12mm;border:1px solid #111}
+.booklet-notice-box h4{margin:0 0 8mm;font-size:13pt}
+.booklet-notice-box ol{padding-left:1.5em;line-height:2.2;font-size:11pt}
+.booklet-instructions>h4{margin:10mm 0 2mm;font-size:10pt}
+.booklet-instructions>p{font-size:10pt;line-height:1.9;margin:0}
+.booklet-page-footer{margin-top:18mm}
+.booklet-question-page{padding:0}
+@media(max-width:680px){.platform-export-panel{padding:13px}.platform-export-secondary{display:grid;grid-template-columns:1fr 1fr}.booklet-cover,.booklet-instructions{min-height:auto;padding:22px}.booklet-cover h2{font-size:23px}.booklet-cover-meta{margin:25px 0}.booklet-student-line{font-size:10px}}
+@media print{.booklet-cover,.booklet-instructions{min-height:260mm!important}.booklet-cover h2{font-size:25pt!important}}
