@@ -33,6 +33,45 @@
   });
 
 
+  // Build honest review-print collections from currently registered questions.
+  // These are compilations of existing bank items, not claims of new unit coverage.
+  const reviewGroups = new Map();
+  bank.forEach(entry => {
+    const key = entry.grade + "|" + entry.subject;
+    if (!reviewGroups.has(key)) reviewGroups.set(key, []);
+    entry.questions.forEach(q => reviewGroups.get(key).push({...q, sourceUnit:entry.unit}));
+  });
+  let reviewId = 7000;
+  reviewGroups.forEach((questions, key) => {
+    if (!questions.length) return;
+    const [grade, subject] = key.split("|");
+    worksheets.push({
+      id: reviewId++,
+      grade, subject,
+      title: subject + "｜定期テスト前・総復習",
+      description: "現在収録されている複数単元の問題をまとめた復習用プリント。収録数は実データに基づきます。",
+      level: "総復習",
+      unit: "定期テスト前・総復習",
+      questions: questions.map(q => "【" + q.sourceUnit + "】" + q.text),
+      bankQuestions: questions,
+      isReviewCompilation: true
+    });
+  });
+  const allRegisteredQuestions = bank.flatMap(entry => entry.questions.map(q => ({
+    ...q, sourceGrade: entry.grade, sourceSubject: entry.subject, sourceUnit: entry.unit
+  })));
+  if (allRegisteredQuestions.length) {
+    worksheets.push({
+      id: 7099, grade: "中学1年", subject: "総合",
+      title: "全学年・全教科｜収録問題まとめ",
+      description: "現在登録済みの問題を横断して確認するための資料。全学年・全教科の完成版ではありません。",
+      level: "総合復習", unit: "収録問題まとめ",
+      questions: allRegisteredQuestions.map(q => "【" + q.sourceGrade + "・" + q.sourceSubject + "／" + q.sourceUnit + "】" + q.text),
+      bankQuestions: allRegisteredQuestions,
+      isReviewCompilation: true
+    });
+  }
+
   // Library previews use the same four output modes as teacher-created tests.
   const previewDialog = document.getElementById("previewDialog");
   const previewMode = document.getElementById("previewMode");
@@ -120,7 +159,7 @@
           <h3>${escape(entry.unit)}</h3>
           <div class="blueprint-route"><span class="route-step ${isReady ? "is-on" : ""}">理解</span><i></i><span class="route-step ${progress ? "is-on" : ""}">演習</span><i></i><span class="route-step ${progress ? "is-on" : ""}">振り返り</span></div>
           <div class="blueprint-card-bottom">
-            <span>${!isReady ? "問題データを整備中" : progress ? "最高得点 " + progress.best + "% ・ " + progress.attempts + "回挑戦" : "解答・解説あり"}</span>
+            <span>${!isReady ? "問題データを整備中" : progress ? "最高得点 " + progress.best + "% ・ " + progress.attempts + "回挑戦" : "解答・解説あり ／ 目標まで " + Math.max(0,50-count) + "問"}</span>
             <button type="button" data-blueprint-start="${escape(entry.unit)}" data-subject="${escape(entry.subject)}" ${isReady ? "" : "disabled"}>${isReady ? "この単元を学ぶ ↗" : "公開準備中"}</button>
           </div>
         </article>`;
