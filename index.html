@@ -1,31 +1,82 @@
 <!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f7f5">
-  <meta name="description" content="FORMA. — 学びを、形にする。学習プリントを探す・学ぶ・印刷するためのプラットフォーム。">
-  <title>FORMA. — 学びを、形にする。</title>
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="FORMA. — 学びを、形にする。必要な学習プリントを探して、すぐにプレビュー・印刷。">
+<title>FORMA. — 学びを、形にする。</title>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header class="site-header">
-<a class="brand" href="#" aria-label="FORMA ホーム"><span class="brand-mark">F.</span><span class="brand-name">FORMA.</span></a>
-<nav class="main-nav" aria-label="メインナビゲーション"><a href="#library">教材を探す</a><a href="#subjects">教科から探す</a><a href="#about">FORMA.について</a></nav>
-<a class="header-cta" href="#library">教材を見る <span>↗</span></a><button class="menu-toggle" aria-label="メニューを開く" aria-expanded="false">☰</button>
+  <a class="brand" href="#" aria-label="FORMA. ホーム"><span class="brand-mark">F.</span><span>FORMA.</span></a>
+  <nav class="main-nav" aria-label="メインナビゲーション"><a href="#library">教材を探す</a><a href="#about">FORMA.について</a></nav>
+  <a class="header-link" href="#library">教材一覧 <span>↗</span></a>
+  <button class="menu-toggle" type="button" aria-label="メニューを開く" aria-expanded="false">☰</button>
 </header>
+
 <main>
-<section class="hero"><div class="hero-copy"><div class="eyebrow"><span class="eyebrow-dot"></span> LEARNING, MADE CLEAR.</div><h1>学びを、<br><em>形にする。</em></h1><p class="hero-lead">必要な教材を、必要なときに。<br>学びに向き合う時間を、もっとシンプルに。</p><div class="hero-actions"><a class="button button-dark" href="#library">プリントを探す <span>↗</span></a><a class="text-link" href="#subjects">教科から選ぶ <span>→</span></a></div><div class="hero-note"><span class="note-line"></span> PRINT · LEARN · CREATE</div></div>
-<div class="hero-art" aria-label="FORMAの教材イメージ"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="paper paper-back"><div class="paper-topline"></div><div class="paper-lines"></div></div><div class="paper paper-front"><div class="worksheet-label">FORMA. WORKSHEET <span>001</span></div><div class="worksheet-title">数学 / 正負の数</div><div class="worksheet-rule"></div><div class="worksheet-question">次の計算をしなさい。</div><div class="math-row"><b>01</b><span>( +5 ) + ( −8 ) =</span></div><div class="math-row"><b>02</b><span>( −3 ) × ( +4 ) =</span></div><div class="math-row"><b>03</b><span>( +18 ) ÷ ( −6 ) =</span></div><div class="worksheet-footer"><span>NAME</span><i></i><span>DATE</span><i></i></div></div><div class="art-caption">A BETTER WAY TO LEARN.</div></div><div class="hero-index">01 <span>/</span> 04</div></section>
-<section class="quick-strip" aria-label="FORMAの特徴"><div><strong>01</strong><span>探す</span><small>学年・教科・単元から</small></div><div><strong>02</strong><span>学ぶ</span><small>自分のペースで取り組む</small></div><div><strong>03</strong><span>印刷する</span><small>PDF・A4に対応</small></div><div><strong>04</strong><span>つくる</span><small>教材制作機能も順次拡張</small></div></section>
-<section class="section library-section" id="library"><div class="section-heading"><div><div class="eyebrow">WORKSHEET LIBRARY</div><h2>教材を探す<span class="heading-period">.</span></h2></div><p>今の学習に合ったプリントを、<br>シンプルに見つけよう。</p></div>
-<div class="filter-panel"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="教材名・単元名で検索..." autocomplete="off"><kbd>⌘ K</kbd></label><div class="filters"><label><span>学年</span><select id="gradeFilter"><option value="all">すべて</option><option value="中学1年">中学1年</option><option value="中学2年">中学2年</option><option value="中学3年">中学3年</option></select></label><label><span>教科</span><select id="subjectFilter"><option value="all">すべて</option><option>国語</option><option>数学</option><option>英語</option><option>理科</option><option>社会</option></select></label><button class="reset-button" id="resetFilters">条件をリセット ↺</button></div></div>
-<div class="results-top"><span id="resultCount">6件の教材</span><span>DEMO CONTENT <i></i></span></div><div class="worksheet-grid" id="worksheetGrid" aria-live="polite"></div><div class="empty-state" id="emptyState" hidden>該当する教材が見つかりませんでした。<br>検索条件を変更してみてください。</div></section>
-<section class="subjects-section" id="subjects"><div class="section-heading light-heading"><div><div class="eyebrow">CHOOSE A SUBJECT</div><h2>教科から探す<span class="heading-period">.</span></h2></div><p>学びたい教科から、<br>教材を見つける。</p></div><div class="subject-grid"><button class="subject-tile" data-subject="国語"><span class="subject-number">01</span><span class="subject-jp">国語</span><span class="subject-en">JAPANESE</span><span class="tile-arrow">↗</span></button><button class="subject-tile" data-subject="数学"><span class="subject-number">02</span><span class="subject-jp">数学</span><span class="subject-en">MATHEMATICS</span><span class="tile-arrow">↗</span></button><button class="subject-tile" data-subject="英語"><span class="subject-number">03</span><span class="subject-jp">英語</span><span class="subject-en">ENGLISH</span><span class="tile-arrow">↗</span></button><button class="subject-tile" data-subject="理科"><span class="subject-number">04</span><span class="subject-jp">理科</span><span class="subject-en">SCIENCE</span><span class="tile-arrow">↗</span></button><button class="subject-tile" data-subject="社会"><span class="subject-number">05</span><span class="subject-jp">社会</span><span class="subject-en">SOCIAL STUDIES</span><span class="tile-arrow">↗</span></button></div></section>
-<section class="create-section" id="about"><div class="create-copy"><div class="eyebrow">BEYOND WORKSHEETS</div><h2>学ぶだけじゃない。<br><em>つくることも。</em></h2><p>FORMA.は、教材を探して使うだけでなく、自分に合った学びを形にできるプラットフォームを目指しています。</p><span class="coming-label"><span></span> PRINT STUDIO — COMING SOON</span></div><div class="create-visual"><div class="studio-window"><div class="window-bar"><i></i><i></i><i></i><span>FORMA. / PRINT STUDIO</span></div><div class="window-content"><div class="window-sidebar"><b>教材を作成</b><span>基本設定</span><span>問題を追加</span><span>レイアウト</span></div><div class="window-page"><small>NEW WORKSHEET</small><strong>自分だけの<br>プリントを。</strong><div class="fake-lines"></div><div class="fake-button">作成をはじめる　↗</div></div></div></div></div></section>
-<section class="statement"><div class="eyebrow">OUR PHILOSOPHY</div><p>学びの選択肢を広げ、<br><em>一人ひとりの「わかる」を支える。</em></p><span>FORMA. — LEARNING PLATFORM</span></section>
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">LEARNING, MADE SIMPLE.</p>
+      <h1>学びを、<br><span>形にする。</span></h1>
+      <p class="hero-lead">必要な教材を、迷わず見つける。<br>選んで、確認して、すぐに印刷。</p>
+      <a class="primary-button" href="#library">教材を探す <span>↘</span></a>
+    </div>
+    <div class="hero-side" aria-hidden="true">
+      <div class="sheet-preview">
+        <div class="sheet-top"><span>FORMA. / WORKSHEET</span><span>001</span></div>
+        <div class="sheet-subject">MATHEMATICS</div>
+        <div class="sheet-title">正負の数</div>
+        <div class="sheet-line"></div>
+        <p>次の計算をしなさい。</p>
+        <div class="sheet-question"><b>01</b><span>( +5 ) + ( −8 ) =</span></div>
+        <div class="sheet-question"><b>02</b><span>( −3 ) × ( +4 ) =</span></div>
+        <div class="sheet-question"><b>03</b><span>( +18 ) ÷ ( −6 ) =</span></div>
+        <div class="sheet-name">NAME ____________________</div>
+      </div>
+      <span class="side-caption">FIND. LEARN. PRINT.</span>
+    </div>
+  </section>
+
+  <section class="library-section" id="library">
+    <div class="section-heading">
+      <div><p class="eyebrow">WORKSHEET LIBRARY</p><h2>教材を探す<span>.</span></h2></div>
+      <p class="section-description">学年・教科・キーワードから、<br>必要なプリントを検索できます。</p>
+    </div>
+
+    <div class="search-panel">
+      <label class="search-field"><span class="search-icon" aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="教材名・単元名・キーワード" autocomplete="off" aria-label="教材を検索"><kbd>⌘ K</kbd></label>
+      <div class="filter-row">
+        <label class="filter-control"><span>学年</span><select id="gradeFilter"><option value="all">すべて</option><option value="中学1年">中学1年</option><option value="中学2年">中学2年</option><option value="中学3年">中学3年</option></select></label>
+        <label class="filter-control"><span>教科</span><select id="subjectFilter"><option value="all">すべて</option><option value="国語">国語</option><option value="数学">数学</option><option value="英語">英語</option><option value="理科">理科</option><option value="社会">社会</option></select></label>
+        <button class="clear-button" id="resetFilters" type="button">条件をクリア <span>↺</span></button>
+      </div>
+    </div>
+
+    <div class="results-bar"><p id="resultCount" aria-live="polite">6件の教材</p><span>教材を選択して詳細を確認</span></div>
+    <div class="worksheet-grid" id="worksheetGrid"></div>
+    <div class="empty-state" id="emptyState" hidden><strong>教材が見つかりませんでした。</strong><p>検索語句や絞り込み条件を変更してください。</p><button type="button" id="emptyReset">条件をリセット</button></div>
+  </section>
+
+  <section class="about-section" id="about">
+    <div><p class="eyebrow">ABOUT FORMA.</p><h2>学びに、<br>ちょうどいい形を。</h2></div>
+    <p>FORMA.は、学習プリントを探し、活用し、自分に合った教材を形にするための学習プラットフォームです。</p>
+  </section>
 </main>
-<footer class="site-footer"><a class="brand footer-brand" href="#"><span class="brand-mark">F.</span><span class="brand-name">FORMA.</span></a><span class="footer-tagline">学びを、形にする。</span><span class="copyright">© 2026 FORMA. ALL RIGHTS RESERVED.</span></footer>
-<dialog id="previewDialog" class="preview-dialog"><div class="dialog-head"><div><span class="eyebrow">WORKSHEET PREVIEW</span><h3 id="dialogTitle">教材タイトル</h3></div><button class="close-dialog" aria-label="閉じる">×</button></div><div id="previewContent" class="preview-content"></div><div class="dialog-actions"><span class="demo-warning">※ 現在はサンプル教材です。</span><button class="button button-dark" id="printButton">印刷する ↗</button></div></dialog>
+
+<footer class="site-footer">
+  <a class="brand" href="#"><span class="brand-mark">F.</span><span>FORMA.</span></a>
+  <span>学びを、形にする。</span>
+  <small>© 2026 FORMA.</small>
+</footer>
+
+<dialog id="previewDialog" class="preview-dialog" aria-labelledby="dialogTitle">
+  <div class="dialog-header"><div><p class="eyebrow">WORKSHEET PREVIEW</p><h2 id="dialogTitle">教材タイトル</h2></div><button class="close-dialog" type="button" aria-label="閉じる">×</button></div>
+  <div id="previewContent" class="preview-content"></div>
+  <div class="dialog-footer"><span>サンプル教材</span><button class="primary-button print-button" id="printButton" type="button">印刷する <span>↗</span></button></div>
+</dialog>
 <script src="app.js"></script>
-</body></html>
+</body>
+</html>
