@@ -52,13 +52,13 @@
     ["ある数xに−6を足すと4になります。xを求めなさい。","10",["−10","−2","2"],"x+(−6)=4なので、x=4+6=10です。","応用"],
     ["東を正の向きとします。−3 kmの地点から東へ8 km進むと、出発点から見てどこにいますか。","+5 km",["−11 km","−5 km","+11 km"],"−3+8=+5より、出発点から東へ5 kmです。","応用"]
   ];
-  const questions=rows.map((r,i)=>({id:"m1-positive-"+String(i+1).padStart(2,"0"),type:"choice",text:r[0],answer:r[1],choices:[r[1],...r.slice(2,5)].sort((a,b)=>a.localeCompare(b,"ja")),explanation:r[5],rubric:"正しい符号と計算結果を確認する。",points:2,level:r[6]}));
+  const questions=rows.map((r,i)=>({id:"m1-positive-"+String(i+1).padStart(2,"0"),type:"choice",text:r[0],answer:r[1],choices:[r[1],...r[2]].sort((a,b)=>a.localeCompare(b,"ja")),explanation:r[3],rubric:"正しい符号と計算結果を確認する。",points:2,level:r[4]}));
   window.FORMA_QUESTION_BANK=[{id:"m1-math-positive",grade:"中学1年",subject:"数学",unit:"正の数・負の数",questions}];
 })();
 
 /* Additional independently authored 50-question units */
 (() => {
-  const make=(rows,prefix)=>rows.map((r,i)=>({id:prefix+"-"+String(i+1).padStart(2,"0"),type:"choice",text:r[0],answer:r[1],choices:[r[1],...r.slice(2,5)].sort((a,b)=>a.localeCompare(b,"ja")),explanation:r[5],rubric:"正しい表現・計算過程を確認する。",points:2,level:r[6]}));
+  const make=(rows,prefix)=>rows.map((r,i)=>({id:prefix+"-"+String(i+1).padStart(2,"0"),type:"choice",text:r[0],answer:r[1],choices:[r[1],...r[2]].sort((a,b)=>a.localeCompare(b,"ja")),explanation:r[3],rubric:"正しい表現・計算過程を確認する。",points:2,level:r[4]}));
   const algebra=[
     ["x=5のとき、x+3の値を求めなさい。","8",["2","15","53"],"xに5を代入すると5+3=8です。","基礎"],
     ["a=4のとき、2aの値を求めなさい。","8",["6","2","24"],"2aは2×aなので2×4=8です。","基礎"],
