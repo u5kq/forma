@@ -161,7 +161,7 @@
 
 <dialog id="previewDialog" class="preview-dialog" aria-labelledby="dialogTitle">
   <div class="dialog-header"><div><p class="eyebrow">WORKSHEET PREVIEW</p><h2 id="dialogTitle">教材タイトル</h2></div><button class="close-dialog" type="button" aria-label="閉じる">×</button></div>
-  <div class="preview-tools"><label>プレビュー・印刷する内容<select id="previewMode"><option value="student">生徒配布用テスト（問題・解答欄）</option><option value="answer-sheet">答案用紙のみ</option><option value="answers">模範解答</option><option value="explanations">解説付き解答</option></select></label><div class="preview-notice"><strong>ご利用上の注意</strong><p>A4縦・白黒印刷を基本にしています。問題・解答・配点・著作権・個人情報の扱いを確認してから配布してください。FORMA.は内容の正確性や学校ごとの評価基準への適合を保証しません。</p><a href="#policies" id="previewPolicyLink">利用規約・免責事項を確認 ↗</a></div></div>
+  <div class="preview-tools"><label>プレビュー・印刷する内容<select id="previewMode"><option value="student">生徒配布用テスト（問題・解答欄）</option><option value="answer-sheet">答案用紙のみ</option><option value="answers">模範解答</option><option value="explanations">解説付き解答</option></select></label><div class="print-settings" aria-label="印刷設定"><label>用紙<select id="printPaper"><option value="a4">A4</option><option value="a5">A5</option></select></label><label>向き<select id="printOrientation"><option value="portrait">縦向き</option><option value="landscape">横向き</option></select></label><label>文字<select id="printTextSize"><option value="normal">標準</option><option value="large">大きめ</option></select></label></div><div class="preview-notice"><strong>ご利用上の注意</strong><p>A4縦・白黒印刷を基本にしています。問題・解答・配点・著作権・個人情報の扱いを確認してから配布してください。FORMA.は内容の正確性や学校ごとの評価基準への適合を保証しません。</p><a href="#policies" id="previewPolicyLink">利用規約・免責事項を確認 ↗</a></div></div>
   <div id="previewContent" class="preview-content"></div>
   <div class="dialog-footer"><span>教材プレビュー</span><button class="primary-button print-button" id="printButton" type="button">A4で印刷する <span>↗</span></button></div>
 </dialog>
@@ -171,5 +171,6 @@
 <script src="practice.js"></script>
 <script src="enhancements.js"></script>
 <script src="test-output.js"></script>
+<script src="print-settings.js"></script>
 </body>
 </html>
