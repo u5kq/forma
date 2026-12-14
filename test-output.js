@@ -42,12 +42,14 @@
       <span>出席番号：</span><span>氏名：</span>
       <span>得点：　　　　／ ${total(test)}点</span>
     </div>`;
-  const studentQuestion=(q,i)=>`
-    <section class="test-paper-question">
-      <h4>問 ${i+1}　${esc(q.text)} <small>（${Number(q.points)||0}点）</small></h4>
-      ${q.type==="choice" ? `<div class="test-paper-choices">${(q.choices||[]).map((choice,j)=>`<div>□ ${String.fromCharCode(65+j)}　${esc(choice)}</div>`).join("")}</div>` : ""}
-      <div class="test-answer-space"></div>
+  const studentQuestion=(q,i)=> {
+    const kind=q.kind|| (q.type==="choice"?"choice":"short");
+    const choices=q.type==="choice"?`<div class="test-paper-choices">${(q.choices||[]).map((choice,j)=>`<div>□ ${String.fromCharCode(65+j)}　${esc(choice)}</div>`).join("")}</div>`:"";
+    const answer=kind==="calculation"?'<div class="test-work-area"><b>計算過程</b><div></div><div></div><div></div><b>答え</b><span></span></div>':kind==="written"||kind==="proof"||kind==="data"||kind==="english"?'<div class="test-writing-area"><b>解答欄</b><div></div><div></div><div></div></div>':kind==="fill"?'<div class="test-short-answer">（　　　　　　　　　　　　　　）</div>':kind==="ordering"?'<div class="test-order-answer">順番：　（　　）→（　　）→（　　）→（　　）</div>':kind==="truefalse"?'<div class="test-truefalse-answer">正しい　・　誤っている　／　訂正：________________________</div>':kind==="multiple"?'<div class="test-multiple-note">当てはまるものをすべて選びなさい。</div>':'<div class="test-short-answer">解答：________________________________</div>';
+    return `<section class="test-paper-question test-kind-${kind}">
+      <h4>問 ${i+1}　${esc(q.text)} <small>（${Number(q.points)||0}点）</small></h4>${choices}${answer}
     </section>`;
+  };
   const answerSheetQuestion=(q,i)=>`
     <section class="test-paper-question test-answer-sheet-question">
       <h4>問 ${i+1} <small>（${Number(q.points)||0}点）</small></h4>
