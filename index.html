@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#f5d928">
 <meta name="description" content="FORMA.（フォルマ）— 学びを、形にする。中学全9教科の学習プリント・テスト制作プラットフォーム。">
 <title>FORMA.（フォルマ）— 学びを、形にする。</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg?v=4">
-<link rel="shortcut icon" href="favicon.svg?v=4">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=5">
+<link rel="shortcut icon" href="favicon.svg?v=5">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="editorial.css">
 <link rel="stylesheet" href="campaign.css">
@@ -170,7 +170,17 @@
 <div class="output-option"><b>02</b><div><strong>Googleフォーム</strong><p>フォーム自動作成スクリプトを出力。</p></div></div>
 <div class="output-option"><b>03</b><div><strong>下書き保存</strong><p>この端末のブラウザに保存。</p></div></div>
 <button id="googleFormExport" class="google-export" type="button">Googleフォーム用を作成 ↗</button>
-<p class="aside-note">Googleフォームの作成には、GoogleアカウントでApps Scriptを実行する必要があります。</p><div id="exportStatus" class="export-status" aria-live="polite"></div></aside></div>
+<p class="aside-note">Googleフォームの作成には、GoogleアカウントでApps Scriptを実行する必要があります。</p><div id="exportStatus" class="export-status" aria-live="polite"></div><section class="platform-export-panel" aria-labelledby="platformExportTitle">
+  <div class="platform-export-head"><span class="studio-step">DELIVERY / CONNECT</span><h3 id="platformExportTitle">学校・学習ツールへつなぐ</h3><p>作成したテストを、使うサービスに合わせた形式で書き出します。</p></div>
+  <div class="platform-export-list">
+    <button type="button" class="platform-export-button" id="microsoftFormsExport"><span class="platform-icon">M</span><span><b>Microsoft Forms</b><small>Word互換の問題ファイルを書き出し</small></span><i>↗</i></button>
+    <button type="button" class="platform-export-button" id="googleClassroomExport"><span class="platform-icon">G</span><span><b>Google Classroom</b><small>配布用ファイルと課題文を準備</small></span><i>↗</i></button>
+    <button type="button" class="platform-export-button" id="loiloExport"><span class="platform-icon">L</span><span><b>ロイロノート</b><small>PDFとして印刷・保存する</small></span><i>↗</i></button>
+    <button type="button" class="platform-export-button" id="teamsExport"><span class="platform-icon">T</span><span><b>Microsoft Teams</b><small>課題共有用のファイルを準備</small></span><i>↗</i></button>
+  </div>
+  <div class="platform-export-secondary"><button type="button" class="outline-button" id="exportCsv">問題CSV</button><button type="button" class="outline-button" id="exportMoodle">Moodle XML</button><button type="button" class="outline-button" id="exportJsonPackage">共通データJSON</button></div>
+  <p class="platform-export-note" id="platformExportStatus" aria-live="polite">※外部サービスへの自動ログイン・直接アップロードは行いません。書き出したファイルを各サービス側で読み込む、または添付してください。</p>
+</section></aside></div>
 <div id="scriptOutput" class="script-output" hidden><div><strong>Googleフォーム作成スクリプト</strong><button id="copyScript" type="button" class="outline-button">コードをコピー</button></div><p>コードをGoogle Apps Scriptに貼り付けて実行すると、Googleフォームが作成されます。</p><textarea id="appsScriptCode" readonly rows="8"></textarea></div>
 </section>
   <section class="about-section" id="about">
@@ -220,6 +230,7 @@
 <script src="test-quality.js"></script>
 <script src="test-bulk-tools.js"></script>
 <script src="print-settings.js"></script>
+<script src="platform-exports.js"></script>
 <script src="navigation.js"></script>
 </body>
 </html>
