@@ -17,10 +17,14 @@
   }
   function updateBankStatus(){
     const found=bankFor();
-    $("practiceBankCount").textContent=found?found.questions.length+"問":"準備中";
-    $("practiceBankDescription").textContent=grade.value+"・"+subject.value+"・"+unit.value+(found?"":" ／ 問題データを準備中");
-    $("startPractice").disabled=!found;
-    $("startPractice").textContent=found?"演習を開始 ↗":"この単元は問題を準備中";
+    const subjectBanks=bank.filter(b=>b.grade===grade.value&&b.subject===subject.value);
+    const subjectCount=subjectBanks.reduce((n,b)=>n+b.questions.length,0);
+    const subjectMode=mode.value==="subjectMock";
+    const available=subjectMode?subjectBanks.length>0:!!found;
+    $("practiceBankCount").textContent=subjectMode?(subjectCount+"問"):found?(found.questions.length+"問"):"準備中";
+    $("practiceBankDescription").textContent=subjectMode?grade.value+"・"+subject.value+"・収録済み全単元":grade.value+"・"+subject.value+"・"+unit.value+(found?"":" ／ 問題データを準備中");
+    $("startPractice").disabled=!available;
+    $("startPractice").textContent=available?"演習を開始 ↗":"この単元は問題を準備中";
   }
   function renderQuestion(){
     locked=false;
@@ -110,6 +114,7 @@
   $("practiceGrade").addEventListener("change",syncUnits);
   $("practiceSubject").addEventListener("change",syncUnits);
   $("practiceUnit").addEventListener("change",updateBankStatus);
+  $("practiceMode").addEventListener("change",updateBankStatus);
   $("startPractice").addEventListener("click",start);
   syncUnits();
 })();
