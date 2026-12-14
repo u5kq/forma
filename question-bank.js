@@ -241,3 +241,40 @@
     questions
   });
 })();
+
+/* FORMA. 学習プリント拡充：中学1年 数学 3単元・各50問 */
+(() => {
+  const make=(rows,prefix,kind="short")=>rows.map((r,i)=>({
+    id:prefix+"-"+String(i+1).padStart(2,"0"),type:"choice",kind,text:r[0],answer:r[1],
+    choices:[r[1],...r[2]].filter((v,i,a)=>a.indexOf(v)===i),explanation:r[3],
+    rubric:"答えだけでなく、必要な式や考え方も確認する。",points:2,level:r[4]||"標準",
+    ...(kind==="geometry"?{diagramShape:r[5]||"triangle",diagramLabels:r[6]||"図中の点・角",diagramNote:r[7]||""}:{})
+  }));
+  const proportion=[];
+  [2,3,4,5,6].forEach(a=>[1,2,3,4,5].forEach(x=>{
+    const y=a*x;proportion.push(["比例の式 y="+a+"x で、x="+x+" のときの y の値を求めなさい。",String(y),[String(y+a),String(y-x),String(a+x)],"y=ax に代入すると y="+a+"×"+x+"="+y+" です。","基礎"]);
+  }));
+  [24,36,48,60,72].forEach(a=>[2,3,4,6,12].forEach(x=>{
+    const y=a/x;proportion.push(["反比例の式 y="+a+"/x で、x="+x+" のときの y の値を求めなさい。",String(y),[String(y+2),String(a-x),String(x-y)],"y=a/x に代入すると y="+a+"÷"+x+"="+y+" です。","標準"]);
+  }));
+  const plane=[];
+  [18,27,35,42,56,63,71,84,105,128].forEach(a=>plane.push(["一直線上の隣り合う角の一方が "+a+"° です。もう一方の角を求めなさい。",String(180-a)+"°",[(180-a+10)+"°",(180-a-10)+"°",a+"°"],"一直線上の角の和は180°です。180−"+a+"="+(180-a)+"°です。","基礎","parallel","∠1="+a+"°"]));
+  [12,24,38,45,67].forEach(a=>plane.push(["直角をつくる2つの角の一方が "+a+"° です。もう一方を求めなさい。",String(90-a)+"°",[(90-a+10)+"°",(90-a-10)+"°",a+"°"],"直角は90°なので、90−"+a+"="+(90-a)+"°です。","基礎","triangle","∠1="+a+"°"]));
+  [25,39,48,72,113].forEach(a=>plane.push(["対頂角の一方が "+a+"° です。もう一方の角を求めなさい。",String(a)+"°",[String(180-a)+"°",String(90-a)+"°",String(a+10)+"°"],"対頂角の大きさは等しいので、"+a+"°です。","基礎","parallel","対頂角"]));
+  [35,48,57,66,82,95,108,121,134,146].forEach(a=>plane.push(["三角形の2つの内角が "+a+"° と "+(180-a-37)+"° です。残りの角を求めなさい。","37°",["43°","53°","63°"],"三角形の内角の和は180°。180−"+a+"−"+(180-a-37)+"=37°です。","標準","triangle","三角形の内角"]));
+  [32,41,54,68,73].forEach(a=>plane.push(["二等辺三角形の頂角が "+a+"° です。底角の大きさを求めなさい。",String((180-a)/2)+"°",[String((180-a)/2+5)+"°",String(180-a)+"°",String(a)+"°"],"底角は等しいので、(180−"+a+")÷2="+((180-a)/2)+"°です。","標準","triangle","頂角="+a+"°"]));
+  [4,5,6,8,10].forEach(n=>{const sum=(n-2)*180;plane.push([n+"角形の内角の和を求めなさい。",sum+"°",[(sum+180)+"°",(sum-180)+"°",(n*180)+"°"],"内角の和は(n−2)×180°。("+n+"−2)×180°="+sum+"°です。","標準","quadrilateral",n+"角形"]);});
+  [[3,60],[4,90],[5,108],[6,120],[8,135]].forEach(([n,a])=>plane.push(["正"+n+"角形の1つの内角の大きさを求めなさい。",a+"°",[(a+15)+"°",(a-15)+"°",(180-a)+"°"],"正多角形の内角は、内角の和を辺の数で割ります。答えは"+a+"°です。","標準","quadrilateral","正"+n+"角形"]));
+  [28,37,46,59,74].forEach(a=>plane.push(["平行な2直線に1本の直線が交わっています。同位角の一方が "+a+"° のとき、もう一方は何度ですか。",a+"°",[(180-a)+"°",(90-a)+"°",(a+20)+"°"],"平行線の同位角は等しいので"+a+"°です。","標準","parallel","同位角"]));
+  const space=[];
+  [2,3,4,5,6].forEach(a=>[2,3,4].forEach(b=>{const c=a+b;space.push(["縦"+a+"cm、横"+b+"cm、高さ3cmの直方体の体積を求めなさい。",a*b*3+"cm³",[(a*b*3+3)+"cm³",(a*b*3-3)+"cm³",a*b+"cm³"],"直方体の体積は縦×横×高さ。"+a+"×"+b+"×3="+(a*b*3)+"cm³です。","基礎"]);}));
+  [2,3,4,5,6,7,8,9,10,11].forEach(a=>space.push(["1辺が"+a+"cmの立方体の体積を求めなさい。",a*a*a+"cm³",[(a*a*3)+"cm³",(a*a*a+a)+"cm³",(a*a)+"cm³"],"立方体の体積は1辺×1辺×1辺。"+a+"³="+(a*a*a)+"cm³です。","基礎"]));
+  [2,3,4,5,6].forEach(a=>[3,4].forEach(b=>{const h=2;const area=2*(a*b+a*h+b*h);space.push(["縦"+a+"cm、横"+b+"cm、高さ2cmの直方体の表面積を求めなさい。",area+"cm²",[(area+4)+"cm²",(area-4)+"cm²",(a*b*2)+"cm²"],"表面積は3組の向かい合う面の面積の和。2("+a+"×"+b+"+"+a+"×2+"+b+"×2)="+area+"cm²です。","標準"]);}));
+  [2,3,4,5,6,7,8,9,10,12].forEach(r=>space.push(["底面の半径が"+r+"cm、高さが3cmの円柱の体積を求めなさい。（πを使う）",r*r*3+"πcm³",[(r*r*2*3)+"πcm³",(r*3)+"πcm³",(r*r*3+3)+"πcm³"],"円柱の体積は底面積×高さ。π×"+r+"²×3="+(r*r*3)+"πcm³です。","標準"]));
+  const entries=[
+    {id:"m1-math-proportion",grade:"中学1年",subject:"数学",unit:"比例と反比例",questions:make(proportion,"m1-proportion")},
+    {id:"m1-math-plane",grade:"中学1年",subject:"数学",unit:"平面図形",questions:make(plane,"m1-plane","geometry")},
+    {id:"m1-math-solid",grade:"中学1年",subject:"数学",unit:"空間図形",questions:make(space,"m1-solid")}
+  ];
+  entries.forEach(entry=>{const old=window.FORMA_QUESTION_BANK.findIndex(x=>x.id===entry.id);if(old>=0)window.FORMA_QUESTION_BANK[old]=entry;else window.FORMA_QUESTION_BANK.push(entry);});
+})();
