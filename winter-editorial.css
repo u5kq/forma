@@ -339,3 +339,10 @@ html,body{background:var(--paper);color:var(--ink)}
   #previewDialog .test-paper-instruction{background:#fff!important;border:1px solid #111!important;border-left:4px solid #111!important}
   #previewDialog .test-paper-total{background:#fff!important}
 }
+
+/* Test Studio bulk controls */
+.bulk-tools-panel{margin:18px 0;padding:20px;background:#f7f6f1;border:1px solid #111}
+.bulk-tools-controls{display:flex;align-items:end;flex-wrap:wrap;gap:10px}
+.bulk-tools-controls label{display:grid;gap:6px;font-size:.8rem;font-weight:800}
+.bulk-tools-controls input{width:100px;min-height:42px;padding:8px;border:1px solid #aaa;background:#fff}
+@media(max-width:680px){.bulk-tools-panel{padding:14px}.bulk-tools-controls{display:grid;grid-template-columns:1fr}.bulk-tools-controls button,.bulk-tools-controls label,.bulk-tools-controls input{width:100%}}
