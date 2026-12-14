@@ -91,3 +91,110 @@ document.addEventListener("keydown",event => {
   if (event.key === "Escape" && dialog.open) dialog.close();
 });
 render();
+
+// FORMA. TEST STUDIO
+const editor = document.getElementById("questionEditor");
+let testQuestions = [
+  {id:1,type:"choice",text:"次の計算をしなさい。(+5) + (−8)",choices:["−3","3","−13","13"],answer:"−3",points:5}
+];
+let nextQuestionId = 2;
+const safe = value => String(value ?? "").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+function renderQuestionEditor(){
+  editor.innerHTML = testQuestions.map((q,i)=>`
+  <article class="question-edit-card" data-question="${q.id}">
+    <div class="question-edit-head"><span>QUESTION ${String(i+1).padStart(2,"0")}</span><button type="button" class="remove-question" data-remove="${q.id}" aria-label="問題を削除">削除 ×</button></div>
+    <label class="question-label">問題文<textarea data-field="text" rows="2" placeholder="問題文を入力">${safe(q.text)}</textarea></label>
+    <div class="question-edit-grid">
+      <label>回答形式<select data-field="type"><option value="choice" ${q.type==="choice"?"selected":""}>選択式</option><option value="text" ${q.type==="text"?"selected":""}>記述式</option></select></label>
+      <label>配点<input data-field="points" type="number" min="0" max="100" value="${q.points}"></label>
+    </div>
+    ${q.type==="choice"?`<label class="question-label">選択肢（1行に1つ）<textarea data-field="choices" rows="3">${safe(q.choices.join("\n"))}</textarea></label>`: ""}
+    <label class="question-label">正解・模範解答<input data-field="answer" value="${safe(q.answer)}" placeholder="正解を入力"></label>
+  </article>`).join("");
+}
+function collectTest(){
+  return {
+    title:document.getElementById("testTitle").value.trim() || "FORMA. テスト",
+    format:document.getElementById("testFormat").value,
+    subject:document.getElementById("testSubject").value,
+    grade:document.getElementById("testGrade").value,
+    minutes:Math.max(0,Number(document.getElementById("testMinutes").value)||0),
+    questions:testQuestions.map(q=>({...q,points:Math.max(0,Number(q.points)||0)}))
+  };
+}
+editor.addEventListener("input",event=>{
+  const card=event.target.closest("[data-question]");
+  if(!card)return;
+  const q=testQuestions.find(item=>item.id===Number(card.dataset.question));
+  if(!q)return;
+  const field=event.target.dataset.field;
+  if(!field)return;
+  if(field==="choices")q.choices=event.target.value.split("\n").map(v=>v.trim()).filter(Boolean);
+  else if(field==="points")q.points=Number(event.target.value);
+  else q[field]=event.target.value;
+});
+editor.addEventListener("change",event=>{
+  const card=event.target.closest("[data-question]");
+  if(!card)return;
+  const q=testQuestions.find(item=>item.id===Number(card.dataset.question));
+  if(q && event.target.dataset.field==="type"){
+    q.type=event.target.value;
+    renderQuestionEditor();
+  }
+});
+editor.addEventListener("click",event=>{
+  const button=event.target.closest("[data-remove]");
+  if(!button)return;
+  testQuestions=testQuestions.filter(q=>q.id!==Number(button.dataset.remove));
+  renderQuestionEditor();
+});
+document.getElementById("addQuestion").addEventListener("click",()=>{
+  testQuestions.push({id:nextQuestionId++,type:"choice",text:"",choices:["選択肢1","選択肢2"],answer:"",points:5});
+  renderQuestionEditor();
+  editor.lastElementChild?.scrollIntoView({behavior:"smooth",block:"center"});
+});
+document.getElementById("saveTest").addEventListener("click",()=>{
+  try{
+    localStorage.setItem("forma-test-draft",JSON.stringify(collectTest()));
+    document.getElementById("exportStatus").textContent="この端末に下書きを保存しました。";
+  }catch(e){document.getElementById("exportStatus").textContent="保存できませんでした。ブラウザの設定を確認してください。";}
+});
+try{
+  const draft=JSON.parse(localStorage.getItem("forma-test-draft")||"null");
+  if(draft){
+    document.getElementById("testTitle").value=draft.title||"";
+    document.getElementById("testFormat").value=draft.format||"小テスト";
+    document.getElementById("testSubject").value=draft.subject||"数学";
+    document.getElementById("testGrade").value=draft.grade||"中学1年";
+    document.getElementById("testMinutes").value=draft.minutes||0;
+    if(Array.isArray(draft.questions)&&draft.questions.length){testQuestions=draft.questions;nextQuestionId=Math.max(...testQuestions.map(q=>q.id))+1;}
+  }
+}catch(e){}
+renderQuestionEditor();
+document.getElementById("previewTest").addEventListener("click",()=>{
+  const test=collectTest();
+  if(!test.questions.length){alert("問題を1問以上追加してください。");return;}
+  document.getElementById("dialogTitle").textContent=test.title;
+  const blocks=test.questions.map((q,i)=>`<div class="question-block"><p><b>${String(i+1).padStart(2,"0")}</b>${safe(q.text)} <small>（${q.points}点）</small></p>${q.type==="choice"?q.choices.map(c=>`<p class="preview-choice">□ ${safe(c)}</p>`).join(""):""}<div class="answer-line"></div></div>`).join("");
+  document.getElementById("previewContent").innerHTML=`<article class="sample-sheet"><div class="sample-meta">${safe(test.grade)} / ${safe(test.subject)} / ${safe(test.format)}　制限時間：${test.minutes||"なし"}分</div><h3>${safe(test.title)}</h3><div class="name-row">名前：________________________</div><p class="sheet-instruction">各問いに答えなさい。</p>${blocks}</article>`;
+  dialog.showModal();
+});
+function buildAppsScript(test){
+  const payload=JSON.stringify({title:test.title,format:test.format,subject:test.subject,grade:test.grade,minutes:test.minutes,questions:test.questions.map(q=>({type:q.type,text:q.text,choices:q.choices,answer:q.answer,points:q.points}))});
+  return `function createFormaGoogleForm() {\n  const data = ${payload};\n  const form = FormApp.create(data.title);\n  form.setIsQuiz(true);\n  form.setDescription(data.grade + " / " + data.subject + " / " + data.format + (data.minutes ? " / 制限時間 " + data.minutes + "分" : ""));\n  data.questions.forEach((q, index) => {\n    if (q.type === "choice") {\n      const item = form.addMultipleChoiceItem();\n      item.setTitle((index + 1) + ". " + q.text);\n      const choices = (q.choices || []).map(value => item.createChoice(value, value === q.answer));\n      item.setChoices(choices);\n      item.setPoints(Number(q.points) || 0);\n      item.setRequired(true);\n    } else {\n      const item = form.addTextItem();\n      item.setTitle((index + 1) + ". " + q.text + (q.answer ? "\\n模範解答: " + q.answer : ""));\n      item.setRequired(true);\n    }\n  });\n  Logger.log("回答用URL: " + form.getPublishedUrl());\n  Logger.log("編集用URL: " + form.getEditUrl());\n}\n`;
+}
+document.getElementById("googleFormExport").addEventListener("click",()=>{
+  const test=collectTest();
+  if(!test.questions.length){document.getElementById("exportStatus").textContent="問題を1問以上追加してください。";return;}
+  const invalid=test.questions.find(q=>!q.text.trim()||(q.type==="choice"&&(q.choices.length<2||!q.choices.includes(q.answer))));
+  if(invalid){document.getElementById("exportStatus").textContent="問題文・選択肢（2つ以上）・正解を確認してください。";return;}
+  document.getElementById("appsScriptCode").value=buildAppsScript(test);
+  document.getElementById("scriptOutput").hidden=false;
+  document.getElementById("exportStatus").textContent="スクリプトを作成しました。Google Apps Scriptで実行してください。";
+  document.getElementById("scriptOutput").scrollIntoView({behavior:"smooth",block:"center"});
+});
+document.getElementById("copyScript").addEventListener("click",async()=>{
+  const code=document.getElementById("appsScriptCode").value;
+  try{await navigator.clipboard.writeText(code);document.getElementById("copyScript").textContent="コピーしました";}
+  catch(e){document.getElementById("appsScriptCode").select();document.getElementById("exportStatus").textContent="コードを選択しました。コピーしてください。";}
+});
