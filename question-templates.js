@@ -16,6 +16,7 @@
     data:{label:"資料・図表読み取り",hint:"グラフ・表・地図・実験結果を見て考察する問題。資料は問題文欄に説明を記入できます。",text:"次の資料を見て、問いに答えなさい。\n【資料・図表の説明／出典】",answer:"",kind:"data",type:"text"},
     english:{label:"英作文・和訳",hint:"英文を書く・日本語に訳す・語順を整える問題。",text:"次の日本語を英語にしなさい。",answer:"",kind:"english",type:"text"},
     proof:{label:"証明・論述",hint:"根拠・式・結論を順序立てて記述する問題。",text:"次のことを証明しなさい。",answer:"",kind:"proof",type:"text"},
+    geometry:{label:"図形・作図問題",hint:"三角形・平行線・四角形・円の図を付けて、条件や角度を示す問題。",text:"図を見て、次の問いに答えなさい。",answer:"",kind:"geometry",type:"text",diagramShape:"triangle",diagramLabels:"A, B, C",diagramNote:""},
     choice:{label:"選択問題",hint:"選択肢を自由に編集できる選択問題。",text:"次の問いに対する正しい答えを選びなさい。",answer:"",kind:"choice",type:"choice",choices:["選択肢1","選択肢2","選択肢3","選択肢4"]}
   };
   const subjectSets={
