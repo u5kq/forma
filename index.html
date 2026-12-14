@@ -72,6 +72,9 @@
 <div class="studio-toolbar"><span class="studio-step">01 / SETUP</span><span>テストの基本情報</span></div>
 <div class="test-meta-grid">
 <label class="field-wide">テスト名<input id="testTitle" value="数学 小テスト" maxlength="80"></label>
+<label class="field-wide">学校名・団体名（任意）<input id="testSchool" placeholder="例：〇〇中学校" maxlength="80"></label>
+<label>実施日（任意）<input id="testDate" type="date"></label>
+<label>クラス・学級（任意）<input id="testClass" placeholder="例：3年A組" maxlength="30"></label>
 <label>テスト形式<select id="testFormat"><option>定期テスト</option><option>小テスト</option><option>オンラインテスト</option></select></label>
 <label>教科<select id="testSubject"><option>国語</option><option>社会</option><option selected>数学</option><option>理科</option><option>英語</option><option>音楽</option><option>美術</option><option>保健体育</option><option>技術・家庭</option></select></label>
 <label>学年<select id="testGrade"><option>中学1年</option><option>中学2年</option><option>中学3年</option><option>指定なし</option></select></label>
@@ -116,6 +119,7 @@
 
 <dialog id="previewDialog" class="preview-dialog" aria-labelledby="dialogTitle">
   <div class="dialog-header"><div><p class="eyebrow">WORKSHEET PREVIEW</p><h2 id="dialogTitle">教材タイトル</h2></div><button class="close-dialog" type="button" aria-label="閉じる">×</button></div>
+  <div class="preview-tools"><label>プレビュー・印刷する内容<select id="previewMode"><option value="student">生徒配布用テスト</option><option value="answers">模範解答</option><option value="explanations">解説付き解答</option></select></label><div class="preview-notice"><strong>ご利用上の注意</strong><p>問題・解答・配点・著作権・個人情報の扱いを確認してから配布してください。FORMA.は内容の正確性や学校ごとの評価基準への適合を保証しません。</p><a href="#policies" id="previewPolicyLink">利用規約・免責事項を確認 ↗</a></div></div>
   <div id="previewContent" class="preview-content"></div>
   <div class="dialog-footer"><span>教材プレビュー</span><button class="primary-button print-button" id="printButton" type="button">印刷する <span>↗</span></button></div>
 </dialog>
