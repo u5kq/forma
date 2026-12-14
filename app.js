@@ -143,7 +143,7 @@ refreshUnitOptions();
 // FORMA. TEST STUDIO
 const editor = document.getElementById("questionEditor");
 let testQuestions = [
-  {id:1,type:"choice",text:"次の計算をしなさい。(+5) + (−8)",choices:["−3","3","−13","13"],answer:"−3",points:5}
+  {id:1,type:"choice",text:"次の計算をしなさい。(+5) + (−8)",choices:["−3","3","−13","13"],answer:"−3",explanation:"異符号の加法では、絶対値の差を求め、絶対値の大きい方の符号をつけます。",points:5}
 ];
 let nextQuestionId = 2;
 const safe = value => String(value ?? "").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
@@ -157,12 +157,16 @@ function renderQuestionEditor(){
       <label>配点<input data-field="points" type="number" min="0" max="100" value="${q.points}"></label>
     </div>
     ${q.type==="choice"?`<label class="question-label">選択肢（1行に1つ）<textarea data-field="choices" rows="3">${safe(q.choices.join("\n"))}</textarea></label>`: ""}
-    <label class="question-label">正解・模範解答<input data-field="answer" value="${safe(q.answer)}" placeholder="正解を入力"></label>
+    <label class="question-label">正解・模範解答<input data-field="answer" value="${safe(q.answer)}" placeholder="正解・模範解答を入力"></label>
+    <label class="question-label">解説・採点時の補足<textarea data-field="explanation" rows="3" placeholder="解き方、考え方、採点基準など（任意）">${safe(q.explanation||"")}</textarea></label>
   </article>`).join("");
 }
 function collectTest(){
   return {
     title:document.getElementById("testTitle").value.trim() || "FORMA. テスト",
+    school:document.getElementById("testSchool")?.value.trim() || "",
+    date:document.getElementById("testDate")?.value || "",
+    className:document.getElementById("testClass")?.value.trim() || "",
     format:document.getElementById("testFormat").value,
     subject:document.getElementById("testSubject").value,
     grade:document.getElementById("testGrade").value,
@@ -198,7 +202,7 @@ editor.addEventListener("click",event=>{
   renderQuestionEditor();
 });
 document.getElementById("addQuestion").addEventListener("click",()=>{
-  testQuestions.push({id:nextQuestionId++,type:"choice",text:"",choices:["選択肢1","選択肢2"],answer:"",points:5});
+  testQuestions.push({id:nextQuestionId++,type:"choice",text:"",choices:["選択肢1","選択肢2"],answer:"",explanation:"",points:5});
   renderQuestionEditor();
   editor.lastElementChild?.scrollIntoView({behavior:"smooth",block:"center"});
 });
@@ -212,6 +216,9 @@ try{
   const draft=JSON.parse(localStorage.getItem("forma-test-draft")||"null");
   if(draft){
     document.getElementById("testTitle").value=draft.title||"";
+    document.getElementById("testSchool").value=draft.school||"";
+    document.getElementById("testDate").value=draft.date||"";
+    document.getElementById("testClass").value=draft.className||"";
     document.getElementById("testFormat").value=draft.format||"小テスト";
     document.getElementById("testSubject").value=draft.subject||"数学";
     document.getElementById("testGrade").value=draft.grade||"中学1年";
