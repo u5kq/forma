@@ -418,3 +418,16 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,te
  .test-paper-answer{background:#fff!important;border:1px solid #bbb}
  @page{size:A4;margin:14mm}
 }
+
+.test-paper-school{text-align:center;font-size:12px;margin-top:8px}
+.test-paper-rubric{font-size:10px;line-height:1.75;padding:8px 10px;margin-top:7px;border:1px dashed #bbb}
+.test-paper-question,.test-paper-header,.test-paper-ident{break-inside:avoid;page-break-inside:avoid}
+.test-answer-space{min-height:54px}
+@media print{
+ html,body{background:#fff!important}
+ #previewDialog{display:block!important}
+ #previewDialog .test-paper{width:100%!important}
+ .test-paper-question,.test-paper-header,.test-paper-ident{break-inside:avoid;page-break-inside:avoid}
+ .test-paper-ident{border-color:#777}
+ .test-paper-rubric{border-color:#888}
+}
