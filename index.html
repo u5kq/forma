@@ -134,7 +134,17 @@
     <label class="field-wide">追加案内・連絡事項<textarea id="bookletExtra" rows="3" placeholder="試験中の注意や提出方法など"></textarea></label>
   </div>
 </div>
-<div class="studio-toolbar question-toolbar"><span class="studio-step">03 / QUESTIONS</span><span>問題を追加・編集</span><span class="studio-step">02 / QUESTIONS</span><span>問題を追加・編集</span><button id="addQuestion" type="button" class="outline-button">＋ 問題を追加</button></div>
+<div class="studio-toolbar question-toolbar"><span class="studio-step">03 / QUESTIONS</span><span>問題を追加・編集</span><button id="addQuestion" type="button" class="outline-button">＋ 問題を追加</button></div>
+<section class="bank-import-panel" aria-labelledby="bankImportTitle">
+  <div class="bank-import-heading"><div><span class="studio-step">QUESTION BANK / IMPORT</span><h3 id="bankImportTitle">収録問題から追加</h3><p>現在登録されている問題バンクから、条件に合う問題をテストへ取り込めます。</p></div><span class="bank-import-mark">＋</span></div>
+  <div class="bank-import-controls">
+    <label>収録単元<select id="bankImportSource"><option value="">問題バンクを読み込み中</option></select></label>
+    <label>難易度<select id="bankImportLevel"><option value="all">すべて</option><option value="基礎">基礎</option><option value="標準">標準</option><option value="応用">応用</option><option value="文章題">文章題</option></select></label>
+    <label>追加する数<select id="bankImportCount"><option value="5">5問</option><option value="10" selected>10問</option><option value="20">20問</option><option value="all">該当する全問</option></select></label>
+    <button id="bankImportButton" class="primary-button" type="button">選んだ問題を追加 ↗</button>
+  </div>
+  <p class="bank-import-status" id="bankImportStatus" aria-live="polite">問題バンクの収録状況に応じて選択できます。</p>
+</section>
 <div id="questionEditor" class="question-editor"></div>
 <div class="studio-actions"><button id="saveTest" class="outline-button" type="button">下書きを保存</button><button id="previewTest" class="primary-button" type="button">テストをプレビュー ↗</button></div>
 <div class="test-insights" id="testInsights" aria-live="polite"><span>問題数 <b id="questionTotal">1</b></span><span>合計配点 <b id="pointTotal">5</b> 点</span><span id="autosaveState">自動保存：準備中</span></div>
@@ -184,6 +194,7 @@
 </dialog>
 <script src="app.js"></script>
 <script src="question-bank.js"></script>
+<script src="bank-tools.js"></script>
 <script src="forma-experience.js"></script>
 <script src="practice.js"></script>
 <script src="enhancements.js"></script>
