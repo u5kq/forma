@@ -138,13 +138,13 @@
 <section class="bank-import-panel" aria-labelledby="bankImportTitle">
   <div class="bank-import-heading"><div><span class="studio-step">QUESTION BANK / IMPORT</span><h3 id="bankImportTitle">収録問題から追加</h3><p>現在登録されている問題バンクから、条件に合う問題をテストへ取り込めます。</p></div><span class="bank-import-mark">＋</span></div>
   <div class="bank-import-controls">
-    <label>収録単元<select id="bankImportSource"><option value="">問題バンクを読み込み中</option></select></label>
+    <label>学年<select id="bankImportGrade"><option value="all">すべて</option><option>中学1年</option><option>中学2年</option><option>中学3年</option></select></label><label>教科<select id="bankImportSubject"><option value="all">すべて</option><option>国語</option><option>社会</option><option>数学</option><option>理科</option><option>英語</option><option>音楽</option><option>美術</option><option>保健体育</option><option>技術・家庭</option></select></label><label>収録単元<select id="bankImportSource"><option value="">問題バンクを読み込み中</option></select></label>
     <label>難易度<select id="bankImportLevel"><option value="all">すべて</option><option value="基礎">基礎</option><option value="標準">標準</option><option value="応用">応用</option><option value="文章題">文章題</option></select></label>
     <label>追加する数<select id="bankImportCount"><option value="5">5問</option><option value="10" selected>10問</option><option value="20">20問</option><option value="all">該当する全問</option></select></label>
     <button id="bankImportButton" class="primary-button" type="button">選んだ問題を追加 ↗</button>
   </div>
   <p class="bank-import-status" id="bankImportStatus" aria-live="polite">問題バンクの収録状況に応じて選択できます。</p>
-</section>
+<section class="bulk-tools-panel" aria-label="テスト一括編集"><div class="bank-import-heading"><div><span class="studio-step">TEST TOOLS / BULK EDIT</span><h3>テスト全体を一括編集</h3><p>問題順のシャッフル、全問の配点変更、問題文の重複確認ができます。</p></div></div><div class="bulk-tools-controls"><button type="button" class="outline-button" id="shuffleTestQuestions">問題順をシャッフル</button><label>全問の配点<input id="bulkPointValue" type="number" min="0" max="100" value="2"></label><button type="button" class="outline-button" id="applyBulkPoints">全問に配点を適用</button><button type="button" class="outline-button" id="checkDuplicateQuestions">重複問題を確認</button></div><p id="bulkToolsStatus" class="bank-import-status" aria-live="polite">一括編集は現在のテストにのみ適用されます。</p></section>
 <section class="question-template-panel" aria-labelledby="questionTemplateTitle">
   <div class="bank-import-heading"><div><span class="studio-step">QUESTION FORMAT / TEMPLATES</span><h3 id="questionTemplateTitle">問題形式から追加</h3><p>作りたい問題の形式を選ぶと、専用の入力欄・解答欄を備えた問題カードを追加します。</p></div><span class="bank-import-mark">＋</span></div>
   <div class="question-template-controls">
@@ -197,7 +197,7 @@
 </section>
 
 <footer class="site-footer">
-  <a class="brand" href="#"><span class="brand-mark">F.</span><span>FORMA.</span></a>
+  <a class="brand" href="#"><span class="brand-mark">F.</span><span>FORMA.<small class="brand-reading">フォルマ</small></span></a>
   <span>学びを、形にする。</span><a href="#policies">運営情報・ポリシー</a><a href="contact.html">お問い合わせ</a>
   <small>© 2026 FORMA.</small>
 </footer>
