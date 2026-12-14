@@ -6,12 +6,88 @@ const worksheets = [
 {id:5,subject:"社会",grade:"中学3年",title:"日本国憲法｜基本原理",description:"国民主権・基本的人権の尊重・平和主義を確認。",level:"基礎",unit:"公民",questions:["日本国憲法の三つの基本原理を書きなさい。","国の政治のあり方を最終的に決める権利を何というか。","憲法によって保障される、人が生まれながらにもつ権利を何というか。"]},
 {id:6,subject:"数学",grade:"中学3年",title:"平方根｜計算の確認",description:"平方根の意味と簡単な計算を確認する。",level:"標準",unit:"平方根",questions:["√49 の値を求めなさい。","√12 を簡単にしなさい。","2√3 + 5√3 を計算しなさい。"]}
 ];
-const grid=document.getElementById("worksheetGrid"),search=document.getElementById("searchInput"),grade=document.getElementById("gradeFilter"),subject=document.getElementById("subjectFilter"),dialog=document.getElementById("previewDialog");
-function render(){const q=search.value.trim().toLowerCase();const list=worksheets.filter(w=>(grade.value==="all"||w.grade===grade.value)&&(subject.value==="all"||w.subject===subject.value)&&(!q||[w.title,w.description,w.subject,w.unit,w.grade].join(" ").toLowerCase().includes(q)));document.getElementById("resultCount").textContent=`${list.length}件の教材`;document.getElementById("emptyState").hidden=list.length!==0;grid.innerHTML=list.map(w=>`<article class="worksheet-card" tabindex="0" role="button" data-id="${w.id}" aria-label="${w.title}をプレビュー"><div class="card-meta"><span class="subject-pill">${w.subject}</span><span class="card-grade">${w.grade}</span></div><h3 class="card-title">${w.title}</h3><p class="card-description">${w.description}</p><div class="card-bottom"><span>${w.level}　·　${w.questions.length}問</span><span class="card-arrow">↗</span></div></article>`).join("");grid.querySelectorAll(".worksheet-card").forEach(card=>{card.addEventListener("click",()=>openPreview(Number(card.dataset.id)));card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openPreview(Number(card.dataset.id));}})});}
-function openPreview(id){const w=worksheets.find(x=>x.id===id);if(!w)return;document.getElementById("dialogTitle").textContent=w.title;document.getElementById("previewContent").innerHTML=`<div class="sample-sheet"><h4>${w.title}</h4><div class="sheet-sub">${w.grade}　/　${w.subject}　/　${w.unit}<br><br>名前：　　　　　　　　　　　　　　　日付：　　　月　　　日</div><div class="sample-question">次の問いに答えなさい。${w.questions.map((q,i)=>`<p>${i+1}. ${q}</p><div class="answer-line"></div>`).join("")}</div></div>`;dialog.showModal();}
-[search,grade,subject].forEach(el=>el.addEventListener("input",render));
-document.getElementById("resetFilters").addEventListener("click",()=>{search.value="";grade.value="all";subject.value="all";render()});
-document.querySelectorAll(".subject-tile").forEach(btn=>btn.addEventListener("click",()=>{subject.value=btn.dataset.subject;document.getElementById("library").scrollIntoView({behavior:"smooth"});render()}));
-document.querySelector(".close-dialog").addEventListener("click",()=>dialog.close());dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close()});document.getElementById("printButton").addEventListener("click",()=>window.print());
-const menu=document.querySelector(".menu-toggle"),nav=document.querySelector(".main-nav");menu.addEventListener("click",()=>{const open=menu.getAttribute("aria-expanded")==="true";menu.setAttribute("aria-expanded",String(!open));nav.classList.toggle("mobile-open",!open)});nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("mobile-open");menu.setAttribute("aria-expanded","false")}));
-document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();search.focus()}if(e.key==="Escape"&&dialog.open)dialog.close()});render();
+
+const grid = document.getElementById("worksheetGrid");
+const search = document.getElementById("searchInput");
+const grade = document.getElementById("gradeFilter");
+const subject = document.getElementById("subjectFilter");
+const dialog = document.getElementById("previewDialog");
+const resultCount = document.getElementById("resultCount");
+const emptyState = document.getElementById("emptyState");
+
+function render() {
+  const keyword = search.value.trim().toLocaleLowerCase("ja");
+  const filtered = worksheets.filter(item => {
+    const matchesGrade = grade.value === "all" || item.grade === grade.value;
+    const matchesSubject = subject.value === "all" || item.subject === subject.value;
+    const searchable = [item.title,item.description,item.subject,item.unit,item.grade,item.level].join(" ").toLocaleLowerCase("ja");
+    return matchesGrade && matchesSubject && (!keyword || searchable.includes(keyword));
+  });
+
+  resultCount.textContent = `${filtered.length}件の教材`;
+  emptyState.hidden = filtered.length > 0;
+  grid.hidden = filtered.length === 0;
+  grid.innerHTML = filtered.map(item => `
+    <button class="worksheet-card" type="button" data-id="${item.id}" aria-label="${item.title}のプレビューを開く">
+      <span class="card-meta"><span class="subject-tag">${item.subject}</span><span>${item.grade}</span></span>
+      <span class="card-title">${item.title}</span>
+      <span class="card-description">${item.description}</span>
+      <span class="card-bottom"><span>${item.level}　·　全${item.questions.length}問</span><span class="card-arrow" aria-hidden="true">↗</span></span>
+    </button>`).join("");
+}
+
+function openPreview(id) {
+  const item = worksheets.find(entry => entry.id === id);
+  if (!item) return;
+  document.getElementById("dialogTitle").textContent = item.title;
+  const questions = item.questions.map((question,index) => `
+    <div class="question-block"><p><b>${String(index + 1).padStart(2,"0")}</b>${question}</p><div class="answer-line"></div></div>`).join("");
+  document.getElementById("previewContent").innerHTML = `
+    <article class="sample-sheet">
+      <div class="sample-meta">${item.grade}　/　${item.subject}　/　${item.unit}</div>
+      <h3>${item.title}</h3>
+      <div class="name-row">名前：________________________　日付：____月____日</div>
+      <p class="sheet-instruction">次の問いに答えなさい。</p>
+      ${questions}
+    </article>`;
+  dialog.showModal();
+}
+
+[search,grade,subject].forEach(control => control.addEventListener("input",render));
+document.getElementById("resetFilters").addEventListener("click",resetFilters);
+document.getElementById("emptyReset").addEventListener("click",resetFilters);
+function resetFilters() {
+  search.value = "";
+  grade.value = "all";
+  subject.value = "all";
+  render();
+  search.focus();
+}
+grid.addEventListener("click",event => {
+  const card = event.target.closest("[data-id]");
+  if (card) openPreview(Number(card.dataset.id));
+});
+document.querySelector(".close-dialog").addEventListener("click",() => dialog.close());
+dialog.addEventListener("click",event => { if (event.target === dialog) dialog.close(); });
+document.getElementById("printButton").addEventListener("click",() => window.print());
+
+const menu = document.querySelector(".menu-toggle");
+const nav = document.querySelector(".main-nav");
+menu.addEventListener("click",() => {
+  const expanded = menu.getAttribute("aria-expanded") === "true";
+  menu.setAttribute("aria-expanded",String(!expanded));
+  nav.classList.toggle("mobile-open",!expanded);
+});
+nav.querySelectorAll("a").forEach(link => link.addEventListener("click",() => {
+  nav.classList.remove("mobile-open");
+  menu.setAttribute("aria-expanded","false");
+}));
+document.addEventListener("keydown",event => {
+  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+    event.preventDefault();
+    search.focus();
+    document.getElementById("library").scrollIntoView({behavior:"smooth"});
+  }
+  if (event.key === "Escape" && dialog.open) dialog.close();
+});
+render();
