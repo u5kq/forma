@@ -38,6 +38,11 @@
       ${q.type==="choice" ? `<div class="test-paper-choices">${(q.choices||[]).map((choice,j)=>`<div>□ ${String.fromCharCode(65+j)}　${esc(choice)}</div>`).join("")}</div>` : ""}
       <div class="test-answer-space"></div>
     </section>`;
+  const answerSheetQuestion=(q,i)=>`
+    <section class="test-paper-question test-answer-sheet-question">
+      <h4>問 ${i+1} <small>（${Number(q.points)||0}点）</small></h4>
+      ${q.type==="choice" ? '<div class="test-answer-sheet-choice">解答：　A　・　B　・　C　・　D　（該当するものを記入）</div>' : '<div class="test-answer-sheet-lines"></div>'}
+    </section>`;
   const answerQuestion=(q,i,withExplanation)=>`
     <section class="test-paper-question">
       <h4>問 ${i+1}　${esc(q.text)} <small>（${Number(q.points)||0}点）</small></h4>
@@ -51,10 +56,11 @@
     if(!activeTest)return;
     const mode=modeSelect.value;
     const isStudent=mode==="student";
-    const body=isStudent?activeTest.questions.map(studentQuestion).join(""):activeTest.questions.map((q,i)=>answerQuestion(q,i,mode==="explanations")).join("");
-    const modeName=isStudent?"生徒配布用":mode==="answers"?"模範解答":"解説・採点基準付き解答";
+    const isAnswerSheet=mode==="answer-sheet";
+    const body=isStudent?activeTest.questions.map(studentQuestion).join(""):isAnswerSheet?activeTest.questions.map(answerSheetQuestion).join(""):activeTest.questions.map((q,i)=>answerQuestion(q,i,mode==="explanations")).join("");
+    const modeName=isStudent?"生徒配布用":isAnswerSheet?"答案用紙":mode==="answers"?"模範解答":"解説・採点基準付き解答";
     dialogTitle.textContent=activeTest.title+" — "+modeName;
-    previewContent.innerHTML=`<article class="test-paper">${header(activeTest)}${isStudent?studentIdentity(activeTest):""}<p class="test-paper-instruction">${isStudent?"次の問いに答えなさい。":"先生用資料："+modeName+"。"}</p>${body}<div class="test-paper-total">合計 ${total(activeTest)} 点</div>${footer()}</article>`;
+    previewContent.innerHTML=`<article class="test-paper">${header(activeTest)}${isStudent||isAnswerSheet?studentIdentity(activeTest):""}<p class="test-paper-instruction">${isStudent?"次の問いに答えなさい。":isAnswerSheet?"各問の解答を記入しなさい。":"先生用資料："+modeName+"。"}</p>${body}<div class="test-paper-total">合計 ${total(activeTest)} 点</div>${footer()}</article>`;
   }
   previewButton.addEventListener("click",()=>{
     activeTest=collectTest();
