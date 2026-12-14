@@ -218,12 +218,12 @@ html,body{background:var(--paper);color:var(--ink)}
 .bank-import-heading h3{margin:7px 0 5px;font-size:1.25rem;letter-spacing:-.04em}
 .bank-import-heading p,.bank-import-status{margin:0;color:#666;font-size:.88rem;line-height:1.7}
 .bank-import-mark{display:grid;place-items:center;width:38px;height:38px;background:var(--lime);border:1.5px solid var(--ink);font-size:1.4rem;font-weight:900}
-.bank-import-controls{display:grid;grid-template-columns:1.5fr 1fr .8fr auto;gap:12px;align-items:end}
+.bank-import-controls{display:grid;grid-template-columns:1fr 1fr 1.7fr 1fr .9fr auto;gap:12px;align-items:end}
 .bank-import-controls label{display:grid;gap:7px;font-size:.82rem;font-weight:800}
 .bank-import-controls select{width:100%;min-height:46px;padding:0 12px;border:1px solid #aaa;background:#fff;color:var(--ink);font:inherit}
 .bank-import-controls .primary-button{min-height:46px;white-space:nowrap}
 .bank-import-status{margin-top:13px;padding-top:12px;border-top:1px solid var(--line)}
-@media(max-width:760px){.bank-import-panel{padding:16px}.bank-import-controls{grid-template-columns:1fr 1fr}.bank-import-controls label:first-child{grid-column:1/-1}.bank-import-controls .primary-button{grid-column:1/-1;width:100%}}
+@media(max-width:760px){.bank-import-panel{padding:16px}.bank-import-controls{grid-template-columns:1fr 1fr}.bank-import-controls label:nth-child(3){grid-column:1/-1}.bank-import-controls .primary-button{grid-column:1/-1;width:100%}}
 
 
 /* Test quality control panel */
