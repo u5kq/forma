@@ -5,6 +5,8 @@
   const paper=document.getElementById("printPaper");
   const orientation=document.getElementById("printOrientation");
   const textSize=document.getElementById("printTextSize");
+  const printButton=document.getElementById("printButton");
+  const topPrintButton=document.getElementById("printButtonTop");
   if(!dialog||!paper||!orientation||!textSize)return;
   const style=document.createElement("style");
   style.id="formaDynamicPrintRules";
@@ -17,8 +19,13 @@
     dialog.classList.toggle("print-large",textSize.value==="large");
     dialog.dataset.printPaper=size.toLowerCase();
     dialog.dataset.printOrientation=direction;
+    if(printButton)printButton.innerHTML=size+"で印刷する <span>↗</span>";
+    if(topPrintButton)topPrintButton.textContent=size+"で印刷する ↗";
   }
+  const print=()=>{apply();window.print();};
   [paper,orientation,textSize].forEach(control=>control.addEventListener("change",apply));
+  printButton?.addEventListener("click",print);
+  topPrintButton?.addEventListener("click",print);
   apply();
   window.addEventListener("beforeprint",apply);
 })();
