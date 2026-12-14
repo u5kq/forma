@@ -29,7 +29,7 @@
     emptyState.hidden = filtered.length > 0;
     grid.hidden = filtered.length === 0;
     grid.innerHTML = filtered.map(item => `
-      <button class="worksheet-card" type="button" data-id="${item.id}" aria-label="${escapeHtml(item.title)}のプレビューを開く">
+      <article class="worksheet-card" tabindex="0" data-id="${item.id}" aria-label="${escapeHtml(item.title)}のプレビューを開く">
         <span class="card-favorite" role="button" tabindex="0" data-favorite="${item.id}" aria-label="お気に入り" aria-pressed="${favorites.has(item.id)}">${favorites.has(item.id) ? "★" : "☆"}</span>
         <span class="card-meta"><span class="subject-tag">${escapeHtml(item.subject)}</span><span>${escapeHtml(item.grade)}</span></span>
         <span class="card-title">${escapeHtml(item.title)}</span>
@@ -56,7 +56,9 @@
   },true);
   grid.addEventListener("keydown",event=>{
     const fav=event.target.closest("[data-favorite]");
-    if(fav && (event.key==="Enter" || event.key===" ")){event.preventDefault();fav.click();}
+    if(fav && (event.key==="Enter" || event.key===" ")){event.preventDefault();fav.click();return;}
+    const card=event.target.closest("[data-id]");
+    if(card && event.target===card && (event.key==="Enter" || event.key===" ")){event.preventDefault();openPreview(Number(card.dataset.id));}
   });
   const originalReset = resetFilters;
   resetFilters = function(){
@@ -65,7 +67,7 @@
     if(sortFilter)sortFilter.value="recommended";
     showFavorites=false;
     favoritesButton?.setAttribute("aria-pressed","false");
-    if(favoritesButton)favoritesButton.textContent="☆ おお気に入り".replace("お",""); 
+    if(favoritesButton)favoritesButton.textContent="☆ お気に入り"; 
     render(); search.focus();
   };
 
