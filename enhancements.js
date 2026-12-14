@@ -35,7 +35,7 @@
         <span class="card-title">${escapeHtml(item.title)}</span>
         <span class="card-description">${escapeHtml(item.description)}</span>
         <span class="card-bottom"><span>${escapeHtml(item.level)}　·　全${item.questions.length}問</span><span class="card-arrow" aria-hidden="true">↗</span></span>
-      </button>`).join("");
+      </article>`).join("");
   };
 
   [search,grade,subject,levelFilter,sortFilter].filter(Boolean).forEach(el=>el.addEventListener("input",render));
