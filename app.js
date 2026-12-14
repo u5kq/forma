@@ -69,7 +69,7 @@ grid.addEventListener("click",event => {
 });
 document.querySelector(".close-dialog").addEventListener("click",() => dialog.close());
 dialog.addEventListener("click",event => { if (event.target === dialog) dialog.close(); });
-document.getElementById("printButton").addEventListener("click",() => window.print());
+// Print actions are registered in print-settings.js after page settings are initialized.
 
 const menu = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".main-nav");
