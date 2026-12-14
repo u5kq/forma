@@ -1,4 +1,4 @@
-/* FORMA. teacher-ready print output */
+/* FORMA. teacher-ready test preview and print */
 (() => {
   const modeSelect=document.getElementById("previewMode");
   const previewButton=document.getElementById("previewTest");
@@ -12,9 +12,11 @@
     const parts=value.split("-");
     return parts.length===3 ? parts[0]+"年"+Number(parts[1])+"月"+Number(parts[2])+"日" : value;
   };
+  const total=test=>test.questions.reduce((n,q)=>n+(Number(q.points)||0),0);
   const header=test=>`
     <header class="test-paper-header">
       <div class="test-paper-brand">FORMA. / TEST STUDIO</div>
+      ${test.school?`<div class="test-paper-school">${esc(test.school)}</div>`:""}
       <h3>${esc(test.title)}</h3>
       <div class="test-paper-meta">
         <span>${esc(test.grade)}</span><span>${esc(test.subject)}</span>
@@ -26,8 +28,9 @@
     </header>`;
   const studentIdentity=test=>`
     <div class="test-paper-ident">
-      <span>${test.school?esc(test.school)+"　":""}${test.className?esc(test.className)+"　":""}組</span>
-      <span>出席番号：</span><span>氏名：</span><span>得点：　　　　／ ${test.questions.reduce((n,q)=>n+(Number(q.points)||0),0)}点</span>
+      <span>クラス：${esc(test.className||"")}</span>
+      <span>出席番号：</span><span>氏名：</span>
+      <span>得点：　　　　／ ${total(test)}点</span>
     </div>`;
   const studentQuestion=(q,i)=>`
     <section class="test-paper-question">
@@ -39,32 +42,24 @@
     <section class="test-paper-question">
       <h4>問 ${i+1}　${esc(q.text)} <small>（${Number(q.points)||0}点）</small></h4>
       <div class="test-paper-answer"><strong>模範解答：</strong>${q.answer?esc(q.answer):"未設定"}</div>
-      ${withExplanation?`<div class="test-paper-explanation"><strong>解説・採点時の補足：</strong><br>${q.explanation?esc(q.explanation):"解説は未設定です。"}</div>`:""}
+      ${withExplanation?`
+        <div class="test-paper-explanation"><strong>解説：</strong><br>${q.explanation?esc(q.explanation):"解説は未設定です。"}</div>
+        <div class="test-paper-rubric"><strong>採点基準・部分点：</strong><br>${q.rubric?esc(q.rubric):"採点基準は未設定です。"}</div>`:""}
     </section>`;
-  const footer=()=>`<footer class="test-paper-footer"><span>作成・配布前に内容をご確認ください。</span><span>FORMA. — 学びを、形にする。</span></footer>`;
+  const footer=()=>`<footer class="test-paper-footer"><span>配布前に内容・解答をご確認ください。</span><span>FORMA. — 学びを、形にする。</span></footer>`;
   function render(){
     if(!activeTest)return;
     const mode=modeSelect.value;
     const isStudent=mode==="student";
-    const body=isStudent
-      ? activeTest.questions.map(studentQuestion).join("")
-      : activeTest.questions.map((q,i)=>answerQuestion(q,i,mode==="explanations")).join("");
-    dialogTitle.textContent=activeTest.title+(isStudent?" — 生徒配布用":mode==="answers"?" — 模範解答":" — 解説付き解答");
-    previewContent.innerHTML=`
-      <article class="test-paper">
-        ${header(activeTest)}
-        ${isStudent?studentIdentity(activeTest):""}
-        <p class="test-paper-instruction">${isStudent?"次の問いに答えなさい。":"各問題の模範解答"+(mode==="explanations"?"と解説":"")+"を確認してください。"}</p>
-        ${body}
-        <div class="test-paper-total">合計 ${activeTest.questions.reduce((n,q)=>n+(Number(q.points)||0),0)} 点</div>
-        ${footer()}
-      </article>`;
+    const body=isStudent?activeTest.questions.map(studentQuestion).join(""):activeTest.questions.map((q,i)=>answerQuestion(q,i,mode==="explanations")).join("");
+    const modeName=isStudent?"生徒配布用":mode==="answers"?"模範解答":"解説・採点基準付き解答";
+    dialogTitle.textContent=activeTest.title+" — "+modeName;
+    previewContent.innerHTML=`<article class="test-paper">${header(activeTest)}${isStudent?studentIdentity(activeTest):""}<p class="test-paper-instruction">${isStudent?"次の問いに答えなさい。":"先生用資料："+modeName+"。"}</p>${body}<div class="test-paper-total">合計 ${total(activeTest)} 点</div>${footer()}</article>`;
   }
   previewButton.addEventListener("click",()=>{
     activeTest=collectTest();
-    if(!activeTest.questions.length)return;
-    modeSelect.value="student";
-    render();
+    if(!activeTest.questions.length){alert("問題を1問以上追加してください。");return;}
+    modeSelect.value="student";render();
     if(!dialog.open)dialog.showModal();
   });
   modeSelect.addEventListener("change",render);
