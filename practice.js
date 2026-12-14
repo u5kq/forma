@@ -62,6 +62,7 @@
       const previous=history[id]||{attempts:0,best:0};
       history[id]={attempts:previous.attempts+1,best:Math.max(previous.best,percent),last:percent,lastAt:new Date().toISOString()};
       localStorage.setItem(key,JSON.stringify(history));
+      window.dispatchEvent(new CustomEvent("forma:progress-updated"));
     }catch(e){}
     workspace.innerHTML=`
       <div class="practice-result">
