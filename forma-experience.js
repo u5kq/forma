@@ -25,11 +25,61 @@
       description: "FORMA.オリジナル問題 " + entry.questions.length + "問。解答・解説付き。",
       level: "標準",
       unit: entry.unit,
-      questions
+      questions,
+      bankQuestions: entry.questions
     };
     if (existing) Object.assign(existing, record);
     else worksheets.push(record);
   });
+
+
+  // Library previews use the same four output modes as teacher-created tests.
+  const previewDialog = document.getElementById("previewDialog");
+  const previewMode = document.getElementById("previewMode");
+  const previewContent = document.getElementById("previewContent");
+  const previewTitle = document.getElementById("dialogTitle");
+  const htmlEscape = value => String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[ch]));
+  let activeLibraryItem = null;
+  function renderLibraryPreview() {
+    if (!activeLibraryItem?.bankQuestions) return;
+    const mode = previewMode.value;
+    const questions = activeLibraryItem.bankQuestions;
+    const isStudent = mode === "student";
+    const isSheet = mode === "answer-sheet";
+    const body = questions.map((q, i) => {
+      const title = `<h4>問 ${i + 1}　${htmlEscape(q.text)}</h4>`;
+      if (isStudent) return `<section class="test-paper-question">${title}
+        ${q.choices?.length ? `<div class="test-paper-choices">${q.choices.map((choice,j)=>`<div>□ ${String.fromCharCode(65+j)}　${htmlEscape(choice)}</div>`).join("")}</div>` : ""}
+        <div class="test-answer-space"></div></section>`;
+      if (isSheet) return `<section class="test-paper-question">${title}<div class="test-answer-space"></div></section>`;
+      return `<section class="test-paper-question">${title}
+        <div class="test-paper-answer"><strong>正解：</strong>${htmlEscape(q.answer)}</div>
+        ${mode === "explanations" ? `<div class="test-paper-explanation"><strong>解説：</strong><br>${htmlEscape(q.explanation)}</div>` : ""}
+      </section>`;
+    }).join("");
+    const label = isStudent ? "問題用紙" : isSheet ? "答案用紙" : mode === "answers" ? "解答" : "解説付き解答";
+    previewTitle.textContent = activeLibraryItem.title + " — " + label;
+    previewContent.innerHTML = `<article class="test-paper">
+      <header class="test-paper-header"><div class="test-paper-brand">FORMA. / ORIGINAL QUESTION BANK</div>
+      <h3>${htmlEscape(activeLibraryItem.title)}</h3>
+      <div class="test-paper-meta"><span>${htmlEscape(activeLibraryItem.grade)}</span><span>${htmlEscape(activeLibraryItem.subject)}</span><span>${htmlEscape(activeLibraryItem.unit)}</span><span>${questions.length}問</span></div></header>
+      <div class="test-paper-ident"><span>クラス：</span><span>番号：</span><span>氏名：</span><span>得点：</span></div>
+      <p class="test-paper-instruction">${isStudent ? "次の問いに答えなさい。" : isSheet ? "各問の解答を記入しなさい。" : "解答を確認し、必要に応じて解説を読みましょう。"}</p>
+      ${body}<footer class="test-paper-footer"><span>問題・解答は学習用のオリジナル教材です。</span><span>FORMA. — 学びを、形にする。</span></footer>
+    </article>`;
+  }
+  const originalOpenPreview = window.openPreview;
+  window.openPreview = function(id) {
+    const item = worksheets.find(entry => entry.id === id);
+    if (!item?.bankQuestions) return originalOpenPreview(id);
+    activeLibraryItem = item;
+    previewMode.value = "student";
+    renderLibraryPreview();
+    if (!previewDialog.open) previewDialog.showModal();
+  };
+  previewMode.addEventListener("change", renderLibraryPreview);
 
   const grid = document.getElementById("learningMapGrid");
   const gradeSelect = document.getElementById("mapGrade");
