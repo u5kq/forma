@@ -92,7 +92,54 @@ document.addEventListener("keydown",event => {
 });
 render();
 
-// FORMA. TEST STUDIO
+
+// Middle-school curriculum map: grade -> subject -> commonly used unit/topic labels.
+const FORMA_CURRICULUM = {
+"中学1年":{
+"国語":["言葉の単位・文の成分","漢字・語句・語彙","説明文・論説文","文学的文章・小説","詩・短歌・俳句","古文入門・歴史的仮名遣い","漢文入門","文法・品詞","話すこと・聞くこと","書くこと・意見文","情報の整理・引用"],
+"社会":["世界の姿・地球儀と地図","世界各地の人々の生活と環境","世界の諸地域","日本の姿・地域構成","身近な地域の調査","古代文明と日本の成り立ち","縄文・弥生時代","古墳時代・飛鳥時代","奈良時代","平安時代","歴史資料の読み取り"],
+"数学":["正の数・負の数","文字と式","一次方程式","比例と反比例","平面図形","空間図形","データの活用・ヒストグラム"],
+"理科":["身近な生物の観察","植物の体のつくりとはたらき","動物の分類と体のつくり","身のまわりの物質","気体の性質と発生","水溶液の性質","状態変化","光の性質","音の性質","力のはたらき","火山・地震・地層"],
+"英語":["アルファベット・音とつづり","be動詞","一般動詞","疑問詞・疑問文","can","名詞・代名詞・複数形","三人称単数現在","現在進行形","過去形","命令文・助動詞","There is / are","接続詞・前置詞","読解・リスニング・英作文"],
+"音楽":["歌唱・発声・合唱","日本の歌・歌曲","鑑賞・曲想と音楽の構造","リズム・拍子","音符・休符・記号","器楽・リコーダー等","旋律・音階・創作"],
+"美術":["鉛筆デッサン・形と色","構成・色彩・配色","絵画・表現","彫刻・立体表現","デザイン・伝える表現","鑑賞・美術文化"],
+"保健体育":["体つくり運動","陸上競技","器械運動","球技","武道・ダンス","水泳","健康な生活と病気の予防","心身の発達と心の健康","運動と健康・安全"],
+"技術・家庭":["材料と加工の技術","木材・金属・プラスチックの性質","製図・設計・製作","情報とコンピュータの基礎","家庭生活と自立","食生活と栄養","衣生活・住生活の基礎","消費生活と環境"]
+},
+"中学2年":{
+"国語":["漢字・語句・語彙の拡充","説明文・論説文の構成","小説・人物の心情","随筆・表現の工夫","短歌・俳句・詩","古文・現代語訳と仮名遣い","漢文・訓読の基礎","文法・用言と活用","敬語・語句の使い分け","話し合い・プレゼンテーション","意見文・論証"],
+"社会":["日本の地域的特色と地域区分","日本の諸地域・九州","中国・四国","近畿","中部","関東","東北","北海道","身近な地域の課題","近世の日本・ヨーロッパの動き","安土桃山時代","江戸幕府と鎖国","産業・交通・文化の発展","幕末と明治維新"],
+"数学":["式の計算","連立方程式","一次関数","平行と合同","三角形・四角形","図形の証明","確率","データの比較・箱ひげ図"],
+"理科":["化学変化と原子・分子","物質の分解・化合","酸化と還元","化学変化と質量","生物と細胞","植物・動物の体のつくりとはたらき","消化・吸収・呼吸・血液循環","刺激と反応","気象観測","空気中の水蒸気・雲・前線","日本の天気"],
+"英語":["過去進行形","未来表現","助動詞","不定詞","動名詞","比較","接続詞","There is / are の応用"," to不定詞・動名詞の使い分け","受け身","文型・目的語と補語","読解・リスニング・英作文"],
+"音楽":["合唱・パートの役割","歌唱表現・曲想","日本の伝統音楽","世界の諸民族の音楽","器楽合奏","音楽の構成・形式","音楽づくり・創作","鑑賞・批評"],
+"美術":["遠近法・空間表現","絵画・版画","彫刻・立体構成","デザイン・文字と伝達","工芸・素材の表現","日本・世界の美術史","作品鑑賞・批評"],
+"保健体育":["体つくり運動","陸上競技","器械運動","球技","武道・ダンス","水泳","傷害の防止","健康と環境","生活習慣と健康","喫煙・飲酒・薬物乱用の防止"],
+"技術・家庭":["エネルギー変換の技術","電気・機械のしくみ","製作品の設計・製作","情報の技術・プログラミング","ネットワークと情報モラル","食品の選択と調理","中学生に必要な栄養","衣服の選択・手入れ","住まいと安全","消費者の権利と責任"]
+},
+"中学3年":{
+"国語":["論説文・論理展開と要旨","小説・人物像と主題","随筆・表現と構成","詩・俳句・短歌の鑑賞","古典・歴史的仮名遣いと読解","古文の文法・助動詞の基礎","漢文・返り点と書き下し文","文法・付属語と文の構造","敬語・表現の推敲","批評文・意見文・小論文","情報の比較・引用と要約"],
+"社会":["現代社会と私たちの生活","人権と日本国憲法","民主政治と国会","内閣・裁判所・三権分立","地方自治","消費生活と経済","市場経済・価格と金融","財政・社会保障","国際社会と平和","地球環境・資源・エネルギー","近代日本の成立","日清・日露戦争と近代化","第一次世界大戦と日本","第二次世界大戦と戦後改革","現代の日本と世界"],
+"数学":["式の展開と因数分解","平方根","二次方程式","関数 y=ax²","図形と相似","平行線と線分の比","円周角の定理","三平方の定理","標本調査"],
+"理科":["水溶液とイオン","電池とイオン","酸・アルカリと中和","生物の成長と生殖","遺伝の規則性と遺伝子","生物の進化と多様性","天体の動きと地球の自転","太陽系と宇宙","月・金星の見え方","自然と人間","科学技術と環境","エネルギー資源と持続可能性"],
+"英語":["現在完了","現在完了進行形","受け身の応用","分詞・後置修飾","関係代名詞","間接疑問文","仮定法","使役・知覚などの表現","長文読解・要約","リスニング・スピーキング","条件英作文・自由英作文"],
+"音楽":["合唱・合唱表現の深化","歌唱・器楽の表現","日本の伝統音楽と文化","世界の音楽と文化","音楽の形式・構成","創作・旋律と和声","鑑賞・批評・音楽と社会"],
+"美術":["自己表現・テーマ制作","絵画・版画の表現","立体・空間表現","デザインと社会・情報","工芸・生活と美術","日本美術・西洋美術","作品の比較鑑賞・批評"],
+"保健体育":["体つくり運動","陸上競技","器械運動","球技","武道・ダンス","水泳","健康と生活習慣","感染症の予防","保健・医療機関の利用","環境衛生と健康","体育理論・運動やスポーツの意義"],
+"技術・家庭":["材料と加工の技術の活用","エネルギー変換の技術の活用","生物育成の技術","情報の技術・計測と制御","プログラミングによる問題解決","家族・家庭生活と自立","幼児の生活と家族","食生活の課題と献立","衣生活・住生活の課題","消費生活と環境・持続可能な暮らし"]
+}};
+function refreshUnitOptions(){
+ const subject=document.getElementById("testSubject")?.value;
+ const grade=document.getElementById("testGrade")?.value;
+ const unit=document.getElementById("testUnit");
+ if(!unit)return;
+ const units=FORMA_CURRICULUM[grade]?.[subject]||[];
+ unit.innerHTML='<option value="">単元を選択（任意）</option>'+units.map(x=>'<option value="'+safe(x)+'">'+safe(x)+'</option>').join("");
+}
+document.getElementById("testSubject")?.addEventListener("change",refreshUnitOptions);
+document.getElementById("testGrade")?.addEventListener("change",refreshUnitOptions);
+refreshUnitOptions();
+\n// FORMA. TEST STUDIO
 const editor = document.getElementById("questionEditor");
 let testQuestions = [
   {id:1,type:"choice",text:"次の計算をしなさい。(+5) + (−8)",choices:["−3","3","−13","13"],answer:"−3",points:5}
@@ -165,7 +212,7 @@ try{
     document.getElementById("testTitle").value=draft.title||"";
     document.getElementById("testFormat").value=draft.format||"小テスト";
     document.getElementById("testSubject").value=draft.subject||"数学";
-    document.getElementById("testGrade").value=draft.grade||"中学1年";
+    document.getElementById("testGrade").value=draft.grade||"中学1年";\n    refreshUnitOptions();\n    document.getElementById("testUnit").value=draft.unit||"";
     document.getElementById("testMinutes").value=draft.minutes||0;
     if(Array.isArray(draft.questions)&&draft.questions.length){testQuestions=draft.questions;nextQuestionId=Math.max(...testQuestions.map(q=>q.id))+1;}
   }
@@ -180,8 +227,8 @@ document.getElementById("previewTest").addEventListener("click",()=>{
   dialog.showModal();
 });
 function buildAppsScript(test){
-  const payload=JSON.stringify({title:test.title,format:test.format,subject:test.subject,grade:test.grade,minutes:test.minutes,questions:test.questions.map(q=>({type:q.type,text:q.text,choices:q.choices,answer:q.answer,points:q.points}))});
-  return `function createFormaGoogleForm() {\n  const data = ${payload};\n  const form = FormApp.create(data.title);\n  form.setIsQuiz(true);\n  form.setDescription(data.grade + " / " + data.subject + " / " + data.format + (data.minutes ? " / 制限時間 " + data.minutes + "分" : ""));\n  data.questions.forEach((q, index) => {\n    if (q.type === "choice") {\n      const item = form.addMultipleChoiceItem();\n      item.setTitle((index + 1) + ". " + q.text);\n      const choices = (q.choices || []).map(value => item.createChoice(value, value === q.answer));\n      item.setChoices(choices);\n      item.setPoints(Number(q.points) || 0);\n      item.setRequired(true);\n    } else {\n      const item = form.addTextItem();\n      item.setTitle((index + 1) + ". " + q.text);\n      item.setHelpText("記述式の回答は、フォーム送信後に採点者が確認してください。");\n      item.setRequired(true);\n    }\n  });\n  Logger.log("回答用URL: " + form.getPublishedUrl());\n  Logger.log("編集用URL: " + form.getEditUrl());\n}\n`;
+  const payload=JSON.stringify({title:test.title,format:test.format,subject:test.subject,grade:test.grade,unit:test.unit,minutes:test.minutes,questions:test.questions.map(q=>({type:q.type,text:q.text,choices:q.choices,answer:q.answer,points:q.points}))});
+  return `function createFormaGoogleForm() {\n  const data = ${payload};\n  const form = FormApp.create(data.title);\n  form.setIsQuiz(true);\n  form.setDescription(data.grade + " / " + data.subject + (data.unit ? " / " + data.unit : "") + " / " + data.format + (data.minutes ? " / 制限時間 " + data.minutes + "分" : ""));\n  data.questions.forEach((q, index) => {\n    if (q.type === "choice") {\n      const item = form.addMultipleChoiceItem();\n      item.setTitle((index + 1) + ". " + q.text);\n      const choices = (q.choices || []).map(value => item.createChoice(value, value === q.answer));\n      item.setChoices(choices);\n      item.setPoints(Number(q.points) || 0);\n      item.setRequired(true);\n    } else {\n      const item = form.addTextItem();\n      item.setTitle((index + 1) + ". " + q.text);\n      item.setHelpText("記述式の回答は、フォーム送信後に採点者が確認してください。");\n      item.setRequired(true);\n    }\n  });\n  Logger.log("回答用URL: " + form.getPublishedUrl());\n  Logger.log("編集用URL: " + form.getEditUrl());\n}\n`;
 }
 document.getElementById("googleFormExport").addEventListener("click",()=>{
   const test=collectTest();
