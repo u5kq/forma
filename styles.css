@@ -156,3 +156,80 @@ button{-webkit-tap-highlight-color:transparent}
 .site-footer>a:not(.brand){font-size:10px;color:#777}
 @media(max-width:760px){.policy-section{padding:50px 24px 35px}.policy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.policy-grid article:nth-child(2){border-right:0}.policy-grid article:nth-child(-n+2){border-bottom:1px solid var(--line)}.policy-heading{display:block}.policy-heading>p{margin-top:10px}}
 @media(max-width:540px){.policy-section{padding:45px 18px 30px}.policy-grid article{padding:13px}.policy-heading h2{font-size:25px}.related-site{gap:14px}.site-footer>a:not(.brand){width:100%}}
+
+/* FORMA. motion & interaction system */
+:root{--ease-out:cubic-bezier(.22,1,.36,1);--ease-smooth:cubic-bezier(.2,.7,.2,1);--motion-fast:180ms;--motion-base:320ms;--motion-slow:650ms}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{animation:page-enter .7s var(--ease-out) both}
+@keyframes page-enter{from{opacity:0}to{opacity:1}}
+.site-header{transition:box-shadow var(--motion-base) ease,background var(--motion-base) ease,border-color var(--motion-base) ease}
+.site-header:has(+ main) {backdrop-filter:saturate(150%) blur(14px)}
+.brand{transition:opacity var(--motion-fast) ease,transform var(--motion-fast) var(--ease-out)}
+.brand:hover{opacity:.72;transform:translateY(-1px)}
+.brand-mark{transition:transform var(--motion-base) var(--ease-out),background var(--motion-fast) ease}
+.brand:hover .brand-mark{transform:rotate(-7deg)}
+.main-nav a,.header-link,.related-site a,.policy-grid a{transition:color var(--motion-fast) ease,opacity var(--motion-fast) ease}
+.main-nav a:hover,.related-site a:hover,.policy-grid a:hover{opacity:.58}
+.header-link{transition:background var(--motion-fast) ease,color var(--motion-fast) ease,border-color var(--motion-fast) ease,transform var(--motion-fast) var(--ease-out)}
+.header-link:hover{background:#111;color:white;border-color:#111;transform:translateY(-2px)}
+.primary-button,.google-export,.outline-button,.clear-button,.empty-state button,.close-dialog,.menu-toggle{transition:background var(--motion-fast) ease,color var(--motion-fast) ease,border-color var(--motion-fast) ease,transform var(--motion-fast) var(--ease-out),box-shadow var(--motion-fast) ease}
+.primary-button:hover,.google-export:hover{transform:translateY(-2px);box-shadow:0 8px 22px #00000012}
+.primary-button:active,.google-export:active,.outline-button:active{transform:translateY(0) scale(.985)}
+.hero-inner{animation:rise-in .8s .08s var(--ease-out) both}
+.hero-side{animation:rise-in .9s .2s var(--ease-out) both;overflow:hidden}
+.sheet-preview{transform:rotate(1.2deg);transition:transform .55s var(--ease-out),box-shadow .55s var(--ease-out)}
+.hero-side:hover .sheet-preview{transform:translateY(-5px) rotate(0);box-shadow:0 22px 48px #00000012}
+@keyframes rise-in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.section-heading{transition:opacity var(--motion-base) ease}
+.search-panel{transition:border-color var(--motion-base) ease,box-shadow var(--motion-base) ease}
+.search-panel:focus-within{border-color:#999;box-shadow:0 8px 26px #00000007}
+.search-field input{transition:color var(--motion-fast) ease}
+.filter-control select{transition:border-color var(--motion-fast) ease,background var(--motion-fast) ease}
+.filter-control select:hover{border-color:#aaa}
+.worksheet-card{position:relative;overflow:hidden;transition:transform .32s var(--ease-out),border-color .25s ease,box-shadow .32s var(--ease-out),background .25s ease}
+.worksheet-card::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;background:#111;transform:scaleX(0);transform-origin:left;transition:transform .38s var(--ease-out)}
+.worksheet-card:hover{transform:translateY(-4px);border-color:#c7c7c7;box-shadow:0 14px 34px #00000009}
+.worksheet-card:hover::after,.worksheet-card:focus-visible::after{transform:scaleX(1)}
+.card-arrow{display:inline-block;transition:transform .3s var(--ease-out)}
+.worksheet-card:hover .card-arrow{transform:translate(3px,-3px)}
+.worksheet-card.is-entering{animation:card-enter .48s var(--ease-out) both}
+@keyframes card-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.test-studio{scroll-margin-top:88px}
+.studio-main,.studio-aside,.policy-grid article{transition:border-color var(--motion-base) ease,box-shadow var(--motion-base) ease}
+.studio-main:focus-within{border-color:#c8c8c8}
+.question-edit-card{transition:border-color var(--motion-fast) ease,transform var(--motion-fast) var(--ease-out),box-shadow var(--motion-fast) ease;animation:card-enter .4s var(--ease-out) both}
+.question-edit-card:focus-within{border-color:#aaa;box-shadow:0 6px 18px #00000006}
+.question-edit-card:hover{border-color:#d1d1d1}
+.outline-button:hover,.empty-state button:hover{background:#111;color:white;border-color:#111;transform:translateY(-1px)}
+.remove-question{transition:color var(--motion-fast) ease,transform var(--motion-fast) ease}
+.remove-question:hover{color:#111;transform:scale(1.04)}
+.studio-aside{transition:box-shadow var(--motion-base) ease}
+.studio-aside:hover{box-shadow:0 12px 32px #00000008}
+.about-section,.policy-section{scroll-margin-top:90px}
+.policy-grid article:hover{background:#fafafa}
+.related-site a{position:relative}
+.related-site a::after{content:"";position:absolute;left:0;right:100%;bottom:-4px;height:1px;background:#111;transition:right .28s var(--ease-out)}
+.related-site a:hover::after{right:0}
+.preview-dialog{opacity:0;transform:translateY(14px) scale(.985);transition:opacity .25s ease,transform .35s var(--ease-out),overlay .35s allow-discrete,display .35s allow-discrete}
+.preview-dialog[open]{opacity:1;transform:translateY(0) scale(1)}
+@starting-style{.preview-dialog[open]{opacity:0;transform:translateY(14px) scale(.985)}}
+.preview-dialog::backdrop{background:#0000;transition:background .3s ease}
+.preview-dialog[open]::backdrop{background:#0008}
+@starting-style{.preview-dialog[open]::backdrop{background:#0000}}
+.close-dialog:hover{background:#111;color:white;border-color:#111;transform:rotate(90deg)}
+.menu-toggle{cursor:pointer}
+.menu-toggle:hover{transform:rotate(90deg)}
+.empty-state{animation:rise-in .35s var(--ease-out) both}
+.script-output{animation:rise-in .4s var(--ease-out) both}
+#exportStatus{transition:opacity var(--motion-fast) ease}
+:focus-visible{outline:2px solid #777;outline-offset:3px}
+@media(max-width:540px){
+ .main-nav{opacity:0;transform:translateY(-8px);transition:opacity .22s ease,transform .28s var(--ease-out),display .28s allow-discrete}
+ .main-nav.mobile-open{opacity:1;transform:translateY(0)}
+ @starting-style{.main-nav.mobile-open{opacity:0;transform:translateY(-8px)}}
+ .worksheet-card:hover{transform:translateY(-2px)}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
