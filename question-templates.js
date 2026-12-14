@@ -18,13 +18,32 @@
     proof:{label:"証明・論述",hint:"根拠・式・結論を順序立てて記述する問題。",text:"次のことを証明しなさい。",answer:"",kind:"proof",type:"text"},
     choice:{label:"選択問題",hint:"選択肢を自由に編集できる選択問題。",text:"次の問いに対する正しい答えを選びなさい。",answer:"",kind:"choice",type:"choice",choices:["選択肢1","選択肢2","選択肢3","選択肢4"]}
   };
-  function update(){guide.textContent=templates[select.value].hint;}
+  const subjectSets={
+    "数学":["calculation","geometry","proof","data","short","choice"],
+    "理科":["short","fill","truefalse","data","written","calculation","choice"],
+    "社会":["short","fill","ordering","data","written","multiple","choice"],
+    "国語":["short","fill","written","data","multiple","choice"],
+    "英語":["fill","ordering","english","written","short","choice"],
+    "音楽":["short","fill","data","written","choice"],
+    "美術":["short","data","written","multiple","choice"],
+    "保健体育":["short","fill","truefalse","data","written","choice"],
+    "技術・家庭":["short","fill","data","written","ordering","choice"]
+  };
+  function populate(){
+    const before=select.value;
+    const keys=subjectSets[document.getElementById("testSubject")?.value]||Object.keys(templates);
+    select.innerHTML=keys.map(key=>'<option value="'+key+'">'+templates[key].label+'</option>').join("");
+    select.value=keys.includes(before)?before:keys[0];
+    update();
+  }
+  function update(){guide.textContent=templates[select.value].hint+"（"+(document.getElementById("testSubject")?.value||"教科共通")+"向け）";}
   select.addEventListener("change",update);
+  document.getElementById("testSubject")?.addEventListener("change",populate);
   add.addEventListener("click",()=>{
     const t=templates[select.value];
     testQuestions.push({id:nextQuestionId++,type:t.type,kind:select.value,text:t.text,choices:[...(t.choices||[])],answer:t.answer,explanation:"",rubric:"",points:5});
     renderQuestionEditor();
     document.querySelector("#questionEditor article:last-child")?.scrollIntoView({behavior:"smooth",block:"center"});
   });
-  update();
+  populate();
 })();
