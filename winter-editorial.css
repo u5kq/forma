@@ -287,3 +287,19 @@ html,body{background:var(--paper);color:var(--ink)}
   #previewDialog .booklet-cover-meta span{border-bottom:1px solid #aaa!important}
   #previewDialog .booklet-cover-foot,#previewDialog .booklet-page-footer{display:flex!important}
 }
+
+/* Question format templates and realistic subject-aware answer spaces */
+.question-template-panel{margin:18px 0 20px;padding:20px;background:#f0efe8;border:1px solid var(--ink)}
+.question-template-controls{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}
+.question-template-controls label{display:grid;gap:7px;font-size:.84rem;font-weight:800}
+.question-template-controls select{min-height:46px;padding:0 12px;border:1px solid #aaa;background:#fff;font:inherit}
+.question-template-controls button{min-height:46px}
+.question-template-guide{margin-top:12px;padding:10px 12px;background:#fff;border-left:3px solid var(--lime);font-size:.84rem;line-height:1.7;color:#555}
+.question-kind-hint{align-self:end;padding:12px 0;font-size:.8rem;color:#666}
+.test-short-answer,.test-order-answer,.test-truefalse-answer,.test-multiple-note{margin:12px 0;padding:10px 12px;border:1px solid #888;font-size:11px;min-height:20px}
+.test-work-area,.test-writing-area{margin:14px 0 8px;padding:10px 12px;border:1px solid #777;font-size:10px}
+.test-work-area>div,.test-writing-area>div{height:27px;border-bottom:1px solid #aaa}
+.test-work-area>span{display:block;height:25px;border-bottom:1px solid #777}
+.test-work-area b,.test-writing-area b{display:block;margin:3px 0 5px}
+.test-paper-question{break-inside:avoid;page-break-inside:avoid}
+@media(max-width:680px){.question-template-panel{padding:14px}.question-template-controls{grid-template-columns:1fr}.question-template-controls button{width:100%}}
