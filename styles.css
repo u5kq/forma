@@ -137,3 +137,22 @@ button{-webkit-tap-highlight-color:transparent}
 .preview-choice{font-size:11px;color:#555;padding-left:25px}
 @media(max-width:760px){.test-studio{padding:55px 24px 70px}.studio-layout{grid-template-columns:1fr}.studio-aside{position:static}.studio-toolbar{flex-wrap:wrap}.question-toolbar>span:nth-child(2){margin-right:0}}
 @media(max-width:540px){.test-studio{padding:50px 18px 65px}.test-meta-grid{padding:15px;gap:12px}.question-toolbar{gap:8px}.question-toolbar>span:nth-child(2){flex:1}.question-editor{padding:10px}.question-edit-card{padding:12px}.studio-actions{padding:12px}.studio-actions .primary-button{min-width:0;gap:10px;padding:12px}.studio-aside{padding:18px}.script-output{padding:13px}}
+
+.policy-section{max-width:var(--width);margin:auto;padding:62px 34px 45px;border-top:1px solid var(--line)}
+.policy-heading{display:flex;align-items:end;justify-content:space-between;margin-bottom:25px}
+.policy-heading h2{font-size:30px;letter-spacing:-.06em;margin:0}
+.policy-heading h2 span{color:#999}
+.policy-heading>p{font-size:10px;color:#888}
+.policy-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line)}
+.policy-grid article{padding:18px;border-right:1px solid var(--line)}
+.policy-grid article:last-child{border-right:0}
+.policy-grid article>span,.related-site>span{font-size:9px;letter-spacing:.1em;color:#999}
+.policy-grid h3{font-size:13px;margin:12px 0}
+.policy-grid p{font-size:10px;line-height:2;color:#777}
+.policy-grid a{font-size:10px;text-decoration:underline;text-underline-offset:3px}
+.related-site{display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid var(--line)}
+.related-site a{font-size:10px}
+.policy-note{font-size:9px;line-height:1.8;color:#999}
+.site-footer>a:not(.brand){font-size:10px;color:#777}
+@media(max-width:760px){.policy-section{padding:50px 24px 35px}.policy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.policy-grid article:nth-child(2){border-right:0}.policy-grid article:nth-child(-n+2){border-bottom:1px solid var(--line)}.policy-heading{display:block}.policy-heading>p{margin-top:10px}}
+@media(max-width:540px){.policy-section{padding:45px 18px 30px}.policy-grid article{padding:13px}.policy-heading h2{font-size:25px}.related-site{gap:14px}.site-footer>a:not(.brand){width:100%}}
