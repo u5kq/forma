@@ -53,11 +53,14 @@
       <div class="filter-row">
         <label class="filter-control"><span>学年</span><select id="gradeFilter"><option value="all">すべて</option><option value="中学1年">中学1年</option><option value="中学2年">中学2年</option><option value="中学3年">中学3年</option></select></label>
         <label class="filter-control"><span>教科</span><select id="subjectFilter"><option value="all">すべて</option><option>国語</option><option>社会</option><option>数学</option><option>理科</option><option>英語</option><option>音楽</option><option>美術</option><option>保健体育</option><option>技術・家庭</option></select></label>
+        <label class="filter-control"><span>難易度</span><select id="levelFilter"><option value="all">すべて</option><option value="基礎">基礎</option><option value="標準">標準</option><option value="応用">応用</option></select></label>
+        <label class="filter-control"><span>並び順</span><select id="sortFilter"><option value="recommended">おすすめ順</option><option value="title">教材名順</option><option value="grade">学年順</option></select></label>
+        <button class="clear-button" id="favoritesOnly" type="button" aria-pressed="false">☆ お気に入り</button>
         <button class="clear-button" id="resetFilters" type="button">条件をクリア <span>↺</span></button>
       </div>
     </div>
 
-    <div class="results-bar"><p id="resultCount" aria-live="polite">6件の教材</p><span>教材を選択して詳細を確認</span></div>
+    <div class="results-bar"><p id="resultCount" aria-live="polite">教材を読み込み中</p><span id="libraryHint">教材を選択して詳細を確認</span></div>
     <div class="worksheet-grid" id="worksheetGrid"></div>
     <div class="empty-state" id="emptyState" hidden><strong>教材が見つかりませんでした。</strong><p>検索語句や絞り込み条件を変更してください。</p><button type="button" id="emptyReset">条件をリセット</button></div>
   </section>
@@ -77,6 +80,8 @@
 <div class="studio-toolbar question-toolbar"><span class="studio-step">02 / QUESTIONS</span><span>問題を追加・編集</span><button id="addQuestion" type="button" class="outline-button">＋ 問題を追加</button></div>
 <div id="questionEditor" class="question-editor"></div>
 <div class="studio-actions"><button id="saveTest" class="outline-button" type="button">下書きを保存</button><button id="previewTest" class="primary-button" type="button">テストをプレビュー ↗</button></div>
+<div class="test-insights" id="testInsights" aria-live="polite"><span>問題数 <b id="questionTotal">1</b></span><span>合計配点 <b id="pointTotal">5</b> 点</span><span id="autosaveState">自動保存：準備中</span></div>
+<div class="studio-utility"><button class="outline-button" id="exportTestJson" type="button">テストデータを書き出す</button><button class="outline-button" id="importTestJson" type="button">テストデータを読み込む</button><input id="importTestFile" type="file" accept="application/json,.json" hidden></div>
 </div><aside class="studio-aside"><p class="eyebrow">OUTPUT</p><h3>作成したテストを<br>使いやすい形で。</h3>
 <div class="output-option"><b>01</b><div><strong>印刷用テスト</strong><p>紙で配布できるレイアウト。</p></div></div>
 <div class="output-option"><b>02</b><div><strong>Googleフォーム</strong><p>フォーム自動作成スクリプトを出力。</p></div></div>
@@ -112,7 +117,7 @@
 <dialog id="previewDialog" class="preview-dialog" aria-labelledby="dialogTitle">
   <div class="dialog-header"><div><p class="eyebrow">WORKSHEET PREVIEW</p><h2 id="dialogTitle">教材タイトル</h2></div><button class="close-dialog" type="button" aria-label="閉じる">×</button></div>
   <div id="previewContent" class="preview-content"></div>
-  <div class="dialog-footer"><span>サンプル教材</span><button class="primary-button print-button" id="printButton" type="button">印刷する <span>↗</span></button></div>
+  <div class="dialog-footer"><span>教材プレビュー</span><button class="primary-button print-button" id="printButton" type="button">印刷する <span>↗</span></button></div>
 </dialog>
 <script src="app.js"></script>
 </body>
