@@ -62,7 +62,7 @@
   })));
   if (allRegisteredQuestions.length) {
     worksheets.push({
-      id: 7099, grade: "中学1年", subject: "総合",
+      id: 7099, grade: "中学1〜3年", subject: "総合",
       title: "全学年・全教科｜収録問題まとめ",
       description: "現在登録済みの問題を横断して確認するための資料。全学年・全教科の完成版ではありません。",
       level: "総合復習", unit: "収録問題まとめ",
@@ -155,7 +155,7 @@
       const progress = entry.progress;
       return `
         <article class="blueprint-card ${isReady ? "is-ready" : "is-building"}">
-          <div class="blueprint-card-top"><span>${String(index + 1).padStart(2,"0")} / ${escape(entry.subject)}</span><span class="blueprint-status">${!isReady ? "準備中" : progress ? count + "問・挑戦済み" : count + "問・演習可能"}</span></div>
+          <div class="blueprint-card-top"><span>${String(index + 1).padStart(2,"0")} / ${escape(entry.subject)}</span><span class="blueprint-status">${!isReady ? "準備中" : progress ? count + "問 / 50問目標・挑戦済み" : count + "問 / 50問目標"}</span></div>
           <h3>${escape(entry.unit)}</h3>
           <div class="blueprint-route"><span class="route-step ${isReady ? "is-on" : ""}">理解</span><i></i><span class="route-step ${progress ? "is-on" : ""}">演習</span><i></i><span class="route-step ${progress ? "is-on" : ""}">振り返り</span></div>
           <div class="blueprint-card-bottom">
