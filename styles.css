@@ -431,3 +431,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,te
  .test-paper-ident{border-color:#777}
  .test-paper-rubric{border-color:#888}
 }
+
+.test-answer-sheet-question{padding:18px 0}
+.test-answer-sheet-choice{font-size:12px;border:1px solid #bbb;padding:12px;margin-top:8px}
+.test-answer-sheet-lines{min-height:78px;border-bottom:1px solid #aaa;margin-top:8px}
