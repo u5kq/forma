@@ -146,6 +146,12 @@
   <p class="bank-import-status" id="bankImportStatus" aria-live="polite">問題バンクの収録状況に応じて選択できます。</p>
 </section>
 <div id="questionEditor" class="question-editor"></div>
+<section class="quality-check-panel" aria-labelledby="qualityCheckTitle">
+  <div class="quality-check-head"><div><span class="studio-step">04 / QUALITY CONTROL</span><h3 id="qualityCheckTitle">テスト品質チェック</h3><p>印刷・配布前に、問題文や正解、配点の入力漏れを確認します。</p></div><span class="quality-check-icon">✓</span></div>
+  <button type="button" id="runQualityCheck" class="outline-button">テストを点検する ↗</button>
+  <div id="qualityCheckResults" class="quality-check-results" aria-live="polite"><p>「テストを点検する」を押すと、現在の問題を確認します。</p></div>
+</section>
+
 <div class="studio-actions"><button id="saveTest" class="outline-button" type="button">下書きを保存</button><button id="previewTest" class="primary-button" type="button">テストをプレビュー ↗</button></div>
 <div class="test-insights" id="testInsights" aria-live="polite"><span>問題数 <b id="questionTotal">1</b></span><span>合計配点 <b id="pointTotal">5</b> 点</span><span id="autosaveState">自動保存：準備中</span></div>
 <div class="studio-utility"><button class="outline-button" id="exportTestJson" type="button">テストデータを書き出す</button><button class="outline-button" id="importTestJson" type="button">テストデータを読み込む</button><input id="importTestFile" type="file" accept="application/json,.json" hidden></div>
@@ -199,6 +205,7 @@
 <script src="practice.js"></script>
 <script src="enhancements.js"></script>
 <script src="test-output.js"></script>
+<script src="test-quality.js"></script>
 <script src="print-settings.js"></script>
 <script src="navigation.js"></script>
 </body>
