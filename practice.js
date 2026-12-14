@@ -26,7 +26,7 @@
     locked=false;
     const q=session[index];
     workspace.innerHTML=`
-      <div class="practice-progress"><span>${sessionMode==="mock"?"模擬テスト":sessionMode==="quiz"?"小テスト":sessionMode==="unit"?"単元総合演習":"通常演習"}</span><span>${index+1} / ${session.length}問</span></div>
+      <div class="practice-progress"><span>${sessionMode==="subjectMock"?"教科総合模擬テスト":sessionMode==="mock"?"単元模擬テスト":sessionMode==="quiz"?"小テスト":sessionMode==="unit"?"単元総合演習":"通常演習"}</span><span>${index+1} / ${session.length}問</span></div>
       <div class="practice-progress-track"><span style="width:${index/session.length*100}%"></span></div>
       <h3 class="practice-question-title">${esc(q.text)}</h3>
       <div class="practice-options">${q.choices.map((choice,i)=>`<button class="practice-option" type="button" data-choice="${i}">${String.fromCharCode(65+i)}　${esc(choice)}</button>`).join("")}</div>
@@ -54,7 +54,7 @@
     try{
       const key="forma-practice-history-v1";
       const history=JSON.parse(localStorage.getItem(key)||"{}");
-      const id=grade.value+"|"+subject.value+"|"+unit.value;
+      const id=grade.value+"|"+subject.value+"|"+(sessionMode==="subjectMock"?"教科総合":unit.value);
       const previous=history[id]||{attempts:0,best:0};
       history[id]={attempts:previous.attempts+1,best:Math.max(previous.best,percent),last:percent,lastAt:new Date().toISOString()};
       localStorage.setItem(key,JSON.stringify(history));
@@ -76,13 +76,13 @@
     $("sendToTest").addEventListener("click",()=>{
       testQuestions=session.map((q,i)=>({...q,id:nextQuestionId+i,choices:[...q.choices],points:2}));
       nextQuestionId+=testQuestions.length;
-      $("testTitle").value=unit.value+(sessionMode==="mock"?" 模擬テスト":sessionMode==="quiz"?" 小テスト":" 演習テスト");
-      $("testFormat").value=sessionMode==="mock"?"模擬テスト":sessionMode==="quiz"?"小テスト":"単元総合テスト";
+      $("testTitle").value=(sessionMode==="subjectMock"?grade.value+" "+subject.value+" 教科総合":unit.value)+(sessionMode==="mock"||sessionMode==="subjectMock"?" 模擬テスト":sessionMode==="quiz"?" 小テスト":" 演習テスト");
+      $("testFormat").value=sessionMode==="mock"||sessionMode==="subjectMock"?"模擬テスト":sessionMode==="quiz"?"小テスト":"単元総合テスト";
       $("testSubject").value=subject.value;
       $("testGrade").value=grade.value;
       refreshUnitOptions();
-      $("testUnit").value=unit.value;
-      $("testMinutes").value=sessionMode==="mock"?40:session.length*2;
+      $("testUnit").value=sessionMode==="subjectMock"?"":unit.value;
+      $("testMinutes").value=sessionMode==="mock"||sessionMode==="subjectMock"?40:session.length*2;
       renderQuestionEditor();
       location.hash="#test-studio";
     });
@@ -95,6 +95,13 @@
     workspace.scrollIntoView({behavior:"smooth",block:"start"});
   }
   function start(){
+    if(mode.value==="subjectMock"){
+      const combined=bank.filter(b=>b.grade===grade.value&&b.subject===subject.value)
+        .flatMap(b=>b.questions.map(q=>({...q,sourceUnit:b.unit,text:"【"+b.unit+"】"+q.text})));
+      if(!combined.length)return;
+      begin(shuffle(combined).slice(0,20),"subjectMock");
+      return;
+    }
     const found=bankFor();if(!found)return;
     const amount=mode.value==="unit"?50:mode.value==="mock"?20:10;
     const selected=shuffle(found.questions).slice(0,Math.min(amount,found.questions.length));
