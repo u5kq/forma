@@ -145,6 +145,16 @@
   </div>
   <p class="bank-import-status" id="bankImportStatus" aria-live="polite">問題バンクの収録状況に応じて選択できます。</p>
 </section>
+<section class="question-template-panel" aria-labelledby="questionTemplateTitle">
+  <div class="bank-import-heading"><div><span class="studio-step">QUESTION FORMAT / TEMPLATES</span><h3 id="questionTemplateTitle">問題形式から追加</h3><p>作りたい問題の形式を選ぶと、専用の入力欄・解答欄を備えた問題カードを追加します。</p></div><span class="bank-import-mark">＋</span></div>
+  <div class="question-template-controls">
+    <label>問題形式<select id="questionTemplateType">
+      <option value="short">短答・語句記入</option><option value="fill">穴埋め</option><option value="written">記述・説明</option><option value="calculation">計算・途中式</option><option value="truefalse">正誤判定</option><option value="ordering">並べ替え</option><option value="multiple">複数選択</option><option value="data">資料・図表読み取り</option><option value="english">英作文・和訳</option><option value="proof">証明・論述</option><option value="choice">選択問題（4択など）</option>
+    </select></label>
+    <button id="addQuestionTemplate" type="button" class="primary-button">この形式で問題を追加 ↗</button>
+  </div>
+  <div class="question-template-guide" id="questionTemplateGuide">短い語句や数値を答える問題。解答欄は短答用になります。</div>
+</section>
 <div id="questionEditor" class="question-editor"></div>
 <section class="quality-check-panel" aria-labelledby="qualityCheckTitle">
   <div class="quality-check-head"><div><span class="studio-step">04 / QUALITY CONTROL</span><h3 id="qualityCheckTitle">テスト品質チェック</h3><p>印刷・配布前に、問題文や正解、配点の入力漏れを確認します。</p></div><span class="quality-check-icon">✓</span></div>
@@ -204,6 +214,7 @@
 <script src="forma-experience.js"></script>
 <script src="practice.js"></script>
 <script src="enhancements.js"></script>
+<script src="question-templates.js"></script>
 <script src="test-output.js"></script>
 <script src="test-quality.js"></script>
 <script src="print-settings.js"></script>
