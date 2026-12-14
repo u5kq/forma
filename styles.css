@@ -343,3 +343,34 @@ body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP
 @media(hover:none){
  .worksheet-card:hover,.primary-button:hover,.google-export:hover{transform:none;box-shadow:none}
 }
+
+
+/* FORMA. usability refresh */
+.filter-row{flex-wrap:wrap}
+.filter-control select{min-height:40px}
+#favoritesOnly[aria-pressed="true"]{background:#111;color:#fff;padding-inline:12px}
+.worksheet-card{position:relative;padding-top:18px}
+.card-favorite{position:absolute;top:14px;right:14px;z-index:2;border:1px solid #e5e5e5;background:#fff;color:#555;width:30px;height:30px;display:grid;place-items:center;font-size:16px;cursor:pointer;border-radius:50%;transition:background .18s,color .18s,border-color .18s}
+.card-favorite[aria-pressed="true"]{background:#111;color:#fff;border-color:#111}
+.card-meta{padding-right:36px}
+.test-insights{display:flex;align-items:center;flex-wrap:wrap;gap:22px;padding:14px 16px;margin-top:14px;background:#f6f6f6;border:1px solid #ececec;font-size:11px;color:#777}
+.test-insights b{font-size:14px;color:#111;margin-left:5px}
+#autosaveState{margin-left:auto}
+.studio-utility{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.question-edit-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.question-tools{display:flex;gap:6px;flex-wrap:wrap}
+.question-tools button{border:1px solid #ddd;background:#fff;padding:6px 9px;font-size:10px;color:#555;cursor:pointer}
+.question-tools button:hover{border-color:#777;color:#111}
+.question-edit-card{scroll-margin-top:90px}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #555;outline-offset:3px}
+@media(max-width:760px){
+ .filter-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+ .filter-control select{width:100%;min-width:0}
+ .filter-row .clear-button{min-height:40px;border:1px solid #e5e5e5;padding:9px}
+ .test-insights{gap:12px}
+ #autosaveState{width:100%;margin-left:0}
+}
+@media(max-width:420px){
+ .filter-row{grid-template-columns:1fr 1fr}
+ .studio-utility>*{flex:1 1 100%}
+}
