@@ -242,3 +242,48 @@ html,body{background:var(--paper);color:var(--ink)}
 .quality-check-list li.is-note{border-left-color:#aaa}
 .quality-check-grade{margin-top:14px;padding:12px;background:#fff;border:1px solid var(--ink);font-size:.88rem;line-height:1.7}
 @media(max-width:680px){.quality-check-panel{padding:15px}.quality-check-head{gap:10px}}
+
+
+/* Real examination-paper print system */
+.preview-tools{display:grid;gap:14px}
+.print-button-top{justify-self:end;min-height:46px;padding:0 22px}
+.print-button,.print-button-top{font-weight:900;letter-spacing:.01em}
+.test-paper{background:#fff;color:#111;font-family:"Noto Sans JP","Yu Gothic",sans-serif}
+.test-paper-header{border-bottom:2px solid #111;padding:0 0 12px;margin:0 0 18px}
+.test-paper-brand{font-size:9px;font-weight:900;letter-spacing:.18em;margin-bottom:8px}
+.test-paper-school{font-size:11px;margin-bottom:6px}
+.test-paper-header h3{font-size:22px;line-height:1.45;letter-spacing:.02em;margin:0 0 12px;text-align:center}
+.test-paper-meta{display:flex;flex-wrap:wrap;gap:5px 14px;font-size:10px}
+.test-paper-ident{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0;padding:12px;border:1px solid #111;font-size:11px}
+.test-paper-instruction{font-size:11px;margin:14px 0 18px}
+.test-paper-question{padding:12px 0 16px;border-bottom:1px solid #bbb;break-inside:avoid;page-break-inside:avoid}
+.test-paper-question h4{font-size:12px;line-height:1.8;margin:0 0 10px;font-weight:700}
+.test-paper-question h4 small{font-size:10px;white-space:nowrap}
+.test-paper-choices{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin:8px 0 12px;font-size:11px}
+.test-answer-space{min-height:34px;border-bottom:1px solid #777;margin-top:10px}
+.test-paper-total{margin:20px 0;text-align:right;font-size:12px;font-weight:900}
+.test-paper-footer{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #999;padding-top:8px;margin-top:20px;font-size:8px;color:#444}
+.test-paper-answer,.test-paper-explanation,.test-paper-rubric{font-size:11px;line-height:1.8;margin:10px 0;padding:10px;border:1px solid #bbb}
+.test-answer-sheet-lines{min-height:38px;border-bottom:1px solid #888;margin:8px 0}
+.test-answer-sheet-choice{font-size:11px;padding:12px 0}
+@media(max-width:680px){.print-button-top{width:100%}.test-paper-header h3{font-size:19px}.test-paper-ident{grid-template-columns:1fr}}
+@media print{
+  @page{margin:13mm}
+  html,body{width:auto!important;height:auto!important;background:#fff!important}
+  body *{visibility:hidden!important}
+  #previewDialog[open],#previewDialog[open] *{visibility:visible!important}
+  #previewDialog[open]{display:block!important;position:static!important;inset:auto!important;width:auto!important;max-width:none!important;max-height:none!important;height:auto!important;overflow:visible!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}
+  #previewDialog[open]::backdrop{display:none!important}
+  #previewDialog .dialog-header,#previewDialog .preview-tools,#previewDialog .dialog-footer{display:none!important}
+  #previewDialog .preview-content{display:block!important;overflow:visible!important;max-height:none!important;height:auto!important;margin:0!important;padding:0!important;background:#fff!important}
+  #previewDialog .test-paper{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:#fff!important;color:#000!important}
+  #previewDialog .test-paper-question{break-inside:avoid;page-break-inside:avoid}
+  #previewDialog .booklet-cover,#previewDialog .booklet-instructions{min-height:260mm!important;box-sizing:border-box!important;break-after:page!important;page-break-after:always!important;border:0!important;padding:8mm 5mm!important}
+  #previewDialog .booklet-question-page{break-before:auto!important;page-break-before:auto!important}
+  #previewDialog .booklet-cover-subtitle{background:#fff!important;border:1px solid #111!important}
+  #previewDialog .booklet-instructions h3{border-bottom:2px solid #111!important}
+  #previewDialog .booklet-notice-box,#previewDialog .booklet-student-line{border:1px solid #111!important}
+  #previewDialog .booklet-cover-meta{border:1px solid #111!important}
+  #previewDialog .booklet-cover-meta span{border-bottom:1px solid #aaa!important}
+  #previewDialog .booklet-cover-foot,#previewDialog .booklet-page-footer{display:flex!important}
+}
