@@ -1,4 +1,4 @@
-/* FORMA. teacher-ready test preview and print */
+/* FORMA. teacher-ready test preview, exam booklet and print output */
 (() => {
   const modeSelect=document.getElementById("previewMode");
   const previewButton=document.getElementById("previewTest");
@@ -13,6 +13,16 @@
     return parts.length===3 ? parts[0]+"年"+Number(parts[1])+"月"+Number(parts[2])+"日" : value;
   };
   const total=test=>test.questions.reduce((n,q)=>n+(Number(q.points)||0),0);
+  const lines=value=>String(value||"").split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  const readBooklet=()=>({
+    subtitle:document.getElementById("bookletSubtitle")?.value||"問題冊子",
+    venue:document.getElementById("bookletVenue")?.value||"",
+    collection:document.getElementById("bookletCollection")?.value||"",
+    rules:document.getElementById("bookletRules")?.value||"",
+    allowed:document.getElementById("bookletAllowed")?.value||"",
+    prohibited:document.getElementById("bookletProhibited")?.value||"",
+    extra:document.getElementById("bookletExtra")?.value||""
+  });
   const header=test=>`
     <header class="test-paper-header">
       <div class="test-paper-brand">FORMA. / TEST STUDIO</div>
@@ -47,25 +57,55 @@
     <section class="test-paper-question">
       <h4>問 ${i+1}　${esc(q.text)} <small>（${Number(q.points)||0}点）</small></h4>
       <div class="test-paper-answer"><strong>模範解答：</strong>${q.answer?esc(q.answer):"未設定"}</div>
-      ${withExplanation?`
-        <div class="test-paper-explanation"><strong>解説：</strong><br>${q.explanation?esc(q.explanation):"解説は未設定です。"}</div>
-        <div class="test-paper-rubric"><strong>採点基準・部分点：</strong><br>${q.rubric?esc(q.rubric):"採点基準は未設定です。"}</div>`:""}
+      ${withExplanation?`<div class="test-paper-explanation"><strong>解説：</strong><br>${q.explanation?esc(q.explanation):"解説は未設定です。"}</div><div class="test-paper-rubric"><strong>採点基準・部分点：</strong><br>${q.rubric?esc(q.rubric):"採点基準は未設定です。"}</div>`:""}
     </section>`;
   const footer=()=>`<footer class="test-paper-footer"><span>配布前に内容・解答をご確認ください。</span><span>FORMA. — 学びを、形にする。</span></footer>`;
+  function booklet(test){
+    const b=test.booklet||readBooklet();
+    const rules=lines(b.rules);
+    const meta=[["試験区分",test.format],["教科",test.subject],["学年",test.grade],["試験範囲",test.unit],["試験時間",test.minutes?test.minutes+"分":""],["実施日",dateLabel(test.date)],["会場",b.venue],["配点",total(test)+"点"]].filter(x=>x[1]);
+    return `<div class="booklet-pages">
+      <section class="booklet-cover">
+        <div class="booklet-brand">FORMA. / EXAMINATION</div>
+        <div class="booklet-cover-main">
+          <div class="booklet-cover-kicker">EXAMINATION PAPER</div>
+          <h2>${esc(test.title)}</h2>
+          <span class="booklet-cover-subtitle">${esc(b.subtitle||"問題冊子")}</span>
+          <div class="booklet-cover-meta">${meta.map(x=>`<span><b>${esc(x[0])}</b><br>${esc(x[1])}</span>`).join("")}</div>
+          <div class="booklet-student-line">クラス・組：________________　出席番号：________<br>氏名：____________________________________</div>
+        </div>
+        <div class="booklet-cover-foot"><span>${esc(test.school||"")}</span><span>FOR EXAMINEES</span></div>
+      </section>
+      <section class="booklet-instructions">
+        <div class="booklet-brand">FORMA. / EXAMINATION GUIDE</div>
+        <h3>受験上の注意</h3>
+        <div class="booklet-notice-box"><h4>試験を始める前に</h4><ol>${(rules.length?rules:["監督者の指示に従ってください。"]).map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>
+        ${b.allowed?`<h4>使用できるもの</h4><p>${esc(b.allowed)}</p>`:""}
+        ${b.prohibited?`<h4>使用できないもの</h4><p>${esc(b.prohibited)}</p>`:""}
+        ${b.collection?`<h4>提出・回収について</h4><p>${esc(b.collection)}</p>`:""}
+        ${b.extra?`<h4>連絡事項</h4><p>${esc(b.extra).replace(/\n/g,"<br>")}</p>`:""}
+        <div class="booklet-page-footer"><span>${esc(test.title)}</span><span>受験案内</span></div>
+      </section>
+      <section class="booklet-question-page"><article class="test-paper">${header(test)}${studentIdentity(test)}<p class="test-paper-instruction">次の問いに答えなさい。</p>${test.questions.map(studentQuestion).join("")}<div class="test-paper-total">合計 ${total(test)} 点</div>${footer()}</article></section>
+    </div>`;
+  }
   function render(){
     if(!activeTest)return;
     const mode=modeSelect.value;
+    const isBooklet=mode==="booklet";
     const isStudent=mode==="student";
     const isAnswerSheet=mode==="answer-sheet";
-    const body=isStudent?activeTest.questions.map(studentQuestion).join(""):isAnswerSheet?activeTest.questions.map(answerSheetQuestion).join(""):activeTest.questions.map((q,i)=>answerQuestion(q,i,mode==="explanations")).join("");
-    const modeName=isStudent?"生徒配布用":isAnswerSheet?"答案用紙":mode==="answers"?"模範解答":"解説・採点基準付き解答";
+    const body=isBooklet?booklet(activeTest):isStudent?activeTest.questions.map(studentQuestion).join(""):isAnswerSheet?activeTest.questions.map(answerSheetQuestion).join(""):activeTest.questions.map((q,i)=>answerQuestion(q,i,mode==="explanations")).join("");
+    const modeName=isBooklet?"試験冊子":isStudent?"生徒配布用":isAnswerSheet?"答案用紙":mode==="answers"?"模範解答":"解説・採点基準付き解答";
     dialogTitle.textContent=activeTest.title+" — "+modeName;
-    previewContent.innerHTML=`<article class="test-paper">${header(activeTest)}${isStudent||isAnswerSheet?studentIdentity(activeTest):""}<p class="test-paper-instruction">${isStudent?"次の問いに答えなさい。":isAnswerSheet?"各問の解答を記入しなさい。":"先生用資料："+modeName+"。"}</p>${body}<div class="test-paper-total">合計 ${total(activeTest)} 点</div>${footer()}</article>`;
+    dialog.dataset.previewMode=mode;
+    previewContent.innerHTML=isBooklet?body:`<article class="test-paper">${header(activeTest)}${isStudent||isAnswerSheet?studentIdentity(activeTest):""}<p class="test-paper-instruction">${isStudent?"次の問いに答えなさい。":isAnswerSheet?"各問の解答を記入しなさい。":"先生用資料："+modeName+"。"}</p>${body}<div class="test-paper-total">合計 ${total(activeTest)} 点</div>${footer()}</article>`;
   }
   previewButton.addEventListener("click",()=>{
     activeTest=collectTest();
+    activeTest.booklet=readBooklet();
     if(!activeTest.questions.length){alert("問題を1問以上追加してください。");return;}
-    modeSelect.value="student";render();
+    modeSelect.value="booklet";render();
     if(!dialog.open)dialog.showModal();
   });
   modeSelect.addEventListener("change",render);
