@@ -110,6 +110,7 @@
     ["x=−4のとき、−3x+2の値を求めなさい。","14",["−10","−14","10"],"−3×(−4)+2=12+2=14です。","応用"],
     ["2(x−3)+xを簡単にしなさい。","3x−6",["3x−3","2x−6","3x+6"],"2x−6+x=3x−6です。","標準"]
   ];
+  algebra.push(["x=4のとき、3x−2x+6の値を求めなさい。","10",["2","14","18"],"同類項をまとめるとx+6。x=4を代入して10です。","標準"]);
   const beverb=[
     ["I (　　 ) a student. に入る語を選びなさい。","am",["is","are","be"],"主語Iに対応するbe動詞はamです。","基礎"],
     ["You (　　 ) my friend. に入る語を選びなさい。","are",["am","is","be"],"主語Youに対応するbe動詞はareです。","基礎"],
@@ -140,11 +141,11 @@
     ["「彼らは教室にいます。」に合う英文を選びなさい。","They are in the classroom.",["They is in the classroom.","They am in the classroom.","They be in the classroom."],"複数のTheyにはareを使います。","標準"],
     ["「これは私のかばんです。」に合う英文を選びなさい。","This is my bag.",["This are my bag.","These is my bag.","This am my bag."],"Thisは単数なのでisを使います。","基礎"],
     ["「私たちは同じチームです。」に合う英文を選びなさい。","We are on the same team.",["We is on the same team.","We am on the same team.","We be on the same team."],"Weにはareを使います。","標準"],
-    ["次のうち、正しい英文を選びなさい。","My friends are kind.",["My friends is kind.","My friends am kind.","My friends be kind."],"My friendsは複数なのでareが正しい形です。","標準"],
-    ["次のうち、正しい英文を選びなさい。","The cat is under the table.",["The cat are under the table.","The cat am under the table.","The cat be under the table."],"The catは単数なのでisを使います。","基礎"],
-    ["次のうち、正しい英文を選びなさい。","I am not from Tokyo.",["I is not from Tokyo.","I are not from Tokyo.","I do not from Tokyo."],"Iのbe動詞はamで、否定はam notです。","標準"],
-    ["次のうち、正しい英文を選びなさい。","Is this your notebook?",["Are this your notebook?","Am this your notebook?","Does this your notebook?"],"Thisを主語にしたbe動詞の疑問文はIs this ...?です。","標準"],
-    ["次のうち、正しい英文を選びなさい。","Are your parents at home?",["Is your parents at home?","Am your parents at home?","Do your parents at home?"],"your parentsは複数なのでAreを使います。","標準"],
+    ["次の英文「My friends are kind.」のbe動詞として正しい形を選びなさい。","My friends are kind.",["My friends is kind.","My friends am kind.","My friends be kind."],"My friendsは複数なのでareが正しい形です。","標準"],
+    ["次の英文「The cat is under the table.」のbe動詞として正しい形を選びなさい。","The cat is under the table.",["The cat are under the table.","The cat am under the table.","The cat be under the table."],"The catは単数なのでisを使います。","基礎"],
+    ["次の英文「I am not from Tokyo.」のbe動詞として正しい形を選びなさい。","I am not from Tokyo.",["I is not from Tokyo.","I are not from Tokyo.","I do not from Tokyo."],"Iのbe動詞はamで、否定はam notです。","標準"],
+    ["次の英文「Is this your notebook?」の文頭に置くbe動詞を選びなさい。","Is this your notebook?",["Are this your notebook?","Am this your notebook?","Does this your notebook?"],"Thisを主語にしたbe動詞の疑問文はIs this ...?です。","標準"],
+    ["次の英文「Are your parents at home?」の文頭に置くbe動詞を選びなさい。","Are your parents at home?",["Is your parents at home?","Am your parents at home?","Do your parents at home?"],"your parentsは複数なのでAreを使います。","標準"],
     ["空欄に入る語を選びなさい。My name (　　 ) Yuki.","is",["am","are","be"],"My nameは単数なのでisです。","基礎"],
     ["空欄に入る語を選びなさい。These flowers (　　 ) beautiful.","are",["is","am","be"],"These flowersは複数なのでareです。","基礎"],
     ["空欄に入る語を選びなさい。数学の授業は今、興味深いです。Math class (　　 ) interesting now.","is",["are","am","be"],"Math classは一つの授業を表す単数扱いです。","標準"],
@@ -157,10 +158,11 @@
     ["次の英文の短縮形として正しいものを選びなさい。are not","aren't",["isn't","amn't","doesn't"],"are notの短縮形はaren'tです。","基礎"],
     ["空欄に入る語を選びなさい。There (　　 ) a park near my house.","is",["are","am","be"],"There isの後ろに単数名詞a parkが続いています。","標準"],
     ["空欄に入る語を選びなさい。There (　　 ) two windows in the room.","are",["is","am","be"],"two windowsは複数なのでThere areを使います。","標準"],
-    ["次のうち、正しい英文を選びなさい。","It is sunny today.",["It are sunny today.","It am sunny today.","It be sunny today."],"天気を表すItにはisを使います。","基礎"],
-    ["次のうち、正しい英文を選びなさい。","Our teacher is kind to us.",["Our teacher are kind to us.","Our teacher am kind to us.","Our teacher be kind to us."],"Our teacherは単数なのでisです。","標準"],
+    ["天気を表す英文「It is sunny today.」に使われているbe動詞を選びなさい。","It is sunny today.",["It are sunny today.","It am sunny today.","It be sunny today."],"天気を表すItにはisを使います。","基礎"],
+    ["次の英文「Our teacher is kind to us.」のbe動詞として正しい形を選びなさい。","Our teacher is kind to us.",["Our teacher are kind to us.","Our teacher am kind to us.","Our teacher be kind to us."],"Our teacherは単数なのでisです。","標準"],
     ["「彼らは公園にいますか。」に合う英文を選びなさい。","Are they in the park?",["Is they in the park?","Do they in the park?","They are in the park?"],"Theyを主語にするbe動詞の疑問文はAre they ...?です。","標準"]
   ];
+  beverb.push(["空欄に入る語を選びなさい。The children (　　 ) in the library.","are",["is","am","be"],"The childrenは複数なのでareを使います。","標準"]);
   window.FORMA_QUESTION_BANK.push({id:"m1-math-algebra",grade:"中学1年",subject:"数学",unit:"文字と式",questions:make(algebra,"m1-algebra")});
   window.FORMA_QUESTION_BANK.push({id:"m1-english-be",grade:"中学1年",subject:"英語",unit:"be動詞",questions:make(beverb,"m1-be")});
 })();
