@@ -1,0 +1,27 @@
+/* FORMA. conversion-oriented learning guide layer */
+:root{
+ --campaign-yellow:#f4d72b;
+ --campaign-ink:#171717;
+ --campaign-paper:#f7f6f1;
+}
+.quick-entry{max-width:var(--max);margin:0 auto;padding:0 var(--gutter) 76px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.quick-entry a{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:154px;padding:20px 22px;background:#fff;border:1px solid var(--campaign-ink);color:var(--campaign-ink);text-decoration:none;transition:background .2s var(--ease),transform .2s var(--ease)}
+.quick-entry a:first-child{background:var(--campaign-yellow)}
+.quick-entry a:hover{background:#fff8ce;transform:translateY(-3px)}
+.quick-entry small{font-size:9px;letter-spacing:.12em;font-weight:900;color:#6d6856}
+.quick-entry strong{font-size:clamp(18px,2vw,24px);font-weight:950;letter-spacing:-.06em}
+.quick-entry span{font-size:10px;color:#6b685f}
+.quick-entry i{position:absolute;right:18px;bottom:18px;width:30px;height:30px;display:grid;place-items:center;background:var(--campaign-ink);color:var(--campaign-yellow);font-style:normal}
+.section-heading{position:relative}
+.section-heading:after,.map-heading:after{content:"";position:absolute;right:0;bottom:-15px;width:54px;height:5px;background:var(--campaign-yellow)}
+.map-heading{position:relative}
+.library-section .section-heading,.practice-section .section-heading,.test-studio .section-heading{padding-bottom:15px}
+.library-section,.practice-section,.test-studio{scroll-margin-top:88px}
+.primary-button:focus-visible,.outline-button:focus-visible,.quick-entry a:focus-visible,a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #8c7600;outline-offset:3px}
+@media(max-width:680px){
+ .quick-entry{padding:0 20px 55px;grid-template-columns:1fr;gap:8px}
+ .quick-entry a{min-height:112px;padding:15px 17px}
+ .quick-entry strong{font-size:20px}
+ .section-heading:after,.map-heading:after{display:none}
+}
+@media print{.quick-entry{display:none!important}}
