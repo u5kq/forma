@@ -11,8 +11,8 @@
 <body>
 <header class="site-header">
   <a class="brand" href="#" aria-label="FORMA. ホーム"><span class="brand-mark">F.</span><span>FORMA.</span></a>
-  <nav class="main-nav" aria-label="メインナビゲーション"><a href="#library">教材を探す</a><a href="#about">FORMA.について</a></nav>
-  <a class="header-link" href="#library">教材一覧 <span>↗</span></a>
+  <nav class="main-nav" aria-label="メインナビゲーション"><a href="#library">教材を探す</a><a href="#test-studio">テストを作る</a></nav>
+  <a class="header-link" href="#test-studio">テストを作る <span>↗</span></a>
   <button class="menu-toggle" type="button" aria-label="メニューを開く" aria-expanded="false">☰</button>
 </header>
 
@@ -60,7 +60,28 @@
     <div class="empty-state" id="emptyState" hidden><strong>教材が見つかりませんでした。</strong><p>検索語句や絞り込み条件を変更してください。</p><button type="button" id="emptyReset">条件をリセット</button></div>
   </section>
 
-  <section class="about-section" id="about">
+
+<section class="test-studio" id="test-studio">
+<div class="section-heading"><div><p class="eyebrow">TEST STUDIO</p><h2>テストを作る<span>.</span></h2></div><p class="section-description">定期テストも、小テストも、<br>オンラインテストもひとつの場所で。</p></div>
+<div class="studio-layout"><div class="studio-main">
+<div class="studio-toolbar"><span class="studio-step">01 / SETUP</span><span>テストの基本情報</span></div>
+<div class="test-meta-grid">
+<label class="field-wide">テスト名<input id="testTitle" value="数学 小テスト" maxlength="80"></label>
+<label>テスト形式<select id="testFormat"><option>定期テスト</option><option>小テスト</option><option>オンラインテスト</option></select></label>
+<label>教科<select id="testSubject"><option>数学</option><option>国語</option><option>英語</option><option>理科</option><option>社会</option><option>その他</option></select></label>
+<label>学年<select id="testGrade"><option>中学1年</option><option>中学2年</option><option>中学3年</option><option>高校</option><option>指定なし</option></select></label>
+<label>制限時間（分）<input id="testMinutes" type="number" min="0" max="300" value="20"></label></div>
+<div class="studio-toolbar question-toolbar"><span class="studio-step">02 / QUESTIONS</span><span>問題を追加・編集</span><button id="addQuestion" type="button" class="outline-button">＋ 問題を追加</button></div>
+<div id="questionEditor" class="question-editor"></div>
+<div class="studio-actions"><button id="saveTest" class="outline-button" type="button">下書きを保存</button><button id="previewTest" class="primary-button" type="button">テストをプレビュー ↗</button></div>
+</div><aside class="studio-aside"><p class="eyebrow">OUTPUT</p><h3>作成したテストを<br>使いやすい形で。</h3>
+<div class="output-option"><b>01</b><div><strong>印刷用テスト</strong><p>紙で配布できるレイアウト。</p></div></div>
+<div class="output-option"><b>02</b><div><strong>Googleフォーム</strong><p>フォーム自動作成スクリプトを出力。</p></div></div>
+<div class="output-option"><b>03</b><div><strong>下書き保存</strong><p>この端末のブラウザに保存。</p></div></div>
+<button id="googleFormExport" class="google-export" type="button">Googleフォーム用を作成 ↗</button>
+<p class="aside-note">Googleフォームの作成には、GoogleアカウントでApps Scriptを実行する必要があります。</p><div id="exportStatus" class="export-status" aria-live="polite"></div></aside></div>
+<div id="scriptOutput" class="script-output" hidden><div><strong>Googleフォーム作成スクリプト</strong><button id="copyScript" type="button" class="outline-button">コードをコピー</button></div><p>コードをGoogle Apps Scriptに貼り付けて実行すると、Googleフォームが作成されます。</p><textarea id="appsScriptCode" readonly rows="8"></textarea></div>
+</section>\n  <section class="about-section" id="about">
     <div><p class="eyebrow">ABOUT FORMA.</p><h2>学びに、<br>ちょうどいい形を。</h2></div>
     <p>FORMA.は、学習プリントを探し、活用し、自分に合った教材を形にするための学習プラットフォームです。</p>
   </section>
