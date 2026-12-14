@@ -39,7 +39,7 @@
   const studentIdentity=test=>`
     <div class="test-paper-ident">
       <span>クラス：${esc(test.className||"")}</span>
-      <span>出席番号：</span><span>氏名：</span>
+      <span>出席番号：________________</span><span>氏名：____________________________</span>
       <span>得点：　　　　／ ${total(test)}点</span>
     </div>`;
   const geometryDiagram=q=>{const s=q.diagramShape||"triangle";let d="";if(s==="parallel")d='<path d="M35 55H365 M35 165H365 M95 15L305 205" /><text x="25" y="48">l</text><text x="25" y="158">m</text>';else if(s==="quadrilateral")d='<path d="M85 165L135 45L320 65L275 180Z" /><path d="M85 165L320 65" stroke-dasharray="5 4"/>';else if(s==="circle")d='<circle cx="200" cy="110" r="82"/><path d="M118 110H282 M200 110L252 47 M118 110L252 47"/><text x="188" y="130">O</text>';else d='<path d="M200 28L70 190H330Z"/><path d="M200 28V190" stroke-dasharray="5 4"/>';return '<figure class="test-geometry-figure"><svg viewBox="0 0 400 220" role="img" aria-label="図形問題の図"><g fill="none" stroke="#111" stroke-width="2.5">' + d + '</g><g fill="#111" font-size="14"><text x="190" y="20">A</text><text x="48" y="205">B</text><text x="336" y="205">C</text></g></svg><figcaption>'+esc(q.diagramLabels||"図中の点・記号")+'</figcaption></figure>';};
@@ -54,8 +54,8 @@
   };
   const answerSheetQuestion=(q,i)=>`
     <section class="test-paper-question test-answer-sheet-question">
-      <h4>問 ${i+1} <small>（${Number(q.points)||0}点）</small></h4>
-      ${q.type==="choice" ? '<div class="test-answer-sheet-choice">解答：　A　・　B　・　C　・　D　（該当するものを記入）</div>' : '<div class="test-answer-sheet-lines"></div>'}
+      <h4><span class="answer-sheet-number">問 ${i+1}</span><span class="answer-sheet-points">${Number(q.points)||0} 点</span></h4>
+      ${q.type==="choice" ? `<div class="test-answer-sheet-choice"><b>解答欄</b><div class="answer-bubbles">${(q.choices||["A","B","C","D"]).map((_,j)=>`<span>◯ ${String.fromCharCode(65+j)}</span>`).join("")}</div></div>` : `<div class="test-answer-sheet-lines"><b>解答欄</b><div></div><div></div></div>`}
     </section>`;
   const answerQuestion=(q,i,withExplanation)=>`
     <section class="test-paper-question">
@@ -90,7 +90,7 @@
         ${b.extra?`<h4>連絡事項</h4><p>${esc(b.extra).replace(/\n/g,"<br>")}</p>`:""}
         <div class="booklet-page-footer"><span>${esc(test.title)}</span><span>受験案内</span></div>
       </section>
-      <section class="booklet-question-page"><article class="test-paper">${header(test)}${studentIdentity(test)}<p class="test-paper-instruction">次の問いに答えなさい。</p>${test.questions.map(studentQuestion).join("")}<div class="test-paper-total">合計 ${total(test)} 点</div>${footer()}</article></section>
+      <section class="booklet-question-page"><article class="test-paper">${header(test)}${studentIdentity(test)}<div class="test-paper-instruction"><b>解答上の注意</b><span>問題をよく読み、指定された解答欄に記入しなさい。配点を確認し、記入漏れがないか見直してください。</span></div>${test.questions.map(studentQuestion).join("")}<div class="test-paper-total">合計 ${total(test)} 点</div>${footer()}</article></section>
     </div>`;
   }
   function render(){
@@ -103,7 +103,7 @@
     const modeName=isBooklet?"試験冊子":isStudent?"生徒配布用":isAnswerSheet?"答案用紙":mode==="answers"?"模範解答":"解説・採点基準付き解答";
     dialogTitle.textContent=activeTest.title+" — "+modeName;
     dialog.dataset.previewMode=mode;
-    previewContent.innerHTML=isBooklet?body:`<article class="test-paper">${header(activeTest)}${isStudent||isAnswerSheet?studentIdentity(activeTest):""}<p class="test-paper-instruction">${isStudent?"次の問いに答えなさい。":isAnswerSheet?"各問の解答を記入しなさい。":"先生用資料："+modeName+"。"}</p>${body}<div class="test-paper-total">合計 ${total(activeTest)} 点</div>${footer()}</article>`;
+    previewContent.innerHTML=isBooklet?body:`<article class="test-paper">${header(activeTest)}${isStudent||isAnswerSheet?studentIdentity(activeTest):""}<div class="test-paper-instruction"><b>${isStudent?"解答上の注意":isAnswerSheet?"答案記入上の注意":"先生用資料"}</b><span>${isStudent?"問題をよく読み、指定された解答欄に記入しなさい。":isAnswerSheet?"各問の解答を、対応する番号の欄に記入しなさい。":"配布・採点の前に内容と正答を確認してください。"}</span></div>${body}<div class="test-paper-total">合計 ${total(activeTest)} 点</div>${footer()}</article>`;
   }
   previewButton.addEventListener("click",()=>{
     activeTest=collectTest();
