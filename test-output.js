@@ -84,7 +84,9 @@
     else if(kind==="truefalse")answer='<div class="test-truefalse-answer">正しい　・　誤っている　／　訂正：________________________</div>';
     else if(kind==="multiple")answer='<div class="test-multiple-note">当てはまるものをすべて選びなさい。</div>';
     else answer='<div class="test-short-answer">解答：________________________________</div>';
-    const sourceParts=[q.sourceTitle,q.sourceAuthor,q.sourceUrl].filter(Boolean);\n    const sourceNote=sourceParts.length?'<p class="test-paper-source"><small>出典：'+sourceParts.map(esc).join(" / ")+(q.sourceLicense?'　利用根拠：'+esc(q.sourceLicense):"")+'</small></p>':"";\n    return '<section class="test-paper-question test-kind-'+esc(kind)+'"><h4>問 '+(i+1)+'　'+esc(q.text)+' <small>（'+(Number(q.points)||0)+'点）</small></h4>'+sourceNote+(q.passage?'<div class="test-paper-shared"><b>共通資料</b><p>'+esc(q.passage)+'</p></div>':"")+visual+choices+ordering+matching+matrix+diagram+(kind==="geometry"?'<div class="test-geometry-writing-area">図への書き込み・作図欄</div>':"")+(q.diagramNote&&kind==="geometry"?'<p class="test-geometry-note">'+esc(q.diagramNote)+'</p>':"")+answer+'</section>';
+    const sourceParts=[q.sourceTitle,q.sourceAuthor,q.sourceUrl].filter(Boolean);
+    const sourceNote=sourceParts.length?'<p class="test-paper-source"><small>出典：'+sourceParts.map(esc).join(" / ")+(q.sourceLicense?'　利用根拠：'+esc(q.sourceLicense):"")+'</small></p>':"";
+    return '<section class="test-paper-question test-kind-'+esc(kind)+'"><h4>問 '+(i+1)+'　'+esc(q.text)+' <small>（'+(Number(q.points)||0)+'点）</small></h4>'+sourceNote+(q.passage?'<div class="test-paper-shared"><b>共通資料</b><p>'+esc(q.passage)+'</p></div>':"")+visual+choices+ordering+matching+matrix+diagram+(kind==="geometry"?'<div class="test-geometry-writing-area">図への書き込み・作図欄</div>':"")+(q.diagramNote&&kind==="geometry"?'<p class="test-geometry-note">'+esc(q.diagramNote)+'</p>':"")+answer+'</section>';
   };
   const answerSheetQuestion=(q,i)=>{
     const kind=q.kind||(q.type==="choice"?"choice":"short");
