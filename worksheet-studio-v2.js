@@ -27,12 +27,12 @@ function ordering(){
  rows.forEach(row=>{
   row.draggable=true;row.addEventListener("dragstart",()=>{drag=row;row.classList.add("is-dragging");});
   row.addEventListener("dragend",()=>{row.classList.remove("is-dragging");drag=null;rank();});
-  row.addEventListener("dragover",e=>{e.preventDefault();if(!drag||drag===row)return;const r=row.getBoundingClientRect();list.insertBefore(drag,e.clientY<r.top+r.height/2?row:row.nextSibling);rank();});
+  row.addEventListener("dragover",e=>{e.preventDefault();if(!drag||drag===row)return;const r=row.getBoundingClientRect();drag.style.order=Number(row.style.order||0)+(e.clientY<r.top+r.height/2?-0.5:0.5);rank();});
   const s=row.querySelector("select");if(s)s.hidden=true;
-  const add=(label,delta)=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.addEventListener("click",()=>{if(delta<0&&row.previousElementSibling)list.insertBefore(row,row.previousElementSibling);if(delta>0&&row.nextElementSibling)list.insertBefore(row.nextElementSibling,row);rank();});row.appendChild(b);};
+  const add=(label,delta)=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.addEventListener("click",()=>{if(delta<0&&row.previousElementSibling){const p=row.previousElementSibling;const a=Number(row.style.order||0);row.style.order=Number(p.style.order||0);p.style.order=a;}if(delta>0&&row.nextElementSibling){const n=row.nextElementSibling;const a=Number(row.style.order||0);row.style.order=Number(n.style.order||0);n.style.order=a;}rank();});row.appendChild(b);};
   add("↑",-1);add("↓",1);
  });
- function rank(){[...list.children].forEach((row,i)=>{const s=row.querySelector("select");if(s)s.value=String(i+1);});}
+ function rank(){[...list.children].sort((a,b)=>Number(a.style.order||0)-Number(b.style.order||0)).forEach((row,i)=>{const s=row.querySelector("select");if(s)s.value=String(i+1);});}
  rank();
 }
 function drawing(){
