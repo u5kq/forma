@@ -19,8 +19,8 @@
 <body>
 <header class="site-header">
   <a class="brand" href="#" aria-label="FORMA.（フォルマ）ホーム"><span class="brand-mark">F.</span><span>FORMA.<small class="brand-reading">フォルマ</small></span></a>
-  <nav class="main-nav" aria-label="メインナビゲーション"><a href="#learning-map">学習ガイド</a><a href="#library">教材ライブラリ</a><a href="#practice">問題演習</a><a href="#test-studio">教材制作</a></nav>
-  <a class="header-link" href="#test-studio">テストを作る <span>↗</span></a>
+  <nav class="main-nav" aria-label="メインナビゲーション"><a href="#learning-map">学習ガイド</a><a href="#library">教材ライブラリ</a><a href="#practice">問題演習</a><a href="#test-studio">プリント制作</a></nav>
+  <a class="header-link" href="#test-studio">プリントを作る <span>↗</span></a>
   <button class="menu-toggle" type="button" aria-label="メニューを開く" aria-expanded="false">☰</button>
 </header>
 
@@ -30,8 +30,8 @@
       <p class="hero-index"><span class="hero-index-mark">F.</span><span>AN INDEPENDENT LEARNING STUDIO</span><i>EST. 2026</i></p>
       <p class="hero-kicker">LEARNING, DESIGNED BY YOU.</p>
       <h1>学びを、<br><em>自分の手で、</em><br>組み立てる。</h1>
-      <p class="hero-lead">教材を探す。問題に取り組む。テストをつくる。<br>学ぶ人にも、教える人にも。<br>必要な学びを、必要なかたちにできる場所。</p>
-      <div class="hero-actions"><a class="primary-button" href="#learning-map">単元から学びを探す <span>↗</span></a><a class="hero-secondary" href="#test-studio">教材制作をはじめる <span>↗</span></a></div>
+      <p class="hero-lead">プリントを選ぶ。問題を組み合わせる。学びを形にする。<br>学ぶ人にも、教える人にも。<br>必要な学びを、印刷して使えるかたちにできる場所。</p>
+      <div class="hero-actions"><a class="primary-button" href="#test-studio">プリントを作る <span>↗</span></a><a class="hero-secondary" href="#library">プリントを探す <span>↗</span></a></div>
       <div class="hero-footnote"><span class="hero-footnote-dot"></span> FIND IT. LEARN IT. MAKE IT.</div>
     </div>
     <div class="hero-art" aria-label="FORMA.の3つの学習体験を表すグラフィック">
@@ -51,7 +51,7 @@
   <nav class="quick-entry" aria-label="目的別ショートカット">
     <a href="#learning-map"><small>FOR LEARNERS / 01</small><strong>学習内容から探す</strong><span>学年・教科・単元から選ぶ</span><i>↗</i></a>
     <a href="#library"><small>FOR EVERYONE / 02</small><strong>プリントを見つける</strong><span>教材を検索してプレビュー・印刷</span><i>↗</i></a>
-    <a href="#test-studio"><small>FOR TEACHERS / 03</small><strong>テストをつくる</strong><span>問題・配点・解答をまとめて編集</span><i>↗</i></a>
+    <a href="#test-studio"><small>FOR TEACHERS / 03</small><strong>プリントをつくる</strong><span>問題・資料・解答欄を組み合わせて印刷</span><i>↗</i></a>
   </nav>
 
 <section class="learning-map-section" id="learning-map">
@@ -108,7 +108,7 @@
 </section>
 
 <section class="test-studio" id="test-studio">
-<div class="section-heading"><div><p class="eyebrow">04 / TEST STUDIO</p><h2>テスト制作<span>.</span></h2></div><p class="section-description">定期テストも、小テストも、<br>オンラインテストもひとつの場所で。</p></div>
+<div class="section-heading"><div><p class="eyebrow">04 / TEST STUDIO</p><h2>プリント制作<span>.</span></h2></div><p class="section-description">日々の学習プリントも、単元テストも、<br>解答・解説付き教材もひとつの場所で。</p></div>
 <div class="studio-layout"><div class="studio-main">
 <div class="studio-toolbar"><span class="studio-step">01 / SETUP</span><span>テストの基本情報</span></div>
 <div class="test-meta-grid">
@@ -169,7 +169,7 @@
 <div class="test-insights" id="testInsights" aria-live="polite"><span>問題数 <b id="questionTotal">1</b></span><span>合計配点 <b id="pointTotal">5</b> 点</span><span id="autosaveState">自動保存：準備中</span></div>
 <div class="studio-utility"><button class="outline-button" id="exportTestJson" type="button">テストデータを書き出す</button><button class="outline-button" id="importTestJson" type="button">テストデータを読み込む</button><input id="importTestFile" type="file" accept="application/json,.json" hidden></div>
 </div><aside class="studio-aside"><p class="eyebrow">OUTPUT</p><h3>作成したテストを<br>使いやすい形で。</h3>
-<div class="output-option"><b>01</b><div><strong>印刷用テスト</strong><p>紙で配布できるレイアウト。</p></div></div>
+<div class="output-option"><b>01</b><div><strong>学習プリント・問題冊子</strong><p>A4を基本に、配布しやすい紙面で出力。</p></div></div>
 <div class="output-option"><b>02</b><div><strong>Googleフォーム</strong><p>フォーム自動作成スクリプトを出力。</p></div></div>
 <div class="output-option"><b>03</b><div><strong>下書き保存</strong><p>この端末のブラウザに保存。</p></div></div>
 <button id="googleFormExport" class="google-export" type="button">Googleフォーム用を作成 ↗</button>
@@ -192,7 +192,7 @@
     <div class="about-pillars">
       <article><span>01 / MAP</span><h3>全体を見渡す</h3><p>学年・教科・単元を学習設計図として整理。演習できる単元と準備中の単元を明確にします。</p></article>
       <article><span>02 / PRACTICE</span><h3>理解を確かめる</h3><p>単元演習・小テスト・模擬テストに取り組み、解答と解説から次の学習につなげます。</p></article>
-      <article><span>03 / STUDIO</span><h3>自分で形にする</h3><p>問題を編集してテストを設計。問題用紙・答案用紙・模範解答・解説付き資料として出力できます。</p></article>
+      <article><span>03 / STUDIO</span><h3>プリントを設計する</h3><p>問題・共通資料・図表・解答欄を組み合わせ、問題用紙・答案用紙・模範解答・解説付きの学習プリントとして出力できます。</p></article>
     </div>
   </section>
 </main>
