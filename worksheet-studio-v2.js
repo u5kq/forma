@@ -19,7 +19,7 @@ function enhance(){
  });
 }
 if(typeof oldRender==="function")window.renderQuestionEditor=function(){const r=oldRender.apply(this,arguments);queueMicrotask(enhance);return r;};
-if(typeof oldCollect==="function")window.collectTest=function(){const t=oldCollect.apply(this,arguments);t.questions.forEach(q=>{const c=editor&&editor.querySelector('[data-question="'+q.id+'"]');if(!c)return;c.querySelectorAll("[data-ws]").forEach(el=>{const k=el.dataset.ws;if(k==="visualData"){if(el.value.trim())try{q.visualData=JSON.parse(el.value);}catch(e){el.setCustomValidity("JSON形式で入力してください。");}}else q[k]=el.value;});});return t;};
+if(typeof oldCollect==="function")window.collectTest=function(){const t=oldCollect.apply(this,arguments);t.questions.forEach(q=>{const c=editor&&editor.querySelector('[data-question="'+q.id+'"]');if(!c)return;c.querySelectorAll("[data-ws]").forEach(el=>{const k=el.dataset.ws;if(k==="visualData"){if(el.value.trim())try{q.visualData=JSON.parse(el.value);el.setCustomValidity("");}catch(e){el.setCustomValidity("JSON形式で入力してください。");}}else q[k]=el.value;});});return t;};
 if(editor){new MutationObserver(enhance).observe(editor,{childList:true,subtree:true});enhance();}
 function ordering(){
  const list=document.getElementById("practiceOrderList");if(!list||list.dataset.dragReady)return;list.dataset.dragReady="1";let drag=null;
