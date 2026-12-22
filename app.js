@@ -154,14 +154,18 @@ function renderQuestionEditor(){
     <div class="question-edit-head"><span>QUESTION ${String(i+1).padStart(2,"0")}</span><button type="button" class="remove-question" data-remove="${q.id}" aria-label="問題を削除">削除 ×</button></div>
     <label class="question-label">問題文<textarea data-field="text" rows="2" placeholder="問題文を入力">${safe(q.text)}</textarea></label>
     <div class="question-edit-grid">
-      <label>問題形式<select data-field="kind"><option value="short" ${(q.kind||(q.type==="choice"?"choice":"short"))==="short"?"selected":""}>短答・語句</option><option value="fill" ${q.kind==="fill"?"selected":""}>穴埋め</option><option value="written" ${q.kind==="written"?"selected":""}>記述・説明</option><option value="calculation" ${q.kind==="calculation"?"selected":""}>計算・途中式</option><option value="truefalse" ${q.kind==="truefalse"?"selected":""}>正誤判定</option><option value="ordering" ${q.kind==="ordering"?"selected":""}>並べ替え</option><option value="multiple" ${q.kind==="multiple"?"selected":""}>複数選択</option><option value="data" ${q.kind==="data"?"selected":""}>資料読み取り</option><option value="english" ${q.kind==="english"?"selected":""}>英作文・和訳</option><option value="proof" ${q.kind==="proof"?"selected":""}>証明・論述</option><option value="geometry" ${q.kind==="geometry"?"selected":""}>図形・作図問題</option><option value="choice" ${q.kind==="choice"?"selected":""}>選択問題</option></select></label>
+      <label>問題形式<select data-field="kind"><option value="short" ${(q.kind||(q.type==="choice"?"choice":"short"))==="short"?"selected":""}>短答・語句</option><option value="fill" ${q.kind==="fill"?"selected":""}>穴埋め</option><option value="written" ${q.kind==="written"?"selected":""}>記述・説明</option><option value="calculation" ${q.kind==="calculation"?"selected":""}>計算・途中式</option><option value="truefalse" ${q.kind==="truefalse"?"selected":""}>正誤判定</option><option value="ordering" ${q.kind==="ordering"?"selected":""}>並べ替え</option><option value="multiple" ${q.kind==="multiple"?"selected":""}>複数選択</option><option value="data" ${q.kind==="data"?"selected":""}>資料読み取り</option><option value="english" ${q.kind==="english"?"selected":""}>英作文・和訳</option><option value="proof" ${q.kind==="proof"?"selected":""}>証明・論述</option><option value="geometry" ${q.kind==="geometry"?"selected":""}>図形・作図問題</option><option value="matching" ${q.kind==="matching"?"selected":""}>組み合わせ</option><option value="matrix" ${q.kind==="matrix"?"selected":""}>表形式</option><option value="numeric" ${q.kind==="numeric"?"selected":""}>数値入力</option><option value="choice" ${q.kind==="choice"?"selected":""}>選択問題</option></select></label>
       <label>配点<input data-field="points" type="number" min="0" max="100" value="${q.points}"></label>
     </div>
     <div class="question-edit-grid">
       <label>入力方式<select data-field="type"><option value="text" ${q.type==="text"?"selected":""}>記述式</option><option value="choice" ${q.type==="choice"?"selected":""}>選択式</option></select></label>
-      <span class="question-kind-hint">${({short:"短い語句・数値",fill:"空欄に入る語句",written:"文章で説明",calculation:"計算過程・答え",truefalse:"正誤の判断",ordering:"正しい順番",multiple:"複数の選択肢",data:"資料を読んで回答",english:"英文・日本語訳",proof:"証明・論述",geometry:"図形・図の条件を使って解答",choice:"選択肢から回答"})[(q.kind||(q.type==="choice"?"choice":"short"))]||"自由形式"}</span>
+      <span class="question-kind-hint">${({short:"短い語句・数値",fill:"空欄に入る語句",written:"文章で説明",calculation:"計算過程・答え",truefalse:"正誤の判断",ordering:"正しい順番",multiple:"複数の選択肢",data:"資料を読んで回答",english:"英文・日本語訳",proof:"証明・論述",geometry:"図形・図の条件を使って解答",matching:"左右の項目を対応させる",matrix:"表の各行で分類を選ぶ",numeric:"数値を入力する",choice:"選択肢から回答"})[(q.kind||(q.type==="choice"?"choice":"short"))]||"自由形式"}</span>
     </div>
     ${q.type==="choice"?`<label class="question-label">選択肢（1行に1つ）<textarea data-field="choices" rows="3">${safe(q.choices.join("\n"))}</textarea></label>`: ""}
+    ${q.kind==="matching"?`<label class="question-label">対応ペア（JSON形式）<textarea data-field="pairs" rows="4">${safe(JSON.stringify(q.pairs||[{left:"項目A",right:"説明A"},{left:"項目B",right:"説明B"}],null,2))}</textarea></label><label class="question-label">選択肢（JSON配列）<textarea data-field="matchOptions" rows="2">${safe(JSON.stringify(q.matchOptions||[],null,2))}</textarea></label>`:""}
+    ${q.kind==="matrix"?`<label class="question-label">行の項目（JSON配列）<textarea data-field="rows" rows="2">${safe(JSON.stringify(q.rows||["項目A","項目B"],null,2))}</textarea></label><label class="question-label">列の項目（JSON配列）<textarea data-field="columns" rows="2">${safe(JSON.stringify(q.columns||["分類1","分類2"],null,2))}</textarea></label>`:""}
+    ${q.kind==="ordering"?`<label class="question-label">並べ替え項目（JSON配列）<textarea data-field="items" rows="3">${safe(JSON.stringify(q.items||[],null,2))}</textarea></label>`:""}
+    ${q.kind==="numeric"?`<label class="question-label">許容誤差<input data-field="tolerance" type="number" min="0" step="any" value="${Number(q.tolerance)||0}"></label>`:""}
     <label class="question-label">正解・模範解答<input data-field="answer" value="${safe(q.answer)}" placeholder="正解・模範解答を入力"></label>
     <label class="question-label">解説・採点時の補足<textarea data-field="explanation" rows="3" placeholder="解き方、考え方、採点基準など（任意）">${safe(q.explanation||"")}</textarea></label>
     <label class="question-label">採点基準・部分点<textarea data-field="rubric" rows="2" placeholder="例：式2点、計算結果2点（任意）">${safe(q.rubric||"")}</textarea></label>
@@ -190,7 +194,8 @@ editor.addEventListener("input",event=>{
   const field=event.target.dataset.field;
   if(!field)return;
   if(field==="choices")q.choices=event.target.value.split("\n").map(v=>v.trim()).filter(Boolean);
-  else if(field==="points")q.points=Number(event.target.value);
+  else if(field==="points"||field==="tolerance")q[field]=Number(event.target.value);
+  else if(["pairs","matchOptions","rows","columns","items"].includes(field)||field==="answer"&&["multiple","ordering","matching","matrix"].includes(q.kind)){try{q[field]=JSON.parse(event.target.value);event.target.setCustomValidity("");}catch(e){event.target.setCustomValidity("JSON形式で入力してください。");event.target.reportValidity();}}
   else q[field]=event.target.value;
 });
 editor.addEventListener("change",event=>{
