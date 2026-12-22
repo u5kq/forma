@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="editorial.css">
 <link rel="stylesheet" href="campaign.css">
 <link rel="stylesheet" href="winter-editorial.css"><link rel="stylesheet" href="print-quality.css">
+<link rel="stylesheet" href="studio-layout-v3.css">
 <link rel="stylesheet" href="practice-engine-v2.css">
 <link rel="stylesheet" href="practice-formats.css">
 <link rel="stylesheet" href="worksheet-studio-v2.css">
@@ -147,6 +148,7 @@
     <button id="bankImportButton" class="primary-button" type="button">選んだ問題を追加 ↗</button>
   </div>
   <p class="bank-import-status" id="bankImportStatus" aria-live="polite">問題バンクの収録状況に応じて選択できます。</p>
+</section>
 <section class="bulk-tools-panel" aria-label="テスト一括編集"><div class="bank-import-heading"><div><span class="studio-step">TEST TOOLS / BULK EDIT</span><h3>テスト全体を一括編集</h3><p>問題順のシャッフル、全問の配点変更、問題文の重複確認ができます。</p></div></div><div class="bulk-tools-controls"><button type="button" class="outline-button" id="shuffleTestQuestions">問題順をシャッフル</button><label>全問の配点<input id="bulkPointValue" type="number" min="0" max="100" value="2"></label><button type="button" class="outline-button" id="applyBulkPoints">全問に配点を適用</button><button type="button" class="outline-button" id="checkDuplicateQuestions">重複問題を確認</button></div><p id="bulkToolsStatus" class="bank-import-status" aria-live="polite">一括編集は現在のテストにのみ適用されます。</p></section>
 <section class="question-template-panel" aria-labelledby="questionTemplateTitle">
   <div class="bank-import-heading"><div><span class="studio-step">QUESTION FORMAT / TEMPLATES</span><h3 id="questionTemplateTitle">問題形式から追加</h3><p>作りたい問題の形式を選ぶと、専用の入力欄・解答欄を備えた問題カードを追加します。</p></div><span class="bank-import-mark">＋</span></div>
@@ -243,6 +245,7 @@
 <script src="test-bulk-tools.js"></script>
 <script src="print-settings.js"></script>
 <script src="platform-exports.js"></script>
+<script src="studio-layout-v3.js"></script>
 <script src="navigation.js"></script>
 </body>
 </html>
