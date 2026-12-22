@@ -1,0 +1,88 @@
+/* FORMA. Print Studio — guided layout refresh */
+#test-studio .studio-workflow-nav{display:flex;gap:8px;margin:0 0 20px;padding:8px;background:#eceeea;border:1px solid var(--line);position:sticky;top:78px;z-index:20}
+#test-studio .studio-workflow-nav a{display:flex;align-items:center;gap:9px;flex:1;min-width:0;padding:11px 14px;background:#fff;border:1px solid transparent;color:#626a6b;font-size:11px;transition:background .18s,border-color .18s,color .18s}
+#test-studio .studio-workflow-nav a span{display:grid;place-items:center;width:24px;height:24px;flex:none;border-radius:50%;background:#eff0ed;color:#737b7b;font-size:9px;font-weight:900}
+#test-studio .studio-workflow-nav a b{font-weight:800}
+#test-studio .studio-workflow-nav a:hover,#test-studio .studio-workflow-nav a.is-current{background:#fff;border-color:#bfc5c2;color:var(--ink)}
+#test-studio .studio-workflow-nav a.is-current span{background:var(--blue);color:#fff}
+#test-studio .studio-stage{margin:0 0 16px;background:#fff;border:1px solid var(--line);min-width:0;scroll-margin-top:145px}
+#test-studio .studio-stage-intro{display:flex;gap:16px;align-items:flex-start;padding:21px 22px 17px;border-bottom:1px solid #e6e8e5}
+#test-studio .studio-stage-intro>span{flex:none;padding-top:5px;color:var(--blue);font-size:8px;letter-spacing:.15em;font-weight:900}
+#test-studio .studio-stage-intro h3{margin:0 0 4px;font-size:19px;letter-spacing:-.045em}
+#test-studio .studio-stage-intro p{margin:0;color:#737b7b;font-size:10px;line-height:1.8}
+#test-studio .studio-stage .studio-toolbar{border-top:0}
+#test-studio .studio-stage-setup>.studio-toolbar{background:#f8f9f6}
+#test-studio .studio-disclosure{margin:0 16px 14px;border:1px solid var(--line);background:#fbfcfa}
+#test-studio .studio-disclosure>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px;padding:11px 15px;cursor:pointer;list-style:none}
+#test-studio .studio-disclosure>summary::-webkit-details-marker{display:none}
+#test-studio .studio-disclosure>summary>span{display:grid;gap:3px}
+#test-studio .studio-disclosure>summary b{font-size:11px}
+#test-studio .studio-disclosure>summary small{font-size:9px;color:#7d8583;font-weight:500}
+#test-studio .studio-disclosure>summary i{display:grid;place-items:center;width:27px;height:27px;border:1px solid var(--line);font-style:normal;font-size:15px;transition:transform .2s}
+#test-studio .studio-disclosure[open]>summary i{transform:rotate(45deg)}
+#test-studio .studio-disclosure[open]>summary{border-bottom:1px solid var(--line)}
+#test-studio .studio-booklet-disclosure .booklet-editor{border:0;margin:0}
+#test-studio .studio-booklet-disclosure .studio-toolbar{display:none}
+#test-studio .studio-booklet-disclosure .booklet-intro{padding:12px 16px 0;margin:0;font-size:10px;color:#727b7b}
+#test-studio .studio-booklet-disclosure .booklet-fields{padding:14px 16px}
+#test-studio .studio-import-disclosure .bank-import-panel{border:0;margin:0;background:transparent}
+#test-studio .studio-import-disclosure .bank-import-heading{padding:12px 15px 0}
+#test-studio .studio-import-disclosure .bank-import-heading h3{font-size:13px}
+#test-studio .studio-import-disclosure .bank-import-controls{padding:14px 15px}
+#test-studio .studio-import-disclosure .bank-import-status{padding:0 15px 14px}
+#test-studio .studio-stage-questions>.question-toolbar{margin-top:0;background:#f8f9f6}
+#test-studio .studio-stage-questions>.question-toolbar .outline-button{margin-left:auto}
+#test-studio .studio-stage-questions>.question-template-panel{margin:0 16px 14px;border:1px solid var(--line);background:#fbfcfa}
+#test-studio .studio-stage-questions>.question-template-panel .bank-import-heading{padding:15px 16px 8px}
+#test-studio .studio-stage-questions>.question-template-panel .question-template-controls{padding:0 16px 12px}
+#test-studio .studio-editor-heading{display:flex;align-items:end;justify-content:space-between;gap:14px;padding:18px 20px 0}
+#test-studio .studio-editor-heading span{font-size:8px;letter-spacing:.15em;color:var(--blue);font-weight:900}
+#test-studio .studio-editor-heading h4{margin:3px 0 0;font-size:16px}
+#test-studio .studio-editor-heading p{margin:0;color:#7c8483;font-size:9px}
+#test-studio .studio-stage-questions .question-editor{padding:14px 16px 20px}
+#test-studio .studio-stage-questions .question-edit-card{background:#fff;border-color:#dfe2df}
+#test-studio .studio-stage-questions .question-edit-head{padding:13px 15px;background:#f6f7f4}
+#test-studio .studio-stage-questions .question-edit-grid{padding:15px}
+#test-studio .studio-stage-questions .worksheet-authoring-fields{margin:0 14px 14px;padding:14px;background:#f8f9f7;border:1px solid #e3e6e2}
+#test-studio .studio-stage-questions .worksheet-authoring-fields h4{margin:0 0 12px}
+#test-studio .studio-advanced-disclosure{margin-top:4px}
+#test-studio .studio-advanced-disclosure .bulk-tools-panel{border:0;margin:0;padding:14px 15px;background:transparent}
+#test-studio .studio-stage-review .quality-check-panel{margin:16px;border:1px solid var(--line);background:#fbfcfa}
+#test-studio .studio-stage-review .test-insights{margin:0 16px;padding:13px 0;border-top:1px solid var(--line)}
+#test-studio .studio-final-actions{position:sticky;bottom:10px;z-index:15;margin:12px 16px 0;padding:12px;background:rgba(255,255,255,.94);border:1px solid #cfd4d1;box-shadow:0 8px 24px rgba(20,25,23,.08);backdrop-filter:blur(12px)}
+#test-studio .studio-utility{padding:13px 16px 16px}
+#test-studio .studio-output-card{border-top:3px solid var(--blue)}
+#test-studio .studio-output-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+#test-studio .studio-output-label span{font-size:8px;letter-spacing:.16em;color:var(--blue);font-weight:900}
+#test-studio .studio-output-label b{font-size:9px;letter-spacing:.12em}
+#test-studio .studio-output-jump{display:flex;align-items:center;justify-content:center;min-height:40px;margin-top:16px;border:1px solid var(--line);font-size:10px;font-weight:800;transition:background .2s}
+#test-studio .studio-output-jump:hover{background:#f0f1ed}
+#test-studio .studio-stage-setup .test-meta-grid{padding:19px 21px}
+#test-studio .studio-stage-setup .test-meta-grid label{font-size:10px}
+#test-studio .studio-stage-setup input,#test-studio .studio-stage-setup select{min-height:42px}
+#test-studio .studio-stage-questions .question-template-guide{margin:0 16px 14px}
+@media(max-width:900px){#test-studio .studio-workflow-nav{top:66px}#test-studio .studio-output-card{position:static}}
+@media(max-width:680px){
+#test-studio .studio-workflow-nav{top:66px;gap:4px;margin:0 -2px 12px;padding:5px}
+#test-studio .studio-workflow-nav a{justify-content:center;gap:6px;padding:9px 5px;font-size:9px}
+#test-studio .studio-workflow-nav a span{width:21px;height:21px;font-size:8px}
+#test-studio .studio-workflow-nav a b{white-space:nowrap}
+#test-studio .studio-stage{margin-bottom:12px;scroll-margin-top:130px}
+#test-studio .studio-stage-intro{padding:17px 14px 14px;gap:10px}
+#test-studio .studio-stage-intro h3{font-size:16px}
+#test-studio .studio-stage-intro p{font-size:9px}
+#test-studio .studio-stage-setup .test-meta-grid{grid-template-columns:1fr;padding:13px}
+#test-studio .studio-stage-setup .test-meta-grid .field-wide{grid-column:auto}
+#test-studio .studio-disclosure{margin:0 10px 11px}
+#test-studio .studio-disclosure>summary{min-height:58px;padding:10px}
+#test-studio .studio-stage-questions>.question-template-panel{margin:0 10px 11px}
+#test-studio .studio-editor-heading{align-items:flex-start;flex-direction:column;padding:14px 13px 0;gap:4px}
+#test-studio .studio-stage-questions .question-editor{padding:11px}
+#test-studio .studio-stage-questions .question-edit-grid{grid-template-columns:1fr;padding:12px}
+#test-studio .studio-stage-review .quality-check-panel{margin:11px}
+#test-studio .studio-stage-review .test-insights{margin:0 11px}
+#test-studio .studio-final-actions{bottom:6px;margin:10px 10px 0;padding:9px}
+#test-studio .studio-final-actions .primary-button{min-height:46px}
+#test-studio .studio-output-card{padding:16px}
+}
+@media(max-width:380px){#test-studio .studio-workflow-nav a{gap:4px;font-size:8px}#test-studio .studio-workflow-nav a span{width:19px;height:19px}}
