@@ -36,7 +36,7 @@
       return '<div class="practice-options">'+opts.map((v,i)=>'<label class="practice-option practice-check"><input type="radio" name="practiceAnswer" value="'+i+'"><span>'+esc(v)+'</span></label>').join("")+'</div>';
     }
     if(type==="ordering"){
-      const opts=q.items||choices;
+      const opts=q.items&&q.items.length?q.items:choices;
       return '<div class="practice-order-list">'+opts.map((v,i)=>'<label class="practice-order-item"><span>'+esc(v)+'</span><select data-order="'+i+'" aria-label="'+esc(v)+'の順番">'+opts.map((_,n)=>'<option value="'+(n+1)+'">'+(n+1)+'番目</option>').join("")+'</select></label>').join("")+'</div>';
     }
     if(type==="matching"){
@@ -104,7 +104,7 @@
   function answerText(q,response){
     const type=questionType(q);
     if(type==="multiple"||type==="multi")return (response?.multi||[]).map(i=>q.choices[i]).join("、")||"未回答";
-    if(type==="ordering")return (response?.order||[]).map((n,i)=>n+"番目").join(" / ");
+    if(type==="ordering")return (q.items&&q.items.length?q.items:q.choices||[]).map((v,i)=>v+"："+((response?.order||[])[i]||"未選択")).join(" / ");
     if(type==="matching")return (response?.matches||[]).map((n,i)=>(q.pairs?.[i]?.left||"") +"："+(q.matchOptions||q.pairs?.map(p=>p.right)||[])[n]).join(" / ");
     if(type==="matrix")return (response?.matrix||[]).map((n,i)=>(q.rows||[])[i]+"："+(q.columns||[])[n]).join(" / ");
     if(type==="numeric")return response?.number===null||response?.number===undefined?"未回答":String(response.number);
@@ -114,7 +114,7 @@
   function expectedText(q){
     const type=questionType(q);
     if(type==="multiple"||type==="multi")return (q.answer||[]).map(i=>q.choices[i]).join("、");
-    if(type==="ordering")return (q.items||q.choices||[]).map((v,i)=>({v,n:q.answer?.[i]})).sort((a,b)=>a.n-b.n).map(x=>x.v).join(" → ");
+    if(type==="ordering")return ((q.items&&q.items.length?q.items:q.choices)||[]).map((v,i)=>({v,n:q.answer?.[i]})).sort((a,b)=>a.n-b.n).map(x=>x.v).join(" → ");
     if(type==="matching")return (q.pairs||[]).map((p,i)=>p.left+"："+(q.matchOptions||q.pairs.map(x=>x.right))[q.answer?.[i]]).join(" / ");
     if(type==="matrix")return (q.rows||[]).map((row,i)=>row+"："+(q.columns||[])[q.answer?.[i]]).join(" / ");
     return Array.isArray(q.answer)?q.answer.join(" ／ "):String(q.answer??"");
