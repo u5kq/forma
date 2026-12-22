@@ -43,13 +43,22 @@
       <span>得点：　　　　／ ${total(test)}点</span>
     </div>`;
   const geometryDiagram=q=>{const s=q.diagramShape||"triangle";let d="";if(s==="parallel")d='<path d="M35 55H365 M35 165H365 M95 15L305 205" /><text x="25" y="48">l</text><text x="25" y="158">m</text>';else if(s==="quadrilateral")d='<path d="M85 165L135 45L320 65L275 180Z" /><path d="M85 165L320 65" stroke-dasharray="5 4"/>';else if(s==="circle")d='<circle cx="200" cy="110" r="82"/><path d="M118 110H282 M200 110L252 47 M118 110L252 47"/><text x="188" y="130">O</text>';else d='<path d="M200 28L70 190H330Z"/><path d="M200 28V190" stroke-dasharray="5 4"/>';return '<figure class="test-geometry-figure"><svg viewBox="0 0 400 220" role="img" aria-label="図形問題の図"><g fill="none" stroke="#111" stroke-width="2.5">' + d + '</g><g fill="#111" font-size="14"><text x="190" y="20">A</text><text x="48" y="205">B</text><text x="336" y="205">C</text></g></svg><figcaption>'+esc(q.diagramLabels||"図中の点・記号")+'</figcaption></figure>';};
+  const visualBlock=q=>{
+    const d=q.visualData||{},t=q.visualType;if(!t)return "";
+    if(t==="graph"){const v=d.values||[],l=d.labels||[],m=Math.max(1,...v.map(Number));return '<figure class="test-paper-visual"><b>'+esc(d.title||"グラフ資料")+'</b>'+v.map((x,i)=>'<div class="test-paper-bar"><span>'+esc(l[i]||("項目"+(i+1)))+'</span><i><em style="width:'+Math.max(0,Math.min(100,Number(x)/m*100))+'%"></em></i><b>'+esc(x)+'</b></div>').join("")+'</figure>';}
+    if(t==="table")return '<figure class="test-paper-visual"><b>'+esc(d.title||"表資料")+'</b><table><thead><tr>'+(d.headers||[]).map(x=>'<th>'+esc(x)+'</th>').join("")+'</tr></thead><tbody>'+(d.rows||[]).map(r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join("")+'</tr>').join("")+'</tbody></table></figure>';
+    if(t==="map")return '<figure class="test-paper-visual"><b>'+esc(d.title||"地図資料")+'</b><div class="test-paper-map">'+(d.places||[]).map((x,i)=>'<span><b>'+esc(x.label||String.fromCharCode(65+i))+'</b> '+esc(x.name||"")+'</span>').join("")+'</div><figcaption>'+esc(d.area||d.note||"位置関係を読み取りなさい。")+'</figcaption></figure>';
+    if(t==="experiment")return '<figure class="test-paper-visual"><b>'+esc(d.title||"実験・観察資料")+'</b><p>目的：'+esc(d.purpose||"")+'</p><p>方法：'+esc(d.method||"")+'</p><p>結果：'+esc(d.result||"")+'</p><p>考察：'+esc(d.observation||"")+'</p></figure>';
+    return "";
+  };
+  const sharedQuestions=questions=>{const seen=new Set();return questions.map((q,i)=>{const id=q.groupId||"__single_"+i;const first=!seen.has(id);seen.add(id);const shared=first&&q.groupId&&q.groupPassage?'<section class="test-paper-shared"><h4>'+esc(q.groupTitle||"大問共通資料")+'</h4><p>'+esc(q.groupPassage)+'</p></section>':"";return shared+studentQuestion(q,i);}).join("");};
   const studentQuestion=(q,i)=> {
     const kind=q.kind|| (q.type==="choice"?"choice":"short");
     const choices=q.type==="choice"?`<div class="test-paper-choices">${(q.choices||[]).map((choice,j)=>`<div>□ ${String.fromCharCode(65+j)}　${esc(choice)}</div>`).join("")}</div>`:"";
     const diagram=kind==="geometry"?geometryDiagram(q):"";
     const answer=kind==="calculation"?'<div class="test-work-area"><b>計算過程</b><div></div><div></div><div></div><b>答え</b><span></span></div>':kind==="written"||kind==="proof"||kind==="data"||kind==="english"?'<div class="test-writing-area"><b>解答欄</b><div></div><div></div><div></div></div>':kind==="fill"?'<div class="test-short-answer">（　　　　　　　　　　　　　　）</div>':kind==="ordering"?'<div class="test-order-answer">順番：　（　　）→（　　）→（　　）→（　　）</div>':kind==="truefalse"?'<div class="test-truefalse-answer">正しい　・　誤っている　／　訂正：________________________</div>':kind==="multiple"?'<div class="test-multiple-note">当てはまるものをすべて選びなさい。</div>':'<div class="test-short-answer">解答：________________________________</div>';
     return `<section class="test-paper-question test-kind-${kind}">
-      <h4>問 ${i+1}　${esc(q.text)} <small>（${Number(q.points)||0}点）</small></h4>${choices}${diagram}${q.diagramNote&&kind==="geometry"?`<p class="test-geometry-note">${esc(q.diagramNote)}</p>`:""}${answer}
+      <h4>問 ${i+1}　${esc(q.text)} <small>（${Number(q.points)||0}点）</small></h4>${q.passage?'<div class="test-paper-shared"><b>共通資料</b><p>'+esc(q.passage)+'</p></div>':""}${visualBlock(q)}${choices}${diagram}${kind==="geometry"?'<div class="test-geometry-writing-area">図への書き込み・作図欄</div>':""}${q.diagramNote&&kind==="geometry"?`<p class="test-geometry-note">${esc(q.diagramNote)}</p>`:""}${answer}
     </section>`;
   };
   const answerSheetQuestion=(q,i)=>`
@@ -90,7 +99,7 @@
         ${b.extra?`<h4>連絡事項</h4><p>${esc(b.extra).replace(/\n/g,"<br>")}</p>`:""}
         <div class="booklet-page-footer"><span>${esc(test.title)}</span><span>受験案内</span></div>
       </section>
-      <section class="booklet-question-page"><article class="test-paper">${header(test)}${studentIdentity(test)}<div class="test-paper-instruction"><b>解答上の注意</b><span>問題をよく読み、指定された解答欄に記入しなさい。配点を確認し、記入漏れがないか見直してください。</span></div>${test.questions.map(studentQuestion).join("")}<div class="test-paper-total">合計 ${total(test)} 点</div>${footer()}</article></section>
+      <section class="booklet-question-page"><article class="test-paper">${header(test)}${studentIdentity(test)}<div class="test-paper-instruction"><b>解答上の注意</b><span>問題をよく読み、指定された解答欄に記入しなさい。配点を確認し、記入漏れがないか見直してください。</span></div>${sharedQuestions(test.questions)}<div class="test-paper-total">合計 ${total(test)} 点</div>${footer()}</article></section>
     </div>`;
   }
   function render(){
@@ -99,7 +108,7 @@
     const isBooklet=mode==="booklet";
     const isStudent=mode==="student";
     const isAnswerSheet=mode==="answer-sheet";
-    const body=isBooklet?booklet(activeTest):isStudent?activeTest.questions.map(studentQuestion).join(""):isAnswerSheet?activeTest.questions.map(answerSheetQuestion).join(""):activeTest.questions.map((q,i)=>answerQuestion(q,i,mode==="explanations")).join("");
+    const body=isBooklet?booklet(activeTest):isStudent?sharedQuestions(activeTest.questions):isAnswerSheet?activeTest.questions.map(answerSheetQuestion).join(""):activeTest.questions.map((q,i)=>answerQuestion(q,i,mode==="explanations")).join("");
     const modeName=isBooklet?"試験冊子":isStudent?"生徒配布用":isAnswerSheet?"答案用紙":mode==="answers"?"模範解答":"解説・採点基準付き解答";
     dialogTitle.textContent=activeTest.title+" — "+modeName;
     dialog.dataset.previewMode=mode;
