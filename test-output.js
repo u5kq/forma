@@ -51,27 +51,69 @@
     if(t==="experiment")return '<figure class="test-paper-visual"><b>'+esc(d.title||"実験・観察資料")+'</b><p>目的：'+esc(d.purpose||"")+'</p><p>方法：'+esc(d.method||"")+'</p><p>結果：'+esc(d.result||"")+'</p><p>考察：'+esc(d.observation||"")+'</p></figure>';
     return "";
   };
-  const sharedQuestions=questions=>{const seen=new Set();return questions.map((q,i)=>{const id=q.groupId||"__single_"+i;const first=!seen.has(id);seen.add(id);const shared=first&&q.groupId&&q.groupPassage?'<section class="test-paper-shared"><h4>'+esc(q.groupTitle||"大問共通資料")+'</h4><p>'+esc(q.groupPassage)+'</p></section>':"";return shared+studentQuestion(q,i);}).join("");};
-  const studentQuestion=(q,i)=> {
-    const kind=q.kind|| (q.type==="choice"?"choice":"short");
-    const choices=q.type==="choice"?`<div class="test-paper-choices">${(q.choices||[]).map((choice,j)=>`<div>□ ${String.fromCharCode(65+j)}　${esc(choice)}</div>`).join("")}</div>`:"";
-    const diagram=kind==="geometry"?geometryDiagram(q):"";
-    const answer=kind==="calculation"?'<div class="test-work-area"><b>計算過程</b><div></div><div></div><div></div><b>答え</b><span></span></div>':kind==="written"||kind==="proof"||kind==="data"||kind==="english"?'<div class="test-writing-area"><b>解答欄</b><div></div><div></div><div></div></div>':kind==="fill"?'<div class="test-short-answer">（　　　　　　　　　　　　　　）</div>':kind==="ordering"?'<div class="test-order-answer">順番：　（　　）→（　　）→（　　）→（　　）</div>':kind==="truefalse"?'<div class="test-truefalse-answer">正しい　・　誤っている　／　訂正：________________________</div>':kind==="multiple"?'<div class="test-multiple-note">当てはまるものをすべて選びなさい。</div>':'<div class="test-short-answer">解答：________________________________</div>';
-    return `<section class="test-paper-question test-kind-${kind}">
-      <h4>問 ${i+1}　${esc(q.text)} <small>（${Number(q.points)||0}点）</small></h4>${q.passage?'<div class="test-paper-shared"><b>共通資料</b><p>'+esc(q.passage)+'</p></div>':""}${visualBlock(q)}${choices}${diagram}${kind==="geometry"?'<div class="test-geometry-writing-area">図への書き込み・作図欄</div>':""}${q.diagramNote&&kind==="geometry"?`<p class="test-geometry-note">${esc(q.diagramNote)}</p>`:""}${answer}
-    </section>`;
+  const sharedQuestions=questions=>{
+    const seen=new Set();
+    return questions.map((q,i)=>{
+      const id=q.groupId||"__single_"+i;
+      const first=!seen.has(id);seen.add(id);
+      if(!q.groupId)return studentQuestion(q,i);
+      const members=questions.filter(item=>item.groupId===id);
+      const passage=members.find(item=>String(item.groupPassage||"").trim())?.groupPassage||"";
+      const visual=members.find(item=>item.visualType&&item.visualData);
+      const shared=first?'<section class="test-paper-shared"><h4>'+esc(q.groupTitle||"大問共通資料")+'</h4>'+(passage?'<p>'+esc(passage)+'</p>':"")+(visual?visualBlock(visual):"")+'</section>':"";
+      return shared+studentQuestion(q,i,{omitVisual:true});
+    }).join("");
   };
-  const answerSheetQuestion=(q,i)=>`
-    <section class="test-paper-question test-answer-sheet-question">
-      <h4><span class="answer-sheet-number">問 ${i+1}</span><span class="answer-sheet-points">${Number(q.points)||0} 点</span></h4>
-      ${q.type==="choice" ? `<div class="test-answer-sheet-choice"><b>解答欄</b><div class="answer-bubbles">${(q.choices||["A","B","C","D"]).map((_,j)=>`<span>◯ ${String.fromCharCode(65+j)}</span>`).join("")}</div></div>` : `<div class="test-answer-sheet-lines"><b>解答欄</b><div></div><div></div></div>`}
-    </section>`;
-  const answerQuestion=(q,i,withExplanation)=>`
-    <section class="test-paper-question">
-      <h4>問 ${i+1}　${esc(q.text)} <small>（${Number(q.points)||0}点）</small></h4>
-      <div class="test-paper-answer"><strong>模範解答：</strong>${q.answer?esc(q.answer):"未設定"}</div>
-      ${withExplanation?`<div class="test-paper-explanation"><strong>解説：</strong><br>${q.explanation?esc(q.explanation):"解説は未設定です。"}</div><div class="test-paper-rubric"><strong>採点基準・部分点：</strong><br>${q.rubric?esc(q.rubric):"採点基準は未設定です。"}</div>`:""}
-    </section>`;
+  const studentQuestion=(q,i,options={})=>{
+    const kind=q.kind||(q.type==="choice"?"choice":"short");
+    const choices=(q.type==="choice"||kind==="multiple")?'<div class="test-paper-choices">'+(q.choices||[]).map((choice,j)=>'<div>□ '+String.fromCharCode(65+j)+'　'+esc(choice)+'</div>').join("")+'</div>':"";
+    const orderItems=q.items&&q.items.length?q.items:q.choices||[];
+    const ordering=kind==="ordering"?'<div class="test-paper-order-items"><b>並べ替える項目</b><ol>'+orderItems.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ol></div>':"";
+    const matching=kind==="matching"?'<div class="test-paper-matching"><b>対応させる項目</b><table><tbody>'+(q.pairs||[]).map((p,j)=>'<tr><th>'+esc(p.left)+'</th><td>（　　　）</td></tr>').join("")+'</tbody></table><b>選択肢</b><ol>'+(q.matchOptions||q.pairs?.map(p=>p.right)||[]).map(x=>'<li>'+esc(x)+'</li>').join("")+'</ol></div>':"";
+    const matrix=kind==="matrix"?'<div class="test-paper-matrix"><table><thead><tr><th>項目</th>'+(q.columns||[]).map(x=>'<th>'+esc(x)+'</th>').join("")+'</tr></thead><tbody>'+(q.rows||[]).map(row=>'<tr><th>'+esc(row)+'</th>'+(q.columns||[]).map(()=>'<td>○</td>').join("")+'</tr>').join("")+'</tbody></table></div>':"";
+    const diagram=kind==="geometry"?geometryDiagram(q):"";
+    const visual=!options.omitVisual?visualBlock(q):"";
+    let answer="";
+    if(kind==="calculation")answer='<div class="test-work-area"><b>計算過程</b><div></div><div></div><div></div><b>答え</b><span></span></div>';
+    else if(["written","proof","data","english"].includes(kind))answer='<div class="test-writing-area"><b>解答欄</b><div></div><div></div><div></div></div>';
+    else if(kind==="fill")answer='<div class="test-short-answer">（　　　　　　　　　　　　　　）</div>';
+    else if(kind==="ordering")answer='<div class="test-order-answer">順番：'+orderItems.map(()=> '（　　）').join(" → ")+'</div>';
+    else if(kind==="matching")answer='<div class="test-order-answer">対応：'+(q.pairs||[]).map(p=>esc(p.left)+'（　　）').join("　")+'</div>';
+    else if(kind==="matrix")answer='<div class="test-order-answer">各行の該当する列に○を付けなさい。</div>';
+    else if(kind==="numeric")answer='<div class="test-short-answer">答え：________________　単位：________</div>';
+    else if(kind==="truefalse")answer='<div class="test-truefalse-answer">正しい　・　誤っている　／　訂正：________________________</div>';
+    else if(kind==="multiple")answer='<div class="test-multiple-note">当てはまるものをすべて選びなさい。</div>';
+    else answer='<div class="test-short-answer">解答：________________________________</div>';
+    return '<section class="test-paper-question test-kind-'+esc(kind)+'"><h4>問 '+(i+1)+'　'+esc(q.text)+' <small>（'+(Number(q.points)||0)+'点）</small></h4>'+(q.passage?'<div class="test-paper-shared"><b>共通資料</b><p>'+esc(q.passage)+'</p></div>':"")+visual+choices+ordering+matching+matrix+diagram+(kind==="geometry"?'<div class="test-geometry-writing-area">図への書き込み・作図欄</div>':"")+(q.diagramNote&&kind==="geometry"?'<p class="test-geometry-note">'+esc(q.diagramNote)+'</p>':"")+answer+'</section>';
+  };
+  const answerSheetQuestion=(q,i)=>{
+    const kind=q.kind||(q.type==="choice"?"choice":"short");
+    const points=Number(q.points)||0;
+    if(kind==="ordering"){
+      const n=(q.items||q.choices||[]).length;
+      return '<section class="test-paper-question test-answer-sheet-question"><h4>問 '+(i+1)+'　'+points+' 点</h4><div class="test-answer-sheet-lines">並べ替え：'+Array.from({length:n},()=>'<span>（　　　）</span>').join(" → ")+'</div></section>';
+    }
+    if(kind==="matching"){
+      return '<section class="test-paper-question test-answer-sheet-question"><h4>問 '+(i+1)+'　'+points+' 点</h4><table><tbody>'+(q.pairs||[]).map(p=>'<tr><th>'+esc(p.left)+'</th><td>（　　　　　　）</td></tr>').join("")+'</tbody></table></section>';
+    }
+    if(kind==="matrix"){
+      return '<section class="test-paper-question test-answer-sheet-question"><h4>問 '+(i+1)+'　'+points+' 点</h4><table><thead><tr><th>項目</th>'+(q.columns||[]).map(x=>'<th>'+esc(x)+'</th>').join("")+'</tr></thead><tbody>'+(q.rows||[]).map(row=>'<tr><th>'+esc(row)+'</th>'+(q.columns||[]).map(()=>'<td>○</td>').join("")+'</tr>').join("")+'</tbody></table></section>';
+    }
+    if(kind==="multiple"||kind==="choice"||q.type==="choice"){
+      return '<section class="test-paper-question test-answer-sheet-question"><h4>問 '+(i+1)+'　'+points+' 点</h4><div class="test-answer-sheet-choice"><b>解答欄</b><div class="answer-bubbles">'+(q.choices||[]).map((_,j)=>'<span>◯ '+String.fromCharCode(65+j)+'</span>').join("")+'</div></div></section>';
+    }
+    const label=kind==="numeric"?"数値":kind==="geometry"?"図形・作図":"解答";
+    return '<section class="test-paper-question test-answer-sheet-question"><h4>問 '+(i+1)+'　'+points+' 点</h4><div class="test-answer-sheet-lines"><b>'+label+'欄</b><div></div><div></div></div></section>';
+  };
+  const answerDisplay=q=>{
+    const kind=q.kind||(q.type==="choice"?"choice":"short");
+    if(kind==="ordering")return (q.items||q.choices||[]).map((v,i)=>({v,n:q.answer?.[i]})).sort((a,b)=>a.n-b.n).map(x=>x.v).join(" → ");
+    if(kind==="matching")return (q.pairs||[]).map((p,i)=>p.left+"："+(q.matchOptions||q.pairs.map(x=>x.right))[q.answer?.[i]]).join(" / ");
+    if(kind==="matrix")return (q.rows||[]).map((row,i)=>row+"："+(q.columns||[])[q.answer?.[i]]).join(" / ");
+    if(kind==="multiple")return (q.answer||[]).map(i=>(q.choices||[])[i]).join("、");
+    return Array.isArray(q.answer)?q.answer.join(" ／ "):String(q.answer??"");
+  };
+  const answerQuestion=(q,i,withExplanation)=>'<section class="test-paper-question"><h4>問 '+(i+1)+'　'+esc(q.text)+' <small>（'+(Number(q.points)||0)+'点）</small></h4><div class="test-paper-answer"><strong>模範解答：</strong>'+esc(answerDisplay(q)||"未設定")+'</div>'+(withExplanation?'<div class="test-paper-explanation"><strong>解説：</strong><br>'+esc(q.explanation||"解説は未設定です。")+'</div><div class="test-paper-rubric"><strong>採点基準・部分点：</strong><br>'+esc(q.rubric||"採点基準は未設定です。")+'</div>':"")+'</section>';
   const footer=()=>`<footer class="test-paper-footer"><span>配布前に内容・解答をご確認ください。</span><span>FORMA. — 学びを、形にする。</span></footer>`;
   function booklet(test){
     const b=test.booklet||readBooklet();
