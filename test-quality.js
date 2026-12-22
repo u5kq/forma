@@ -47,12 +47,15 @@
         const d=q.visualData;
         if(!d||typeof d!=="object"||Array.isArray(d))issues.push("問"+n+"：資料データが正しいJSONオブジェクトではありません。");
         else if(q.visualType==="graph"&&(!Array.isArray(d.labels)||!Array.isArray(d.values)||!d.values.length||d.labels.length!==d.values.length||d.values.some(v=>!Number.isFinite(Number(v)))))issues.push("問"+n+"：グラフの項目名と数値を同じ数だけ設定してください。");
-        else if(q.visualType==="table"&&(!Array.isArray(d.headers)||!Array.isArray(d.rows)||d.rows.some(r=>!Array.isArray(r)||r.length!==d.headers.length)))issues.push("問"+n+"：表の見出しと各行の列数が一致していません。");
-        else if(q.visualType==="map"&&(!Array.isArray(d.places)||d.places.some(p=>!Number.isFinite(Number(p.x))||!Number.isFinite(Number(p.y))||Number(p.x)<0||Number(p.x)>100||Number(p.y)<0||Number(p.y)>100)))issues.push("問"+n+"：地図上の地点はx・yともに0〜100で設定してください。");
+        else if(q.visualType==="table"&&(!Array.isArray(d.headers)||!d.headers.length||!Array.isArray(d.rows)||!d.rows.length||d.rows.some(r=>!Array.isArray(r)||r.length!==d.headers.length)))issues.push("問"+n+"：表の見出しと各行の列数が一致していません。");
+        else if(q.visualType==="map"&&(!Array.isArray(d.places)||!d.places.length||d.places.some(p=>!Number.isFinite(Number(p.x))||!Number.isFinite(Number(p.y))||Number(p.x)<0||Number(p.x)>100||Number(p.y)<0||Number(p.y)>100)))issues.push("問"+n+"：地図上の地点はx・yともに0〜100で設定してください。");
         else if(q.visualType==="experiment"&&!String(d.result||"").trim())notes.push("問"+n+"：実験資料の結果欄が空欄です。");
       }
     });
     for(const [id,members] of groups){if(members.length<2)notes.push("大問グループ「"+id+"」：共通資料を使う設問が1問だけです。");if(!members.some(q=>String(q.groupPassage||"").trim()||q.visualType))notes.push("大問グループ「"+id+"」：共通文章・資料が設定されていません。");}
+    document.querySelectorAll("#questionEditor [data-field], #questionEditor [data-ws]").forEach(el=>{
+      if(!el.validity.valid)issues.push("問題編集欄："+(el.getAttribute("data-field")||el.getAttribute("data-ws"))+" のJSON形式を修正してください。");
+    });
     if(!test.questions.length)issues.push("問題が1問も登録されていません。");
     if(test.minutes>0&&estimatedMinutes>test.minutes)notes.push("目安時間は約"+estimatedMinutes+"分です。設定時間（"+test.minutes+"分）を超える可能性があります。");
     const levelText=Object.entries(levels).filter(([,v])=>v>0).map(([k,v])=>k+" "+v+"問").join(" / ")||"未設定";
