@@ -42,6 +42,12 @@
       if(kind==="numeric"&&(!Number.isFinite(Number(q.tolerance))||Number(q.tolerance)<0))issues.push("問"+n+"：許容誤差は0以上の数値にしてください。");
       if(["written","proof","data","english","geometry"].includes(kind)&&!String(q.rubric||"").trim())notes.push("問"+n+"：記述・作図の採点基準が未設定です。");
       if(!String(q.explanation||"").trim())notes.push("問"+n+"：解説が未設定です。");
+      const sourceProvided=[q.sourceTitle,q.sourceAuthor,q.sourceUrl].some(v=>String(v||"").trim());
+      if(sourceProvided&&!q.sourceLicense)notes.push("問"+n+"：出典情報の利用根拠・ライセンスを確認してください。");
+      if(q.sourceLicense&&q.sourceLicense!=="オリジナル"&&!String(q.sourceTitle||"").trim())issues.push("問"+n+"：他者の資料を使う場合は作品・資料のタイトルを入力してください。");
+      if(["CC BY","CC BY-SA","引用（第32条）","試験問題利用（第36条）"].includes(q.sourceLicense)&&!String(q.sourceUrl||"").trim())notes.push("問"+n+"：出典URLを記録してください。");
+      if(q.sourceLicense==="試験問題利用（第36条）")notes.push("問"+n+"：第36条は実際の試験・検定の出題に必要な範囲の例外です。試験後の一般公開や恒常的な教材配布に使えるとは限りません。");
+      if(q.sourceLicense==="許諾取得済み")notes.push("問"+n+"：許諾の対象範囲・期間・印刷配布・ウェブ公開の可否を確認してください。");
       if(q.groupId){const list=groups.get(q.groupId)||[];list.push(q);groups.set(q.groupId,list);}
       if(q.visualType){
         const d=q.visualData;
