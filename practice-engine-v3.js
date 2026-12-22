@@ -122,7 +122,7 @@
   function submit(q,response){
     if(locked)return;
     const type=questionType(q);
-    if((type==="text"||type==="short"||type==="fill"||type==="written"||type==="calculation"||type==="english"||type==="proof"||type==="data")&&!response.text){$("practiceTextAnswer").focus();return;}
+    if((type==="text"||type==="short"||type==="fill"||type==="written"||type==="calculation"||type==="english"||type==="proof"||type==="data"||type==="geometry")&&!response.text){$("practiceTextAnswer").focus();return;}
     if((type==="multiple"||type==="multi")&&!response.multi.length)return;
     if(type==="truefalse"&&!Number.isFinite(response.choice))return;
     locked=true;
