@@ -166,6 +166,7 @@ function renderQuestionEditor(){
     ${q.kind==="matrix"?`<label class="question-label">行の項目（JSON配列）<textarea data-field="rows" rows="2">${safe(JSON.stringify(q.rows||["項目A","項目B"],null,2))}</textarea></label><label class="question-label">列の項目（JSON配列）<textarea data-field="columns" rows="2">${safe(JSON.stringify(q.columns||["分類1","分類2"],null,2))}</textarea></label>`:""}
     ${q.kind==="ordering"?`<label class="question-label">並べ替え項目（JSON配列）<textarea data-field="items" rows="3">${safe(JSON.stringify(q.items||[],null,2))}</textarea></label>`:""}
     ${q.kind==="numeric"?`<label class="question-label">許容誤差<input data-field="tolerance" type="number" min="0" step="any" value="${Number(q.tolerance)||0}"></label>`:""}
+    ${q.passage!==undefined?`<label class="question-label">共通文章・資料<textarea data-field="passage" rows="6" placeholder="複数の問いで共通して使う文章・資料">${safe(q.passage||"")}</textarea></label>`:""}
     <label class="question-label">正解・模範解答<textarea data-field="answer" rows="2" placeholder="複数形式はJSON配列で入力">${safe(["multiple","ordering","matching","matrix"].includes(q.kind)?JSON.stringify(q.answer??[]):String(q.answer??""))}</textarea></label>
     <label class="question-label">解説・採点時の補足<textarea data-field="explanation" rows="3" placeholder="解き方、考え方、採点基準など（任意）">${safe(q.explanation||"")}</textarea></label>
     <label class="question-label">採点基準・部分点<textarea data-field="rubric" rows="2" placeholder="例：式2点、計算結果2点（任意）">${safe(q.rubric||"")}</textarea></label>
