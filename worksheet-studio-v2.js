@@ -15,7 +15,7 @@ function enhance(){
   const q=typeof oldCollect==="function"?(oldCollect().questions||[]).find(x=>x.id===id):null;
   if(q)box.querySelectorAll("[data-ws]").forEach(el=>{const k=el.dataset.ws;el.value=k==="visualData"?JSON.stringify(q[k]||{},null,2):(q[k]||"");});
   const sel=box.querySelector('[data-ws="visualType"]'),data=box.querySelector(".ws-data-wrap");
-  const sync=()=>data.hidden=!sel.value;sel.addEventListener("change",sync);sync();
+  const examples={graph:'{"title":"月別降水量","labels":["4月","5月"],"values":[80,120]}',table:'{"title":"観測結果","headers":["条件","結果"],"rows":[["A","12"],["B","18"]]}',map:'{"title":"地域の位置関係","area":"模式図（x・yは0〜100）","places":[{"label":"A","name":"地点A","x":25,"y":35},{"label":"B","name":"地点B","x":70,"y":65}]}',experiment:'{"title":"実験記録","purpose":"目的","method":"方法","result":"結果","observation":"考察の手がかり"}'};const sync=()=>{data.hidden=!sel.value;const field=data.querySelector("textarea");field.placeholder=examples[sel.value]||"資料データをJSON形式で入力";};sel.addEventListener("change",sync);sync();
  });
 }
 if(typeof oldRender==="function")window.renderQuestionEditor=function(){const r=oldRender.apply(this,arguments);queueMicrotask(enhance);return r;};
