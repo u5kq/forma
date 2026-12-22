@@ -54,13 +54,21 @@
     }
     return '<div class="practice-options">'+choices.map((choice,i)=>'<button class="practice-option" type="button" data-choice="'+i+'">'+String.fromCharCode(65+i)+'　'+esc(choice)+'</button>').join("")+'</div>';
   }
+  function renderVisual(q){
+    const d=q.visualData||{},t=q.visualType;if(!t)return "";
+    if(t==="graph"){const v=d.values||[],l=d.labels||[],m=Math.max(1,...v.map(Number));return '<section class="practice-visual"><strong>'+esc(d.title||"グラフ資料")+'</strong>'+v.map((x,i)=>'<div class="practice-chart-row"><span>'+esc(l[i]||("項目"+(i+1)))+'</span><div><i style="width:'+Math.max(0,Math.min(100,Number(x)/m*100))+'%"></i></div><b>'+esc(x)+'</b></div>').join("")+'</section>';}
+    if(t==="table")return '<section class="practice-visual"><strong>'+esc(d.title||"表資料")+'</strong><div class="practice-visual-scroll"><table><thead><tr>'+(d.headers||[]).map(x=>'<th>'+esc(x)+'</th>').join("")+'</tr></thead><tbody>'+(d.rows||[]).map(row=>'<tr>'+row.map(x=>'<td>'+esc(x)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div></section>';
+    if(t==="map")return '<section class="practice-visual practice-map"><strong>'+esc(d.title||"地図資料")+'</strong><p>'+esc(d.area||"")+'</p><div class="practice-map-points">'+(d.places||[]).map((x,i)=>'<span><b>'+esc(x.label||String.fromCharCode(65+i))+'</b>'+esc(x.name||"")+'</span>').join("")+'</div><small>'+esc(d.note||"位置関係を読み取りなさい。")+'</small></section>';
+    if(t==="experiment")return '<section class="practice-visual practice-experiment"><strong>'+esc(d.title||"実験・観察資料")+'</strong><p>目的：'+esc(d.purpose||"")+'</p><p>方法：'+esc(d.method||"")+'</p><p>結果：'+esc(d.result||"")+'</p><p>考察：'+esc(d.observation||"")+'</p></section>';
+    return "";
+  }
   function renderQuestion(){
     locked=false;
     const q=session[index], type=questionType(q);
     workspace.innerHTML='<div class="practice-progress"><span>'+esc(sessionMode==="subjectMock"?"教科総合模擬テスト":sessionMode==="mock"?"単元模擬テスト":sessionMode==="quiz"?"小テスト":sessionMode==="unit"?"単元総合演習":"通常演習")+'</span><span>'+ (index+1)+' / '+session.length+'問</span></div>'+
       '<div class="practice-progress-track"><span style="width:'+((index)/session.length*100)+'%"></span></div>'+
       '<div class="practice-question-meta"><span>QUESTION '+String(index+1).padStart(2,"0")+'</span><span>'+esc(q.level||"標準")+'</span><span>'+esc(typeLabel(type))+'</span></div>'+
-      '<h3 class="practice-question-title">'+esc(q.text)+'</h3>'+(q.passage?'<div class="practice-passage"><strong>共通資料</strong><p>'+esc(q.passage)+'</p></div>':"")+renderInput(q)+
+      '<h3 class="practice-question-title">'+esc(q.text)+'</h3>'+(q.groupPassage && (index===0 || session[index-1]?.groupId!==q.groupId)?'<div class="practice-passage practice-shared-stimulus"><strong>'+esc(q.groupTitle||"大問共通資料")+'</strong><p>'+esc(q.groupPassage)+'</p></div>':(!q.groupPassage&&q.passage?'<div class="practice-passage"><strong>共通資料</strong><p>'+esc(q.passage)+'</p></div>':""))+renderVisual(q)+renderInput(q)+
       '<div id="practiceFeedback" aria-live="polite"></div><div class="practice-work-actions"><button class="outline-button" id="practiceQuit" type="button">演習を終了</button><button class="primary-button" id="practiceSubmit" type="button">解答を確認する ↗</button></div>';
     workspace.querySelectorAll("[data-choice]").forEach(button=>button.addEventListener("click",()=>submit(q,{choice:Number(button.dataset.choice)})));
     $("practiceSubmit").addEventListener("click",()=>submit(q,collectResponse(q)));
