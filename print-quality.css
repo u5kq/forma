@@ -99,3 +99,11 @@
  .test-paper-bar em{background:#555!important}
  .test-paper-order-items ol{grid-template-columns:1fr 1fr}
 }
+
+.test-paper-source{margin:2mm 0 3mm;color:#444;font-size:7.5pt;line-height:1.5;overflow-wrap:anywhere}
+.test-paper-source small{font-size:inherit}
+.ws-source-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;padding:14px;border:1px solid #bbb;background:#fafafa}
+.ws-source-fields h4{grid-column:1/-1;margin:0;font-size:13px}
+.ws-source-fields label{display:grid;gap:5px;font-size:12px}
+.ws-source-fields input,.ws-source-fields select{width:100%;min-width:0;padding:8px;border:1px solid #bbb;background:#fff;font:inherit}
+@media(max-width:680px){.ws-source-fields{grid-template-columns:1fr}.ws-source-fields h4{grid-column:auto}}
