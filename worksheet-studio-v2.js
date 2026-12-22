@@ -12,7 +12,7 @@ function enhance(){
   const box=document.createElement("section");box.className="worksheet-authoring-fields";box.dataset.wsFields="1";
   box.innerHTML='<h4>大問・資料設定</h4><div class="question-edit-grid"><label>大問グループID<input data-ws="groupId" placeholder="例：A（同じ資料を使う設問で統一）"></label><label>大問タイトル<input data-ws="groupTitle" placeholder="例：大問1　日本の気候"></label></div><label>大問共通資料<textarea data-ws="groupPassage" rows="4" placeholder="同じグループIDの設問で共有する資料"></textarea></label><label>資料形式<select data-ws="visualType"><option value="">資料なし</option><option value="graph">グラフ</option><option value="table">表・統計</option><option value="map">地図・位置関係</option><option value="experiment">実験・観察</option></select></label><label class="ws-data-wrap" hidden>資料データ（JSON）<textarea data-ws="visualData" rows="5" placeholder=\'{"title":"月別降水量","labels":["4月","5月"],"values":[80,120]}\'></textarea></label>';
   card.appendChild(box);
-  const q=(window.testQuestions||[]).find(x=>x.id===id);
+  const q=typeof oldCollect==="function"?(oldCollect().questions||[]).find(x=>x.id===id):null;
   if(q)box.querySelectorAll("[data-ws]").forEach(el=>{const k=el.dataset.ws;el.value=k==="visualData"?JSON.stringify(q[k]||{},null,2):(q[k]||"");});
   const sel=box.querySelector('[data-ws="visualType"]'),data=box.querySelector(".ws-data-wrap");
   const sync=()=>data.hidden=!sel.value;sel.addEventListener("change",sync);sync();
