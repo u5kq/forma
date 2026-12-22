@@ -24,11 +24,11 @@
     choice:{label:"選択問題",hint:"選択肢を自由に編集できる選択問題。",text:"次の問いに対する正しい答えを選びなさい。",answer:"",kind:"choice",type:"choice",choices:["選択肢1","選択肢2","選択肢3","選択肢4"]}
   };
   const subjectSets={
-    "数学":["calculation","geometry","proof","data","passage","numeric","matching","matrix","short","choice"],
-    "理科":["short","fill","truefalse","data","written","calculation","numeric","matching","matrix","choice"],
+    "数学":["calculation","geometry","proof","data","numeric","matching","matrix","short","choice"],
+    "理科":["short","fill","truefalse","data","passage","written","calculation","numeric","matching","matrix","choice"],
     "社会":["short","fill","ordering","data","passage","written","multiple","matching","matrix","choice"],
-    "国語":["short","fill","written","data","multiple","matching","matrix","choice"],
-    "英語":["fill","ordering","english","written","short","matching","matrix","choice"],
+    "国語":["short","fill","written","data","passage","multiple","matching","matrix","choice"],
+    "英語":["fill","ordering","english","written","passage","short","matching","matrix","choice"],
     "音楽":["short","fill","data","written","multiple","matching","matrix","choice"],
     "美術":["short","data","written","multiple","matching","matrix","choice"],
     "保健体育":["short","fill","truefalse","data","written","multiple","matching","matrix","choice"],
