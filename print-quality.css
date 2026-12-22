@@ -1,0 +1,64 @@
+/* FORMA. print system 02 — refined worksheets, answer sheets and exam booklets */
+@page{size:A4 portrait;margin:13mm}
+#previewDialog .preview-content{background:#f0efe8}
+#previewDialog .test-paper{max-width:190mm;min-height:0;padding:12mm 13mm;background:#fff;color:#111;box-shadow:0 2px 14px rgba(0,0,0,.06)}
+#previewDialog .test-paper-header{padding-bottom:8mm;border-bottom:2px solid #111}
+#previewDialog .test-paper-brand{font-size:8pt;letter-spacing:.16em}
+#previewDialog .test-paper-header h3{font-size:21pt;line-height:1.35;letter-spacing:-.035em;margin:9mm 0 5mm}
+#previewDialog .test-paper-meta{display:flex;flex-wrap:wrap;gap:3mm 7mm;font-size:8.5pt;color:#444}
+#previewDialog .test-paper-ident{display:grid;grid-template-columns:1fr 1fr;gap:4mm;padding:5mm 0;border-bottom:1px solid #777;font-size:9pt}
+#previewDialog .test-paper-instruction{margin:6mm 0;padding:3mm 4mm;background:#f3f3f3;border-left:3px solid #111;font-size:9pt;line-height:1.7}
+#previewDialog .test-paper-question{padding:5mm 0;border-top:1px solid #c8c8c8;break-inside:avoid;page-break-inside:avoid}
+#previewDialog .test-paper-question h4{font-size:10.5pt;line-height:1.75;margin:0 0 3mm;font-weight:750}
+#previewDialog .test-paper-question h4 small{font-size:8pt;white-space:nowrap}
+#previewDialog .test-paper-choices{display:grid;grid-template-columns:1fr 1fr;gap:2mm 6mm;margin:3mm 0;font-size:9pt;line-height:1.65}
+#previewDialog .test-answer-space{height:15mm;border:0;border-bottom:1px solid #777;margin:3mm 0}
+#previewDialog .test-short-answer{min-height:12mm;padding:3mm 2mm;border-bottom:1px solid #777;font-size:9pt}
+#previewDialog .test-writing-area{margin-top:3mm;padding:2mm 3mm;border:1px solid #999}
+#previewDialog .test-writing-area>div{height:10mm;border-bottom:1px solid #bbb}
+#previewDialog .test-work-area{display:grid;grid-template-columns:1fr 1fr;gap:2mm 5mm;margin-top:3mm;padding:3mm;border:1px solid #999;font-size:8pt}
+#previewDialog .test-work-area>div{height:12mm;border-bottom:1px solid #bbb}
+#previewDialog .test-work-area b:last-of-type{grid-column:1/-1}
+#previewDialog .test-work-area span{height:9mm;border-bottom:1px solid #777}
+#previewDialog .test-paper-answer,#previewDialog .test-paper-explanation,#previewDialog .test-paper-rubric{padding:3mm 4mm;margin-top:2mm;background:#f2f2f2;border-left:2px solid #555;font-size:9pt;line-height:1.75;break-inside:avoid}
+#previewDialog .test-paper-total{margin-top:7mm;padding-top:4mm;border-top:2px solid #111;font-size:11pt;font-weight:800}
+#previewDialog .test-paper-footer{display:flex;justify-content:space-between;gap:5mm;margin-top:8mm;padding-top:3mm;border-top:1px solid #aaa;font-size:7.5pt;color:#555}
+#previewDialog .booklet-cover,#previewDialog .booklet-instructions{min-height:271mm;padding:14mm 13mm;border:0}
+#previewDialog .booklet-cover{border:1px solid #aaa}
+#previewDialog .booklet-cover-subtitle{background:#eee;border:1px solid #111}
+#previewDialog .booklet-cover-meta{border-color:#111}
+#previewDialog .booklet-cover-meta span{font-size:9pt;padding:4mm}
+#previewDialog .booklet-student-line{font-size:9pt}
+#previewDialog .booklet-instructions h3{border-bottom:2px solid #111}
+#previewDialog .booklet-instructions .booklet-notice-box{padding:5mm}
+#previewDialog .booklet-instructions li,#previewDialog .booklet-instructions p{font-size:10pt;line-height:1.9}
+#previewDialog .booklet-question-page{break-before:page;page-break-before:always}
+#previewDialog .test-geometry-figure{margin:4mm auto;max-width:125mm;break-inside:avoid}
+#previewDialog .test-geometry-figure svg{width:100%;height:auto}
+#previewDialog .test-answer-sheet-question{padding:6mm 0}
+#previewDialog .test-answer-sheet-lines{height:22mm;border:1px solid #999;margin-top:3mm;padding:2mm}
+#previewDialog .answer-bubbles{display:flex;gap:9mm;align-items:center}
+#previewDialog .answer-bubbles span{font-size:12pt}
+#previewDialog.print-large .test-paper-question h4{font-size:12pt}
+#previewDialog.print-large .test-paper-question{padding:7mm 0}
+#previewDialog.print-large .test-answer-space{height:20mm}
+@media(max-width:680px){
+ #previewDialog .test-paper{padding:6mm}
+ #previewDialog .test-paper-header h3{font-size:17pt}
+}
+@media print{
+ @page{size:A4 portrait;margin:13mm}
+ html,body{background:#fff!important}
+ body *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #previewDialog{position:static!important;inset:auto!important;width:100%!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;overflow:visible!important;border:0!important;background:#fff!important;box-shadow:none!important}
+ #previewDialog .preview-content{max-height:none!important;overflow:visible!important;padding:0!important;background:#fff!important}
+ #previewDialog .test-paper{width:100%!important;max-width:none!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important}
+ #previewDialog .test-paper-question{break-inside:avoid;page-break-inside:avoid}
+ #previewDialog .test-paper-answer,#previewDialog .test-paper-explanation,#previewDialog .test-paper-rubric{break-inside:avoid}
+ #previewDialog .booklet-cover,#previewDialog .booklet-instructions{min-height:271mm!important;break-after:page;page-break-after:always}
+ #previewDialog .booklet-question-page{break-before:page;page-break-before:always}
+ #previewDialog .booklet-cover{border:0!important}
+ #previewDialog .booklet-cover-subtitle{background:#eee!important}
+ #previewDialog .test-paper-footer{break-inside:avoid}
+ #previewDialog .preview-notice{display:none!important}
+}
