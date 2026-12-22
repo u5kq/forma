@@ -20,12 +20,13 @@
     matching:{label:"組み合わせ・対応",hint:"用語と説明、人物と出来事などを対応させる問題。",text:"左右の項目を正しく組み合わせなさい。",answer:[0,1],kind:"matching",type:"text",pairs:[{left:"用語A",right:"説明A"},{left:"用語B",right:"説明B"}],matchOptions:["説明A","説明B"]},
     matrix:{label:"表形式・マトリクス",hint:"複数の項目を表に沿って分類・判定する問題。",text:"各項目について、当てはまる分類を選びなさい。",answer:[0,1],kind:"matrix",type:"text",rows:["項目A","項目B"],columns:["分類1","分類2"]},
     numeric:{label:"数値入力・許容誤差",hint:"計算結果などを数値で入力する問題。",text:"求めた値を数値で答えなさい。",answer:0,tolerance:0,kind:"numeric",type:"text"},
+    passage:{label:"文章・共通資料読解",hint:"共通の文章・資料を読み、複数の問いに答える形式。本文は専用欄に入力できます。",text:"本文の内容を踏まえて、問いに答えなさい。",passage:"ここに文章・資料を入力してください。",answer:"",kind:"written",type:"text"},
     choice:{label:"選択問題",hint:"選択肢を自由に編集できる選択問題。",text:"次の問いに対する正しい答えを選びなさい。",answer:"",kind:"choice",type:"choice",choices:["選択肢1","選択肢2","選択肢3","選択肢4"]}
   };
   const subjectSets={
-    "数学":["calculation","geometry","proof","data","numeric","matching","matrix","short","choice"],
+    "数学":["calculation","geometry","proof","data","passage","numeric","matching","matrix","short","choice"],
     "理科":["short","fill","truefalse","data","written","calculation","numeric","matching","matrix","choice"],
-    "社会":["short","fill","ordering","data","written","multiple","matching","matrix","choice"],
+    "社会":["short","fill","ordering","data","passage","written","multiple","matching","matrix","choice"],
     "国語":["short","fill","written","data","multiple","matching","matrix","choice"],
     "英語":["fill","ordering","english","written","short","matching","matrix","choice"],
     "音楽":["short","fill","data","written","multiple","matching","matrix","choice"],
