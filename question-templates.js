@@ -17,12 +17,15 @@
     english:{label:"英作文・和訳",hint:"英文を書く・日本語に訳す・語順を整える問題。",text:"次の日本語を英語にしなさい。",answer:"",kind:"english",type:"text"},
     proof:{label:"証明・論述",hint:"根拠・式・結論を順序立てて記述する問題。",text:"次のことを証明しなさい。",answer:"",kind:"proof",type:"text"},
     geometry:{label:"図形・作図問題",hint:"三角形・平行線・四角形・円の図を付けて、条件や角度を示す問題。",text:"図を見て、次の問いに答えなさい。",answer:"",kind:"geometry",type:"text",diagramShape:"triangle",diagramLabels:"A, B, C",diagramNote:""},
+    matching:{label:"組み合わせ・対応",hint:"用語と説明、人物と出来事などを対応させる問題。",text:"左右の項目を正しく組み合わせなさい。",answer:[0,1],kind:"matching",type:"text",pairs:[{left:"用語A",right:"説明A"},{left:"用語B",right:"説明B"}],matchOptions:["説明A","説明B"]},
+    matrix:{label:"表形式・マトリクス",hint:"複数の項目を表に沿って分類・判定する問題。",text:"各項目について、当てはまる分類を選びなさい。",answer:[0,1],kind:"matrix",type:"text",rows:["項目A","項目B"],columns:["分類1","分類2"]},
+    numeric:{label:"数値入力・許容誤差",hint:"計算結果などを数値で入力する問題。",text:"求めた値を数値で答えなさい。",answer:0,tolerance:0,kind:"numeric",type:"text"},
     choice:{label:"選択問題",hint:"選択肢を自由に編集できる選択問題。",text:"次の問いに対する正しい答えを選びなさい。",answer:"",kind:"choice",type:"choice",choices:["選択肢1","選択肢2","選択肢3","選択肢4"]}
   };
   const subjectSets={
-    "数学":["calculation","geometry","proof","data","short","choice"],
+    "数学":["calculation","geometry","proof","data","numeric","matching","matrix","short","choice"],
     "理科":["short","fill","truefalse","data","written","calculation","choice"],
-    "社会":["short","fill","ordering","data","written","multiple","choice"],
+    "社会":["short","fill","ordering","data","written","multiple","matching","matrix","choice"],
     "国語":["short","fill","written","data","multiple","choice"],
     "英語":["fill","ordering","english","written","short","choice"],
     "音楽":["short","fill","data","written","choice"],
@@ -42,7 +45,7 @@
   document.getElementById("testSubject")?.addEventListener("change",populate);
   add.addEventListener("click",()=>{
     const t=templates[select.value];
-    testQuestions.push({id:nextQuestionId++,type:t.type,kind:select.value,text:t.text,choices:[...(t.choices||[])],answer:t.answer,explanation:"",rubric:"",points:5});
+    testQuestions.push({...t,id:nextQuestionId++,type:t.type,kind:select.value,text:t.text,choices:[...(t.choices||[])],answer:Array.isArray(t.answer)?[...t.answer]:t.answer,pairs:t.pairs?.map(x=>({...x})),matchOptions:[...(t.matchOptions||[])],rows:[...(t.rows||[])],columns:[...(t.columns||[])],items:[...(t.items||[])],explanation:"",rubric:"",points:5});
     renderQuestionEditor();
     document.querySelector("#questionEditor article:last-child")?.scrollIntoView({behavior:"smooth",block:"center"});
   });
