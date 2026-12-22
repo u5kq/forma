@@ -17,6 +17,11 @@
       if(!String(q.text||"").trim())issues.push("問"+n+"：問題文が未入力です。");
       if(pts===0)notes.push("問"+n+"：配点が0点です。");
       if(missing(q.answer))issues.push("問"+n+"：正解・模範解答が未入力です。");
+      if(kind==="multiple"){
+        const choices=(q.choices||[]).map(x=>String(x).trim()).filter(Boolean),answer=q.answer;
+        if(choices.length<2)issues.push("問"+n+"：複数選択肢を2つ以上設定してください。");
+        if(!Array.isArray(answer)||!answer.length||answer.some(v=>!Number.isInteger(Number(v))||Number(v)<0||Number(v)>=choices.length))issues.push("問"+n+"：複数選択の正解番号を確認してください。");
+      }
       if(["choice","truefalse"].includes(kind)){
         const choices=(q.choices||[]).map(x=>String(x).trim()).filter(Boolean);
         if(choices.length<2)issues.push("問"+n+"：選択肢を2つ以上設定してください。");
