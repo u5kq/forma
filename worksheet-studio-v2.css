@@ -9,3 +9,8 @@
 .test-paper-bar{display:grid;grid-template-columns:25mm 1fr 15mm;gap:3mm;align-items:center;margin:2mm 0}.test-paper-bar i{display:block;height:5mm;background:#eee}.test-paper-bar em{display:block;height:100%;background:#555}
 .test-paper-map{display:flex;flex-wrap:wrap;gap:3mm}.test-paper-map span{padding:2mm 4mm;border:1px dashed #777}
 .test-geometry-writing-area{height:28mm;margin:3mm 0;border:1px dashed #777;background:repeating-linear-gradient(0deg,#fff,#fff 7mm,#eee 7.1mm)}
+
+.practice-map-canvas,.test-paper-map-canvas{position:relative;min-height:190px;aspect-ratio:16/9;max-height:280px;border:1px solid #999;background-color:#f7f7f7;background-image:linear-gradient(#ddd 1px,transparent 1px),linear-gradient(90deg,#ddd 1px,transparent 1px);background-size:10% 10%;overflow:hidden}
+.practice-map-canvas span,.test-paper-map-canvas span{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:5px;max-width:40%;padding:4px 7px;background:#fff;border:1px solid #555;border-radius:5px;font-size:12px}
+.practice-map-canvas b,.test-paper-map-canvas b{display:inline-grid;place-items:center;min-width:20px;height:20px;border:1px solid #222;border-radius:50%}
+.practice-map-canvas small,.test-paper-map-canvas small{font-size:11px}
