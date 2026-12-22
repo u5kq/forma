@@ -24,14 +24,14 @@
   };
   const subjectSets={
     "数学":["calculation","geometry","proof","data","numeric","matching","matrix","short","choice"],
-    "理科":["short","fill","truefalse","data","written","calculation","choice"],
+    "理科":["short","fill","truefalse","data","written","calculation","numeric","matching","matrix","choice"],
     "社会":["short","fill","ordering","data","written","multiple","matching","matrix","choice"],
-    "国語":["short","fill","written","data","multiple","choice"],
-    "英語":["fill","ordering","english","written","short","choice"],
-    "音楽":["short","fill","data","written","choice"],
-    "美術":["short","data","written","multiple","choice"],
-    "保健体育":["short","fill","truefalse","data","written","choice"],
-    "技術・家庭":["short","fill","data","written","ordering","choice"]
+    "国語":["short","fill","written","data","multiple","matching","matrix","choice"],
+    "英語":["fill","ordering","english","written","short","matching","matrix","choice"],
+    "音楽":["short","fill","data","written","multiple","matching","matrix","choice"],
+    "美術":["short","data","written","multiple","matching","matrix","choice"],
+    "保健体育":["short","fill","truefalse","data","written","multiple","matching","matrix","choice"],
+    "技術・家庭":["short","fill","data","written","ordering","numeric","matching","matrix","choice"]
   };
   function populate(){
     const before=select.value;
