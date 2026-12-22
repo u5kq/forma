@@ -157,6 +157,8 @@
     previewContent.innerHTML=isBooklet?body:`<article class="test-paper">${header(activeTest)}${isStudent||isAnswerSheet?studentIdentity(activeTest):""}<div class="test-paper-instruction"><b>${isStudent?"解答上の注意":isAnswerSheet?"答案記入上の注意":"先生用資料"}</b><span>${isStudent?"問題をよく読み、指定された解答欄に記入しなさい。":isAnswerSheet?"各問の解答を、対応する番号の欄に記入しなさい。":"配布・採点の前に内容と正答を確認してください。"}</span></div>${body}<div class="test-paper-total">合計 ${total(activeTest)} 点</div>${footer()}</article>`;
   }
   previewButton.addEventListener("click",()=>{
+    const invalidField=[...document.querySelectorAll("#questionEditor [data-field], #questionEditor [data-ws]")].find(el=>!el.validity.valid);
+    if(invalidField){invalidField.reportValidity();invalidField.focus();return;}
     activeTest=collectTest();
     activeTest.booklet=readBooklet();
     if(!activeTest.questions.length){alert("問題を1問以上追加してください。");return;}
