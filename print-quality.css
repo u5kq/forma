@@ -62,3 +62,40 @@
  #previewDialog .test-paper-footer{break-inside:avoid}
  #previewDialog .preview-notice{display:none!important}
 }
+
+
+/* Structured worksheet blocks — readable in preview and on paper */
+.test-paper-shared{margin:5mm 0;padding:4mm;border:1px solid #777;background:#f7f7f7;break-inside:avoid}
+.test-paper-shared h4{margin:0 0 2mm;font-size:10pt}
+.test-paper-shared p{margin:0;white-space:pre-wrap;line-height:1.75}
+.test-paper-visual{margin:4mm 0;padding:4mm;border:1px solid #888;break-inside:avoid}
+.test-paper-visual> b{display:block;margin-bottom:3mm}
+.test-paper-visual table,.test-paper-matching table,.test-paper-matrix table{width:100%;border-collapse:collapse;font-size:9pt}
+.test-paper-visual th,.test-paper-visual td,.test-paper-matching th,.test-paper-matching td,.test-paper-matrix th,.test-paper-matrix td{border:1px solid #888;padding:2.5mm;text-align:left;vertical-align:middle}
+.test-paper-bar{display:grid;grid-template-columns:30mm 1fr 14mm;gap:3mm;align-items:center;margin:2mm 0;font-size:8.5pt}
+.test-paper-bar>i{display:block;height:5mm;background:#eee;border:1px solid #aaa}
+.test-paper-bar em{display:block;height:100%;background:#555}
+.test-paper-map-canvas{position:relative;min-height:65mm;border:1px solid #999;background:linear-gradient(90deg,transparent 49.5%,#ddd 50%,transparent 50.5%),linear-gradient(transparent 49.5%,#ddd 50%,transparent 50.5%);background-size:20% 20%}
+.test-paper-map-canvas>span{position:absolute;display:flex;gap:1mm;align-items:center;transform:translate(-50%,-50%);font-size:8pt}
+.test-paper-map-canvas>span>b{display:grid;place-items:center;width:7mm;height:7mm;border:1px solid #111;border-radius:50%;background:#fff}
+.test-paper-map-canvas small{background:#fff;padding:1mm}
+.test-paper-order-items{margin:3mm 0;padding:3mm;border:1px solid #aaa}
+.test-paper-order-items ol{margin:2mm 0 0;padding-left:7mm;display:grid;grid-template-columns:1fr 1fr;gap:2mm 7mm}
+.test-paper-matching,.test-paper-matrix{margin:3mm 0;break-inside:avoid}
+.test-paper-matching ol{columns:2;margin:2mm 0;padding-left:7mm}
+.test-paper-matrix td{text-align:center}
+.test-paper-answer-sheet-question table{width:100%;border-collapse:collapse}
+.test-paper-answer-sheet-question th,.test-paper-answer-sheet-question td{border:1px solid #999;padding:3mm}
+.test-answer-sheet-lines{min-height:16mm}
+.test-answer-sheet-lines span{display:inline-block;min-width:18mm}
+@media(max-width:680px){
+ .test-paper-bar{grid-template-columns:24mm 1fr 12mm}
+ .test-paper-order-items ol{grid-template-columns:1fr}
+ .test-paper-matching ol{columns:1}
+}
+@media print{
+ .test-paper-shared,.test-paper-visual,.test-paper-matching,.test-paper-matrix,.test-paper-order-items{break-inside:avoid;page-break-inside:avoid}
+ .test-paper-map-canvas{min-height:55mm}
+ .test-paper-bar em{background:#555!important}
+ .test-paper-order-items ol{grid-template-columns:1fr 1fr}
+}
