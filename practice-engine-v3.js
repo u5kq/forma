@@ -133,6 +133,9 @@
     if((type==="text"||type==="short"||type==="fill"||type==="written"||type==="calculation"||type==="english"||type==="proof"||type==="data"||type==="geometry")&&!response.text){$("practiceTextAnswer").focus();return;}
     if((type==="multiple"||type==="multi")&&!response.multi.length)return;
     if(type==="truefalse"&&!Number.isFinite(response.choice))return;
+    if(type==="matching"&&(!response.matches||response.matches.some(v=>v===null)))return;
+    if(type==="matrix"&&(!response.matrix||response.matrix.some(v=>v===null)))return;
+    if(type==="numeric"&&!Number.isFinite(response.number)){$("practiceTextAnswer").focus();return;}
     locked=true;
     const ok=isCorrect(q,response);
     responses.push({q,response,ok});
