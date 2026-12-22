@@ -66,7 +66,7 @@
     $("practiceSubmit").addEventListener("click",()=>submit(q,collectResponse(q)));
     $("practiceQuit").addEventListener("click",()=>{workspace.hidden=true;});
   }
-  function typeLabel(t){return ({choice:"選択",multiple:"複数選択",multi:"複数選択",truefalse:"正誤",ordering:"並べ替え",matching:"組み合わせ",matrix:"マトリクス",numeric:"数値入力",text:"記述",short:"短答",fill:"穴埋め",written:"記述",calculation:"計算",english:"英作文",proof:"証明",data:"資料読解"})[t]||"選択";}
+  function typeLabel(t){return ({choice:"選択",multiple:"複数選択",multi:"複数選択",truefalse:"正誤",ordering:"並べ替え",matching:"組み合わせ",matrix:"マトリクス",numeric:"数値入力",text:"記述",short:"短答",fill:"穴埋め",written:"記述",calculation:"計算",english:"英作文",proof:"証明",data:"資料読解",geometry:"図形・作図"})[t]||"選択";}
   function collectResponse(q){
     const type=questionType(q);
     if(type==="multiple"||type==="multi")return {multi:[...workspace.querySelectorAll('input[name="practiceAnswer"]:checked')].map(x=>Number(x.value))};
@@ -75,7 +75,7 @@
     if(type==="matching")return {matches:[...workspace.querySelectorAll("[data-match]")].map(x=>x.value===""?null:Number(x.value))};
     if(type==="matrix")return {matrix:(q.rows||[]).map((_,i)=>{const el=workspace.querySelector('[data-matrix-row="'+i+'"]:checked');return el?Number(el.value):null;})};
     if(type==="numeric")return {number:$("practiceTextAnswer")?.value===""?null:Number($("practiceTextAnswer")?.value)};
-    if(["text","short","fill","written","calculation","english","proof","data"].includes(type))return {text:$("practiceTextAnswer")?.value.trim()||""};
+    if(["text","short","fill","written","calculation","english","proof","data","geometry"].includes(type))return {text:$("practiceTextAnswer")?.value.trim()||""};
     return null;
   }
   function normalize(v){return String(v??"").trim().replace(/\s+/g,"").replace(/[。．、，]/g,"").toLowerCase();}
